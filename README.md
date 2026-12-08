@@ -4,6 +4,8 @@ Jegyzet és feladatgyűjtemény a szoftverfejlesztő és -tesztelő technikusi v
 
 **Verzió:** 0.1 (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
+**Legfrissebb verzió:** <https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest>
+
 ## Jegyzet
 
 [aspnet-notes.md](aspnet-notes.md)

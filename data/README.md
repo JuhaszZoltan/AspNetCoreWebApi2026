@@ -9,7 +9,7 @@ A szkriptek maguk hozzák létre az adatbázist; ha már létezik, előbb törli
 | Fájl | Adatbázis | Fejezet | Tartalom |
 |---|---|---|---|
 | `school-library.sql` | `SchoolLibrary` | 03–04 | 1. változat: egyetlen `Books` tábla, 40 könyv |
-| `school-library-update.sql` | `SchoolLibrary` | 3.6 | két új oszlop a `Books` táblában (`ShelfCode`, `PurchasePrice`) |
+| `school-library-update.sql` | `SchoolLibrary` | 3.6, 04 | két új oszlop a `Books` táblában (`ShelfCode`, `PurchasePrice`); a 04. fejezet is erre az állapotra épül, ezért az 1. változat után ezt is futtasd |
 | `school-library-v2.sql` | `SchoolLibrary` | 05, 10 | 2. változat: `Books`, `Authors`, `Members`, `Loans`; a kölcsönzések dátuma a futtatás napjához igazodik |
 | `vet-clinic.sql` | `VetClinic` | 3.7, 4.6 | egyetlen `Patients` tábla |
 | `vet-clinic-v2.sql` | `VetClinic` | 5.6, 10.7 | 2. változat: `Owners`, `Patients`, `Visits` |

@@ -166,7 +166,7 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 |---|---|
 | **Témakör** | a database-first menet MySQL- vagy MariaDB-adatbázissal: XAMPP és phpMyAdmin, a `MySql.EntityFrameworkCore` szolgáltató, kapcsolati szöveg, típusmegfeleltetés, eltérések az SQL Servertől |
 | **Előfeltétel** | 03. fejezet (database-first), 11.4 („A” feladatsor) |
-| **Emlékeztető** | [MySQL-szintaxis](https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html), [phpMyAdmin dokumentáció](https://docs.phpmyadmin.net/) |
+| **Emlékeztető** | [MySQL-szintaxis](https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html), [phpMyAdmin dokumentáció](https://docs.phpmyadmin.net/en/latest/) |
 | **Becsült idő** | 2 óra |
 
 A jegyzet SQL Serverrel dolgozik, mert a Visual Studióval együtt települ (LocalDB). Ha a feladathoz MySQL-szkriptet kapsz, vagy a gépen XAMPP fut (a webes tárgyakból ismered), az API ugyanúgy elkészíthető: a controllerek, a DTO-k és a LINQ-lekérdezések nem változnak, csak az adatbázis-szolgáltató, a kapcsolati szöveg és néhány típus.
@@ -314,7 +314,7 @@ A jegyzet controllerekkel dolgozik: egy végpont egy osztály egy metódusa, az 
 
 A függelék a 02. fejezet koncertnaptárát írja át. Az adatok (`Concert`, `ConcertStore`) változatlanok, csak a controller helyett lesz más.
 
-**Olvasnivaló:** [APIs overview](https://learn.microsoft.com/aspnet/core/fundamentals/apis), [Minimal APIs quick reference](https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis) és [Tutorial: Create a Minimal API](https://learn.microsoft.com/aspnet/core/tutorials/min-web-api) (Microsoft Learn, angolul).
+**Olvasnivaló:** [APIs overview](https://learn.microsoft.com/aspnet/core/fundamentals/apis?view=aspnetcore-10.0), [Minimal APIs quick reference](https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-10.0) és [Tutorial: Create a Minimal API](https://learn.microsoft.com/aspnet/core/tutorials/min-web-api?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
 ## C.1 Az első végpontok
 
@@ -576,7 +576,7 @@ A jegyzet API-jait bárki használhatja, aki eléri a címüket. Egy valódi alk
 
 Ez a függelék a teremfoglaló API-t (06–09. fejezet) bővíti: felhasználók táblája, regisztráció, bejelentkezés, és a végpontok egy része csak tokennel érhető el.
 
-**Olvasnivaló:** [Configure JWT bearer authentication](https://learn.microsoft.com/aspnet/core/security/authentication/configure-jwt-bearer-authentication), [Simple authorization](https://learn.microsoft.com/aspnet/core/security/authorization/simple) és [Role-based authorization](https://learn.microsoft.com/aspnet/core/security/authorization/roles) (Microsoft Learn, angolul).
+**Olvasnivaló:** [Configure JWT bearer authentication](https://learn.microsoft.com/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-10.0), [Simple authorization](https://learn.microsoft.com/aspnet/core/security/authorization/simple?view=aspnetcore-10.0) és [Role-based authorization](https://learn.microsoft.com/aspnet/core/security/authorization/roles?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
 ## D.1 Fogalmak
 
@@ -912,7 +912,7 @@ Content-Type: application/json; charset=utf-8
 | Ugyanez még egyszer | `409`, „Ez a felhasználónév már foglalt.” |
 | `POST /api/auth/register` `ab` névvel, `123` jelszóval | `400`: „A jelszó legalább 8 karakter.”, „A felhasználónév 3–30 karakter.” |
 | `POST /api/auth/login` `kovacs.anna` adataival | `200`, `"role": "user"` |
-| A kapott token közepét (a második részt) visszafejted, például a [jwt.io](https://jwt.io/) oldalon | `"name": "kovacs.anna"`, `"role": "user"`, a `sub` a felhasználó azonosítója |
+| A kapott token közepét (a második részt) visszafejted, például a [jwt.io](https://www.jwt.io/) oldalon | `"name": "kovacs.anna"`, `"role": "user"`, a `sub` a felhasználó azonosítója |
 
 ## D.5 Végpontok védelme
 
@@ -1089,7 +1089,7 @@ public async Task DeleteBooking_UserRole_ReturnsForbidden()
 | egy szerver, saját kulcs | több szolgáltatás közös bejelentkezése, külső belépés (Google, Microsoft) |
 | fejlesztés `http`-n | éles futtatás **csak HTTPS-en**: a token a kérésben utazik, titkosítatlan kapcsolaton bárki elolvashatja |
 
-A teljes felhasználókezeléshez az ASP.NET Core **Identity** könyvtára való ([Introduction to Identity](https://learn.microsoft.com/aspnet/core/security/authentication/identity)), vagy egy külső bejelentkezési szolgáltatás. A fejlesztői tokenek gyors kipróbálására a `dotnet user-jwts` parancssori eszköz is jó ([Generate tokens with dotnet user-jwts](https://learn.microsoft.com/aspnet/core/security/authentication/jwt-authn)).
+A teljes felhasználókezeléshez az ASP.NET Core **Identity** könyvtára való ([Introduction to Identity](https://learn.microsoft.com/aspnet/core/security/authentication/identity?view=aspnetcore-10.0)), vagy egy külső bejelentkezési szolgáltatás. A fejlesztői tokenek gyors kipróbálására a `dotnet user-jwts` parancssori eszköz is jó ([Generate tokens with dotnet user-jwts](https://learn.microsoft.com/aspnet/core/security/authentication/jwt-authn?view=aspnetcore-10.0)).
 
 > **Vizsgaszemmel.** A bemutatón a működés mellett a forráskódot is ismertetni kell (KKK 8.4.2). Ha az alkalmazásodban van bejelentkezés, tudd megmondani: mi a különbség a `401` és a `403` között, mit tartalmaz a token, miért nem a jelszót tárolod, és hol van a titkos kulcs.
 
@@ -1112,7 +1112,7 @@ A teljes felhasználókezeléshez az ASP.NET Core **Identity** könyvtára való
 
 Eddig a programot mindig a Visual Studio indította (F5). A vizsgaremek bemutatóján, egy iskolai szerveren vagy egy társad gépén viszont Visual Studio nélkül kell futnia. A **közzététel** (publish) előállítja azt a mappát, amelyből a program önállóan elindul. A PTT a backend-tárgy első témakörében említi is: „Alkalmazás hosztolása (pl.: Heroku segítségével)”.
 
-**Olvasnivaló:** [Host and deploy ASP.NET Core](https://learn.microsoft.com/aspnet/core/host-and-deploy/) és [ASP.NET Core runtime environments](https://learn.microsoft.com/aspnet/core/fundamentals/environments) (Microsoft Learn, angolul).
+**Olvasnivaló:** [Host and deploy ASP.NET Core](https://learn.microsoft.com/aspnet/core/host-and-deploy/?view=aspnetcore-10.0) és [ASP.NET Core runtime environments](https://learn.microsoft.com/aspnet/core/fundamentals/environments?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
 ## E.1 Fejlesztés és éles futás
 
@@ -1238,7 +1238,7 @@ Az adatbázis létrehozása a célgépen:
 | Hely | Mi kell hozzá? | Olvasnivaló |
 |---|---|---|
 | a saját laptopod a bemutatón | a közzétett mappa, SQL Server (LocalDB vagy Express), a kliens | ez a függelék |
-| iskolai Windows-szerver, **IIS** webszerverrel | a *.NET Hosting Bundle* telepítése, a mappa és a `web.config` | [Host ASP.NET Core on Windows with IIS](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/) |
+| iskolai Windows-szerver, **IIS** webszerverrel | a *.NET Hosting Bundle* telepítése, a mappa és a `web.config` | [Host ASP.NET Core on Windows with IIS](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/?view=aspnetcore-10.0) |
 | **Docker**-konténer | Docker; a `dotnet publish /t:PublishContainer` képet (image) készít | [Containerize an app with dotnet publish](https://learn.microsoft.com/dotnet/core/containers/sdk-publish) |
 | felhőszolgáltató (például Azure App Service; a PTT a Herokut említi) | regisztráció, a szolgáltató leírása szerint | [Deploy to Azure App Service](https://learn.microsoft.com/azure/app-service/quickstart-dotnetcore) |
 

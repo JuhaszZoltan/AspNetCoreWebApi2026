@@ -102,7 +102,7 @@ A feladatokban szereplő nevek és adatok kitaláltak, és csak példák: a saj�
 
 A frontendről már ismered a másik oldalt: a böngészőben futó JavaScript `fetch`-csel kérést küld egy címre, és JSON-t kap vissza. Ebben a fejezetben megírod azt a programot, amelyik ezt a JSON-t adja: a webes API-t (web API). Előbb megnézed, miből áll egy HTTP kérés és válasz, aztán létrehozod az első projektedet, és lépésről lépésre saját végpontokat írsz hozzá. Az adatok ebben a fejezetben még a kódba vannak írva; adatbázis a 03. fejezettől lesz.
 
-**Olvasnivaló a fejezethez:** [Create web APIs with ASP.NET Core](https://learn.microsoft.com/aspnet/core/web-api/) és [Use .http files in Visual Studio](https://learn.microsoft.com/aspnet/core/test/http-files) (Microsoft Learn, angolul).
+**Olvasnivaló a fejezethez:** [Create web APIs with ASP.NET Core](https://learn.microsoft.com/aspnet/core/web-api/?view=aspnetcore-10.0) és [Use .http files in Visual Studio](https://learn.microsoft.com/aspnet/core/test/http-files?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
 ---
 
@@ -445,7 +445,7 @@ Content-Type: application/problem+json; charset=utf-8
 
 > **Új elem: route-paraméter és `ActionResult<T>`**
 >
-> Az útvonal kapcsos zárójeles része **route-paraméter**: az értéke az azonos nevű metódusparaméterbe kerül. A `:int` **útvonal-megkötés** ([route constraint](https://learn.microsoft.com/aspnet/core/fundamentals/routing#route-constraints)): az útvonal csak akkor illeszkedik, ha ott egész szám áll.
+> Az útvonal kapcsos zárójeles része **route-paraméter**: az értéke az azonos nevű metódusparaméterbe kerül. A `:int` **útvonal-megkötés** ([route constraint](https://learn.microsoft.com/aspnet/core/fundamentals/routing?view=aspnetcore-10.0#route-constraints)): az útvonal csak akkor illeszkedik, ha ott egész szám áll.
 >
 > ```csharp
 > [HttpGet("{day:int}")]
@@ -732,7 +732,7 @@ Mindegyiket egy új projektben vagy a `FirstApi` új controllerében oldd meg, �
 
 Egy webalkalmazás adataival négy dolgot lehet csinálni: létrehozni (create), lekérdezni (read), módosítani (update) és törölni (delete). Ez a **CRUD**, és a REST API-k legtöbb végpontja ezek valamelyike. Ebben a fejezetben egy koncertnaptár API-ját írod meg mind a négy művelettel. Az adatok még a memóriában vannak: a szerver újraindításakor visszaáll az eredeti állapot. A végpontok szerkezete viszont már pontosan olyan, mint az adatbázisos változaté lesz a 03. fejezetben.
 
-**Olvasnivaló a fejezethez:** [Tutorial: Create a controller-based web API](https://learn.microsoft.com/aspnet/core/tutorials/first-web-api), [Model validation](https://learn.microsoft.com/aspnet/core/mvc/models/validation) és [Handle errors in ASP.NET Core APIs](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling-api) (Microsoft Learn, angolul).
+**Olvasnivaló a fejezethez:** [Tutorial: Create a controller-based web API](https://learn.microsoft.com/aspnet/core/tutorials/first-web-api?view=aspnetcore-10.0), [Model validation](https://learn.microsoft.com/aspnet/core/mvc/models/validation?view=aspnetcore-10.0) és [Handle errors in ASP.NET Core APIs](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
 A fejezet végpontjai egy helyen:
 
@@ -992,7 +992,7 @@ Content-Type: application/problem+json; charset=utf-8
 >
 > Az `[ApiController]` még az action előtt ellenőrzi őket, és ha valamelyik nem teljesül, az action le sem fut: a válasz automatikusan `400 Bad Request`. A `[Required]` a hiányzó, a `null` és az üres szöveget is elutasítja.
 
-A hibás kérésre adott válasz egy szabványos hibaleírás, a **ProblemDetails** ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)): a `title` és a `status` mindig benne van, validációs hibánál az `errors` objektum is. Az `errors` kulcsai a C#-tulajdonságok nevei (`Performer`), az értéke tulajdonságonként a hibaüzenetek listája. A frontend ebből tudja kiírni a hibát az űrlap megfelelő mezője mellé.
+A hibás kérésre adott válasz egy szabványos hibaleírás, a **ProblemDetails** ([RFC 9457](https://www.rfc-editor.org/info/rfc9457/)): a `title` és a `status` mindig benne van, validációs hibánál az `errors` objektum is. Az `errors` kulcsai a C#-tulajdonságok nevei (`Performer`), az értéke tulajdonságonként a hibaüzenetek listája. A frontend ebből tudja kiírni a hibát az űrlap megfelelő mezője mellé.
 
 **Működés:**
 
@@ -4037,7 +4037,7 @@ Az adatbázis-hozzáférés a `DbContext`, ezt a service használja. Sok leírá
 
 A fejezet második felében az API „üzemeltetéséről” lesz szó: egységes hibaválaszok, napló és beállítások. A fejezet a 06. fejezet `RoomBookingApi` projektjét alakítja tovább; a záró feladat a `GymApi`.
 
-**Olvasnivaló a fejezethez:** [Dependency injection in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection), [Handle errors in ASP.NET Core APIs](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling-api), [Logging in .NET and ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/logging/), [Options pattern in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options) és [ASP.NET Core runtime environments](https://learn.microsoft.com/aspnet/core/fundamentals/environments) (Microsoft Learn, angolul).
+**Olvasnivaló a fejezethez:** [Dependency injection in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0), [Handle errors in ASP.NET Core APIs](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0), [Logging in .NET and ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/logging/?view=aspnetcore-10.0), [Options pattern in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/configuration/options?view=aspnetcore-10.0) és [ASP.NET Core runtime environments](https://learn.microsoft.com/aspnet/core/fundamentals/environments?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
 ---
 
@@ -4646,7 +4646,7 @@ Eddig az API-t a `.http` fájlból hívtad. Az API-t azonban kliensek használj�
 
 A kliens kódját nem neked kell megírnod: a jegyzet `data/ROOM-BOOKING-CLIENT` mappájában van (`index.html` és `app.js`). A HTML-t, a CSS-t és a JavaScriptet a webprogramozás órákról ismered; a fejléc linkjei segítenek, ha valamit elfelejtettél. A záró feladatban már te írsz klienst.
 
-**Olvasnivaló a fejezethez:** [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/docs/Web/HTTP/Guides/CORS) (MDN), [Enable Cross-Origin Requests (CORS) in ASP.NET Core](https://learn.microsoft.com/aspnet/core/security/cors), [Static files in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/static-files) és [OpenAPI support in ASP.NET Core API apps](https://learn.microsoft.com/aspnet/core/fundamentals/openapi/overview) (Microsoft Learn, angolul).
+**Olvasnivaló a fejezethez:** [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/docs/Web/HTTP/Guides/CORS) (MDN), [Enable Cross-Origin Requests (CORS) in ASP.NET Core](https://learn.microsoft.com/aspnet/core/security/cors?view=aspnetcore-10.0), [Static files in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/static-files?view=aspnetcore-10.0) és [OpenAPI support in ASP.NET Core API apps](https://learn.microsoft.com/aspnet/core/fundamentals/openapi/overview?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
 ---
 
@@ -5007,7 +5007,7 @@ Ebben a fejezetben **integrációs teszteket** írunk: a teszt az egész API-t e
 
 A fejezet a 08. fejezet végén kész `RoomBookingApi`-t teszteli. A záró feladatban a `GymApi` tesztjeit írod meg.
 
-**Olvasnivaló a fejezethez:** [Integration tests in ASP.NET Core](https://learn.microsoft.com/aspnet/core/test/integration-tests) és [Choosing a testing strategy](https://learn.microsoft.com/ef/core/testing/choosing-a-testing-strategy) (Microsoft Learn, angolul).
+**Olvasnivaló a fejezethez:** [Integration tests in ASP.NET Core](https://learn.microsoft.com/aspnet/core/test/integration-tests?view=aspnetcore-10.0) és [Choosing a testing strategy](https://learn.microsoft.com/ef/core/testing/choosing-a-testing-strategy) (Microsoft Learn, angolul).
 
 ---
 
@@ -5429,7 +5429,7 @@ Eddig a szerver adatot küldött (JSON), az oldalt pedig a böngészőben futó 
 
 A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary` adatbázisára: könyvlista kereséssel, adatlap, új könyv, módosítás és törlés űrlappal. A 10.6 feladatban ugyanebbe a projektbe API is kerül, és a két felület ugyanazt a service-t használja. A záró feladatban az állatorvosi rendelő kap weboldalt.
 
-**Olvasnivaló a fejezethez:** [Overview of ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/mvc/overview) és [Get started with ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/tutorials/first-mvc-app/start-mvc) (Microsoft Learn, angolul; az utóbbi egy teljes, lépésenként vezetett filmes alkalmazás).
+**Olvasnivaló a fejezethez:** [Overview of ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/mvc/overview?view=aspnetcore-10.0) és [Get started with ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/tutorials/first-mvc-app/start-mvc?view=aspnetcore-10.0) (Microsoft Learn, angolul; az utóbbi egy teljes, lépésenként vezetett filmes alkalmazás).
 
 ---
 
@@ -5789,7 +5789,7 @@ A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary
 **Továbbfejlesztési lehetőségek:**
 
 - Az adatlapon legyen ott, hány példány van éppen kikölcsönözve (a `Loans` táblából, ahol a `ReturnDate` üres), `ViewData`-ban átadva.
-- A 404 helyett barátságos oldal: `app.UseStatusCodePagesWithReExecute("/home/notfound");` és egy `NotFound` action nézettel. Nézz utána a Learn [Handle errors in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling) oldalán.
+- A 404 helyett barátságos oldal: `app.UseStatusCodePagesWithReExecute("/home/notfound");` és egy `NotFound` action nézettel. Nézz utána a Learn [Handle errors in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/error-handling?view=aspnetcore-10.0) oldalán.
 
 ---
 ## 10.4 Új könyv űrlappal
@@ -6378,7 +6378,7 @@ LibraryWeb.Dtos.BookDto]'.
 |---|---|
 | **Témakör** | a helyszíni vizsgarész backend-feladata; a megoldás menete időtervvel; ellenőrzőlista és tíz gyakori hiba; három gyakorló feladatsor 2 pontos tételekre bontott pontozással |
 | **Előfeltétel** | 01–08. fejezet |
-| **Emlékeztető** | [ASP.NET Core Web API](https://learn.microsoft.com/aspnet/core/web-api/) (Microsoft Learn) |
+| **Emlékeztető** | [ASP.NET Core Web API](https://learn.microsoft.com/aspnet/core/web-api/?view=aspnetcore-10.0) (Microsoft Learn) |
 | **Becsült idő** | 2 hét (három próbavizsga, egyenként 60 perc, és a megbeszélésük) |
 
 Ez a fejezet nem hoz új anyagot: a vizsga helyszíni részének backend-feladatára készít fel. Megmutatja, mit kér a KKK, milyen sorrendben érdemes dolgozni, mire figyelj a végén, és ad három teljes, kitalált feladatsort, pontozótáblával. A feladatsorokat úgy oldd meg, mint a vizsgán: órával, a jegyzet és a saját korábbi projektjeid nélkül, csak a Microsoft Learn oldalaival.

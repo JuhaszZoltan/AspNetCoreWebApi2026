@@ -12,4 +12,5 @@ Az első változat.
 - 11. fejezet: a helyszíni backend-feladat menete, ellenőrzőlista, tíz gyakori hiba, három teljes feladatsor („A”, „B”, „C”) adatbázis-szkripttel, mintaválaszokkal, pontozótáblával és önellenőrző táblázattal.
 - Kiegészítők (`aspnet-appendices.md`): A – hibaelhárítás tünet szerint; B – MySQL és MariaDB (XAMPP); C – Minimal API; D – hitelesítés JWT-vel; E – közzététel.
 - Adatbázis-szkriptek (SQL Server és egy MySQL-változat), a teremfoglaló kezdőadatai és kész webes kliense a `data` mappában, leírásuk a `data/README.md` fájlban.
+- Képernyőképek (29 ábra) számozott jelölésekkel és jelmagyarázattal: a Visual Studio ablakai (új projekt, `.http` fájl és Endpoints Explorer, NuGet, migrációk és SQL Server Object Explorer, naplózás és indítási profilok, Test Explorer, MVC-sablon) és a kész weboldalak; a kiegészítőkben a hibakeresés és a `.http` fájl buktatói.
 - PDF-építés: `tools/build.sh` (pandoc és Chromium).

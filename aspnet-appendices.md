@@ -4,7 +4,7 @@
 <!-- pdf-only
 <div class="cover-school">
 <img src="img/school-logo.png" alt="logó">
-<p>Nógrád Megyei Szakképzési Centrum<br><strong>Szent-Györgyi Albert Technikum</strong></p>
+<p>Nógrád Megyei Szakképzési Centrum<br><strong><a href="https://szentgyorgyi-nmszc.hu/">Szent-Györgyi Albert Technikum</a></strong></p>
 </div>
 <p class="cover-title">ASP.NET Core Web API</p>
 <p class="cover-sub">Kiegészítők a jegyzethez: hibaelhárítás, MySQL, Minimal API, JWT, közzététel</p>
@@ -58,7 +58,15 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 
 **A kivétel első sora a fontos.** Egy `500`-as hibánál a konzolban hosszú szöveg jelenik meg. Az első sor a kivétel típusa és üzenete, az `at …` sorok a hívási lánc: abból a saját kódod sorait keresd (a projekt nevével kezdődő sorokat). Ha az üzenet `See the inner exception for details.`-re végződik, a valódi ok lejjebb, a `--->` jellel kezdődő sorban van. Egy `DbUpdateException` alatt például ott az SQL Server üzenete (5.5).
 
-**Hibakeresés közben megáll a Visual Studio.** Ha F5-tel indítod a programot, és egy actionben kivétel keletkezik, a Visual Studio megállítja a futást a hibás sornál (*Exception User-Unhandled*), és a `.http` fájl addig nem kap választ. Az F5 továbbengedi, a válasz `500` lesz. Ha csak a válaszra vagy kíváncsi, indítsd a programot hibakeresés nélkül: Ctrl + F5.
+**Hibakeresés közben megáll a Visual Studio.** Ha F5-tel indítod a programot, és egy actionben kivétel keletkezik, a Visual Studio megállítja a futást a hibás sornál (*Exception User-Unhandled*), és a `.http` fájl addig nem kap választ. Az F5 vagy a *Continue* gomb továbbengedi: a válasz `500` lesz, vagy ha a kivételt a 7.3 kivételkezelője alakítja válasszá, annak a státuszkódja (például `409`). Ha csak a válaszra vagy kíváncsi, indítsd a programot hibakeresés nélkül: Ctrl + F5.
+
+**Képernyőkép:** a Visual Studio megállt egy saját kivételnél (F5-tel indítva, ütköző foglalásnál).
+
+<p class="figure"><img class="shot" src="img/shot_vs_exception.png" alt="A BookingService.cs a throw new ConflictException sornál, alatta az Exception User-Unhandled ablak" width="620"></p>
+
+① a sor, ahol a kivétel keletkezett\
+② *Exception User-Unhandled*: a kivétel típusa és üzenete\
+③ *Continue*: továbbengedi a futást
 
 **Egyszerre egy hibát.** Javíts ki egy hibát, fordíts, próbáld újra. Ha a hibaüzenetet nem érted, másold ki az első sorát, és keress rá: a Microsoft Learn és a Stack Overflow szinte mindegyikre ad magyarázatot.
 
@@ -87,6 +95,7 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 | `The migration '…' has already been applied to the database.` | lefutott migrációt próbáltál a `Remove-Migration`-nel törölni | előbb vissza: `Update-Database «előző migráció»` (6.2) |
 | `Scaffold-DbContext`: `The following file(s) already exist …` | az osztályok már megvannak | a parancs végére `-Force` (3.6) |
 | `Scaffold-DbContext`: `Build failed.` | a projekt nem fordul le | előbb javítsd a fordítási hibákat (*Error List*) |
+| a NuGet-csomag telepítése `NU1202: Package Microsoft.EntityFrameworkCore.SqlServer 11.0.0 is not compatible with net10.0` hibával leáll | a csomag újabb .NET-hez készült (a *Version* lista alapértéke a legújabb) | a legfrissebb 10.0.x verziót válaszd (3.2) |
 | a *Package Manager Console* nem ismeri a `Scaffold-DbContext` parancsot | hiányzik a `Microsoft.EntityFrameworkCore.Tools` csomag | telepítsd (3.2), a verziója egyezzen a többi EF-csomagéval |
 | `A connection was successfully established with the server, but then an error occurred …` (tanúsítványhiba) | SQL Server Express vagy teljes SQL Server, titkosított kapcsolattal | a kapcsolati szöveg végére `;TrustServerCertificate=True` (E.4) |
 | `DbUpdateException: … See the inner exception for details.` | az adatbázis elutasította a mentést: idegen kulcs, egyedi index, `CHECK` megkötés | nézd meg a belső kivételt; ellenőrizd az adatot mentés előtt, és adj `400`-at vagy `409`-et (5.5, 6.4) |
@@ -120,10 +129,25 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 |---|---|---|
 | nem jelenik meg a *Send request* link | a fájl kiterjesztése nem `.http` | *Add → New Item → HTTP File* (1.1) |
 | két kérés összefolyik | hiányzik közöttük a `###` sor | minden kérés közé `###` |
+| a *Generate Request* kérése az előző kérés törzsébe kerül | a Visual Studio a generált kérés után tesz `###` sort, elé nem, és a fájl nem `###` sorral végződött | a fájl mindig `###` sorral végződjön; a jegyzet `.http` fájljai így végződnek |
+| a *Generate Request* után a kérések nem jutnak el a `http` profillal futó szerverig | a Visual Studio a `@…_HostAddress` változót a `https` címre írta át | indítsd `https` profillal, vagy írd vissza a változót a `http` címre |
 | a kérés nem jut el a szerverig (`connection refused`, időtúllépés) | nem fut a szerver, vagy a változóban (`@…_HostAddress`) más port áll, mint a `launchSettings.json`-ban | indítsd el; a port egyezzen a futó profiléval |
 | a szerver nem kapja meg a törzset | nincs üres sor a fejlécek és a JSON között | üres sor a `Content-Type` után (2.2) |
 | az Endpoints Explorer egy végpontot kétszer mutat, egyszer `{id:int}`-tel, egyszer `{id}`-vel és nagybetűs controllernévvel | az ablak a végpontokat a forráskódból is, a futó programból is összegyűjti, és a kettő szövege nem egyezik | a `{id:int}`-es bejegyzésből generálj kérést: a másikból az azonosító a query stringbe kerül (`?id=1`), és a kérés `404`/`405` lesz |
 | az Endpoints Explorer üres | a projekt még nem fordult le, vagy nem az API projekt van kijelölve | fordíts (Ctrl + Shift + B), majd frissítsd az ablakot |
+
+**Képernyőkép:** a generált kérés (93. sor) előtt nincs `###`, ezért az 1.6 kérésének törzse lett.
+
+<p class="figure"><img class="shot" src="img/shot_vs_no_separator.png" alt="A .http fájl vége: az Accept sor után üres sor, majd a generált GET kérés ### nélkül" width="420"></p>
+
+① a generált kérés: az előző kérés törzseként küldi el a Visual Studio
+
+**Képernyőkép:** ugyanaz a végpont kétszer az Endpoints Explorerben.
+
+<p class="figure"><img class="shot" src="img/shot_vs_endpoints_duplicates.png" alt="Endpoints Explorer: a lunches és a numbers végpont kétszer, egyszer :int megkötéssel, egyszer nagybetűs controllernévvel" width="400"></p>
+
+① `/api/lunches/{day:int}` és `/api/Lunches/{day}`: ugyanaz a végpont; a `{day:int}`-es sorból generálj kérést\
+② ugyanígy a `numbers` végpont
 
 ## A.6 A kliens és a böngésző
 

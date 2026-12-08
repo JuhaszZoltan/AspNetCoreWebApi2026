@@ -4,7 +4,7 @@
 <!-- pdf-only
 <div class="cover-school">
 <img src="img/school-logo.png" alt="logó">
-<p>Nógrád Megyei Szakképzési Centrum<br><strong>Szent-Györgyi Albert Technikum</strong></p>
+<p>Nógrád Megyei Szakképzési Centrum<br><strong><a href="https://szentgyorgyi-nmszc.hu/">Szent-Györgyi Albert Technikum</a></strong></p>
 </div>
 <p class="cover-title">ASP.NET Core Web API</p>
 <p class="cover-sub">Jegyzet és feladatgyűjtemény a backend-vizsgarészekhez</p>
@@ -157,11 +157,83 @@ Content-Type: application/json; charset=utf-8
 **Működés:**
 
 1. Visual Studio 2026: *Create a new project*, a sablon az **ASP.NET Core Web API** (C#). A *Native AOT* változat nem kell.
+
+**Képernyőkép:** a sablon kiválasztása (*Create a new project*).
+
+<p class="figure"><img class="shot" src="img/shot_vs_new_project.png" alt="Create a new project ablak, a szűrt listában az ASP.NET Core Web API sablon" width="600"></p>
+
+① a szűrők: *C#*, *All platforms*, *API*\
+② az **ASP.NET Core Web API** sablon\
+③ *Next*
+
 2. A projekt neve `FirstApi`. A mappa legyen egy saját `aspnet` mappád `ch01` almappája. Pipáld be a *Place solution and project in the same directory* lehetőséget.
+
+**Képernyőkép:** a projekt neve és helye (*Configure your new project*). A képen a Visual Studio alapértelmezett mappája látszik.
+
+<p class="figure"><img class="shot" src="img/shot_vs_configure.png" alt="Configure your new project ablak: projektnév, hely, a megoldás ugyanabban a mappában" width="560"></p>
+
+① *Project name*\
+② *Location*: a `...` gombbal válaszd ki a saját `aspnet\ch01` mappádat\
+③ *Place solution and project in the same directory*\
+④ *Next*
+
 3. A következő ablakban: *Framework*: **.NET 10.0 (Long Term Support)**; *Authentication type*: *None*; a *Configure for HTTPS* maradjon bepipálva; az *Enable OpenAPI support* elől vedd ki a pipát (a 8.4 feladatban kapcsoljuk vissza); a **Use controllers** legyen bepipálva. A többi jelölőnégyzet maradjon üresen.
+
+**Képernyőkép:** a projekt további beállításai (*Additional information*).
+
+<p class="figure"><img class="shot" src="img/shot_vs_additional.png" alt="Additional information ablak: .NET 10.0, HTTPS bepipálva, OpenAPI kikapcsolva, Use controllers bepipálva" width="560"></p>
+
+① *Framework*: .NET 10.0 (Long Term Support); a listában a .NET 11.0 is szerepel, ne azt válaszd\
+② *Configure for HTTPS*: bepipálva\
+③ *Enable OpenAPI support*: üres\
+④ *Use controllers*: bepipálva; nélküle Minimal API-s projekt készül (C függelék)\
+⑤ *Create*
+
 4. Indítsd el a projektet a zöld nyíllal (*https*), vagy a Ctrl + F5 billentyűkkel. Megnyílik egy konzolablak: ez maga a szerver. Ne zárd be, amíg kéréseket küldesz.
+
+**Képernyőkép:** a szerver konzolablaka indítás után.
+
+<p class="figure"><img class="shot" src="img/shot_vs_console.png" alt="Konzolablak: Now listening on https és http címen, Application started, Hosting environment: Development" width="600"></p>
+
+① a két cím, amelyen a szerver figyel (nálad más a portszám)\
+② a szerver fut; a Ctrl + C leállítja\
+③ a környezet: `Development` (7.5)
+
 5. Nyisd meg a `FirstApi.http` fájlt, és kattints a kérés fölötti *Send request* feliratra. A válasz a szerkesztő jobb oldalán jelenik meg.
+
+**Képernyőkép:** a `.http` fájl és a válasz.
+
+<p class="figure"><img class="shot" src="img/shot_vs_http_response.png" alt="A FirstApi.http fájl a kéréssel, jobb oldalon a 200 OK válasz JSON-törzse" width="650"></p>
+
+① *Send request*: elküldi az alatta álló kérést\
+② a státuszkód, a válaszidő és a válasz mérete\
+③ a válasz fülei: a törzs (*Body*), a fejlécek (*Headers*) és a teljes válasz szövegként (*Raw*)\
+④ a JSON-törzs; a hőmérséklet és a leírás véletlenszerű
+
 6. Nyisd meg az Endpoints Explorert, és keresd meg benne a `/WeatherForecast` végpontot. Generálj belőle kérést, és küldd el ezt is.
+
+**Képernyőkép:** az Endpoints Explorer megnyitása.
+
+<p class="figure"><img class="shot" src="img/shot_vs_view_menu.png" alt="View menü, Other Windows almenü, benne az Endpoints Explorer" width="420"></p>
+
+① *View → Other Windows*\
+② *Endpoints Explorer*
+
+**Képernyőkép:** kérés generálása (jobb kattintás a végponton).
+
+<p class="figure"><img class="shot" src="img/shot_vs_generate_menu.png" alt="Endpoints Explorer, a végpont helyi menüjében a Generate Request" width="360"></p>
+
+① a végpont\
+② *Generate Request*
+
+**Képernyőkép:** a generált kérés a `.http` fájl végén.
+
+<p class="figure"><img class="shot" src="img/shot_vs_generated_request.png" alt="A FirstApi.http fájl, a végén a generált GET kérés és utána ### sor" width="420"></p>
+
+① a Visual Studio a változót a `https` címre írta át (ha a `http` profillal indítottad, írd vissza)\
+② a generált kérés\
+③ a Visual Studio a generált kérés **után** tesz `###` sort, elé nem: a fájl mindig `###` sorral végződjön, különben az új kérés az előzőbe olvad (A.5)
+
 7. Nézd meg a projekt fájljait (lásd a következő dobozt). Állítsd le a szervert: zárd be a konzolablakot, vagy a Visual Studióban *Debug → Stop Debugging* (Shift + F5).
 
 > **Új elem: a projekt felépítése**
@@ -170,6 +242,17 @@ Content-Type: application/json; charset=utf-8
 > - `Controllers` mappa: a végpontokat tartalmazó osztályok. A sablon egyet hoz: `WeatherForecastController`.
 > - `Properties\launchSettings.json`: indítási profilok. A `http` és a `https` profil megadja, melyik címen és porton figyel a szerver. A portszám gépenként más.
 > - `appsettings.json`: beállítások. A 03. fejezetben ide kerül az adatbázis elérése.
+
+**Képernyőkép:** a sablon fájljai a *Solution Explorer*ben.
+
+<p class="figure"><img class="shot" src="img/shot_vs_solution_template.png" alt="Solution Explorer: Properties, Controllers, appsettings.json, FirstApi.http, Program.cs, WeatherForecast.cs" width="280"></p>
+
+① `Properties\launchSettings.json`\
+② `Controllers` mappa\
+③ `appsettings.json`\
+④ `FirstApi.http`\
+⑤ `Program.cs`\
+⑥ `WeatherForecast.cs`: a válasz egy elemének osztálya
 
 **Ellenőrizd:**
 
@@ -1452,6 +1535,14 @@ Nyiss egy új lekérdezést az adatbázison (jobb kattintás a `SchoolLibrary`-n
 > - `Microsoft.EntityFrameworkCore.Tools`: a generáláshoz és a migrációhoz szükséges parancsok.
 >
 > A csomag verziója a projektével egyezzen: a .NET 10-es projekthez a **10.0.x** verziót válaszd a *Version* listából, akkor is, ha újabbat is felkínál.
+
+**Képernyőkép:** a csomag verziója a NuGet-ablakban.
+
+<p class="figure"><img class="shot" src="img/shot_vs_nuget_versions.png" alt="NuGet csomagkezelő: a Version lenyíló listában Latest stable 11.0.0, 11.0.0, 10.0.15 és régebbiek" width="360"></p>
+
+① *Version*\
+② *Latest stable 11.0.0*: a .NET 11-hez való, .NET 10-es projektben a telepítés `NU1202` hibával leáll (A.3)\
+③ a legfrissebb 10.0.x: ezt válaszd
 
 **Működés:**
 
@@ -3608,6 +3699,38 @@ public class ApplicationDbContext(
 3. `Add-Migration AddEquipmentAndClasses`. Nézd végig a migrációt, mielőtt lefuttatod: keresd meg benne az `EquipmentRoom` táblát, az egyedi indexeket (`unique: true`) és a `CHECK` megkötést.
 4. `Update-Database`, majd nézd meg a táblákat az *SQL Server Object Explorerben*.
 
+**Képernyőkép:** az `Update-Database` a *Package Manager Console*-ban. A képen üres adatbázison fut, ezért mindhárom migráció lefut; nálad csak az `AddEquipmentAndClasses`.
+
+<p class="figure"><img class="shot" src="img/shot_vs_pmc_update.png" alt="Package Manager Console: Update-Database, Build succeeded, Applying migration sorok, Done." width="650"></p>
+
+① a parancs\
+② a migráció előtt az EF Core zárolja az adatbázist, hogy egyszerre csak egy migráció fusson\
+③ a migrációk időrendben; minden üzenet kétszer jelenik meg, ez nem hiba\
+④ `Done.`: kész
+
+**Képernyőkép:** a `Migrations` mappa.
+
+<p class="figure"><img class="shot" src="img/shot_vs_migrations_folder.png" alt="Solution Explorer: a Migrations mappában három migráció és a ModelSnapshot fájl" width="260"></p>
+
+① a migrációk; a név eleje a létrehozás időpontja\
+② a modell pillanatképe (`ApplicationDbContextModelSnapshot.cs`)
+
+**Képernyőkép:** az adatbázis az *SQL Server Object Explorer*ben (*View → SQL Server Object Explorer*). A gép neve kitakarva.
+
+<p class="figure"><img class="shot" src="img/shot_vs_ssox.png" alt="SQL Server Object Explorer: a LocalDB alatt a RoomBooking adatbázis táblái" width="320"></p>
+
+① a LocalDB: `(localdb)\MSSQLLocalDB`\
+② a `RoomBooking` adatbázis\
+③ `__EFMigrationsHistory`: a lefuttatott migrációk listája\
+④ a modell táblái; az `EquipmentRoom` a kapcsolótábla
+
+**Képernyőkép:** az `__EFMigrationsHistory` tartalma (jobb kattintás a táblán, *View Data*).
+
+<p class="figure"><img class="shot" src="img/shot_vs_migrations_history.png" alt="Az __EFMigrationsHistory tábla adatai: MigrationId és ProductVersion oszlop" width="360"></p>
+
+① `MigrationId`: a lefuttatott migrációk neve\
+② `ProductVersion`: az EF Core verziója, amellyel lefutottak
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -4554,6 +4677,29 @@ Az adatbázis legyen a kezdőadatok állapotában.
 4. Az `appsettings.Development.json` `LogLevel` szakaszába: `"RoomBookingApi": "Debug"`. Így a saját kategóriáid Debug-bejegyzései fejlesztés közben megjelennek, élesben nem.
 5. Vedd fel a `production` profilt, és indítsd el vele is az API-t.
 
+**Képernyőkép:** az indítási profil kiválasztása.
+
+<p class="figure"><img class="shot" src="img/shot_vs_profiles.png" alt="Az indítógomb melletti lista: https, http, production, WSL, IIS Express" width="340"></p>
+
+① a legfelső sor a kiválasztott profillal indít\
+② a `launchSettings.json` profiljai, köztük az új `production`; a *WSL* és az *IIS Express* nem kell
+
+**Képernyőkép:** a konzol a `production` profillal.
+
+<p class="figure"><img class="shot" src="img/shot_vs_console_production.png" alt="Konzolablak: Now listening on http://localhost:5194, Hosting environment: Production" width="620"></p>
+
+① csak a profilban megadott `http` cím\
+② `Hosting environment: Production`
+
+**Képernyőkép:** a konzol a `http` profillal, néhány kérés után.
+
+<p class="figure"><img class="shot" src="img/shot_vs_console_log.png" alt="Konzolablak: warn, info és dbug naplóbejegyzések" width="620"></p>
+
+① `warn`: a `http` profilnak nincs `https` címe, ezért a `UseHttpsRedirection` nem tud átirányítani; ártalmatlan (A.2)\
+② `warn`: ütköző foglalás (7.4)\
+③ `info`: új foglalás, törlés (7.4)\
+④ `dbug`: a 3. lépés bejegyzése; csak a `Development` környezetben látszik
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -4743,6 +4889,13 @@ Vary: Origin
 4. Vedd fel a házirendet és a `UseCors` sort, indítsd újra az API-t, és frissítsd az oldalt.
 5. Próbáld ki az űrlapot az Ellenőrizd táblázat szerint.
 
+**Képernyőkép:** a kliens a CORS-házirenddel, *Foglalás* üres űrlappal.
+
+<p class="figure"><img class="shot" src="img/shot_web_client.png" alt="A teremfoglaló kliens: balra a nap három foglalása, jobbra az űrlap piros hibaüzenetekkel" width="640"></p>
+
+① a nap foglalásai az API-ból\
+② az API `400`-as válaszának üzenetei, mezőnként
+
 **Ellenőrizd:**
 
 Az adatbázis legyen a kezdőadatok állapotában.
@@ -4817,6 +4970,10 @@ Az API oldalán három dolog fontos:
 - **A `http` profil.** Az emulátor a fejlesztői tanúsítványt nem fogadja el, ezért a mobil kliens `http`-n hívja az API-t (a MAUI-jegyzet leírja, hogyan kell ezt az Androidon engedélyezni).
 - **CORS nem kell.** A CORS a böngésző szabálya; egy natív alkalmazás bármelyik címről olvashat választ. (A telefon böngészőjében futó webes kliensre viszont ugyanúgy érvényes, mint a gépen.)
 - **Egyforma válaszok.** A mobil kliens ugyanazt a JSON-t kapja: camelCase nevek, a dátum `"2027-03-15"`, az idő `"09:30:00"` formájú szöveg, a hiba ProblemDetails. Ha az API következetes, minden kliens ugyanazzal a kóddal dolgozhatja fel.
+
+**Képernyőkép:** a kliens telefonnézetben (Pixel 7): felül a foglalások, alattuk az űrlap.
+
+<p class="figure"><img class="shot" src="img/shot_web_client_phone.png" alt="A teremfoglaló kliens keskeny képernyőn: a táblázat felül, az űrlap alatta" width="230"></p>
 
 **Ellenőrizd:**
 
@@ -5112,6 +5269,21 @@ További hasznos ellenőrzések: `Assert.True(feltétel)`, `Assert.Contains(elem
 3. `GetRooms_ByEquipment_ReturnsMatchingRooms(string equipment, int expectedCount)` három adatsorral: `projektor` 6, `zongora` 1, `lézer` 0. A darabszámon kívül ellenőrizze, hogy minden visszaadott terem felszerelései között ott van a keresett: `Assert.All(rooms, room => Assert.Contains(equipment, room.Equipment));`.
 4. Futtasd a teszteket. Utána írd át a 10 termes tesztben az elvárt számot 11-re, és nézd meg a hibaüzenetet.
 
+**Képernyőkép:** a *Test Explorer* a hibás elvárt értékkel. A képen a fejezet végi állapot látszik (17 teszt), a 9.2 után nálad 9 van.
+
+<p class="figure"><img class="shot" src="img/shot_vs_tests_red.png" alt="Test Explorer: 16 zöld és 1 piros teszt, a piros sor mellett a hibaüzenet" width="640"></p>
+
+① a sikertelen tesztek száma\
+② a piros teszt\
+③ a hibaüzenet
+
+**Képernyőkép:** a teszt részletei: kattints a tesztre a *Test Explorer*ben.
+
+<p class="figure"><img class="shot" src="img/shot_vs_test_detail.png" alt="Test Detail Summary: a teszt neve, a forrássor, Expected: 11, Actual: 10" width="320"></p>
+
+① a teszt neve és a forrásfájl sora\
+② az elvárt és a tényleges érték
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -5341,6 +5513,14 @@ A dokumentációba a jelentés mellé egy rövid összefoglaló kell, amelyet eg
 2. Nyisd meg a `TestResults/test-results.html` fájlt a böngészőben.
 3. Készíts képernyőképet a *Test Explorer*ről is, amikor minden teszt zöld.
 
+**Képernyőkép:** minden teszt zöld.
+
+<p class="figure"><img class="shot" src="img/shot_vs_tests_green.png" alt="Test Explorer: 17 teszt, mind zöld" width="560"></p>
+
+① *Run All Tests*\
+② az összes, a sikeres és a sikertelen tesztek száma\
+③ a tesztek osztályonként; a `[Theory]` adatsorai külön sorban
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -5514,6 +5694,19 @@ A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary
 1. Visual Studio 2026: *Create a new project*, a sablon az **ASP.NET Core Web App (Model-View-Controller)** (C#). A projekt neve `LibraryWeb`, a mappa a saját `aspnet` mappád `ch10` almappája, a *Place solution and project in the same directory* legyen bepipálva.
 2. A következő ablakban: *Framework*: **.NET 10.0 (Long Term Support)**; *Authentication type*: *None*; a *Configure for HTTPS* maradjon bepipálva; a többi jelölőnégyzet maradjon üresen.
 3. Indítsd el (*https*), és nézd meg a két oldalt (*Home*, *Privacy*). Utána a *Solution Explorer*ben: `Controllers` (egy controller), `Models` (egy osztály), `Views` (controllerenként egy mappa és a `Shared`), `wwwroot` (CSS, JavaScript; a `lib` mappában a Bootstrap és a jQuery, ezeket a sablon hozza).
+
+**Képernyőkép:** az MVC-sablon fájljai.
+
+<p class="figure"><img class="shot" src="img/shot_vs_mvc_solution.png" alt="Solution Explorer: wwwroot, Controllers, Models, Views mappa, _Layout, _ViewImports, _ViewStart, Program.cs" width="280"></p>
+
+① `wwwroot\lib`: Bootstrap, jQuery, jQuery Validation\
+② `Controllers`\
+③ `Models`\
+④ `Views\Home`: a `HomeController` nézetei, actionönként egy\
+⑤ `Views\Shared\_Layout.cshtml`: a közös keret (menü, lábléc)\
+⑥ `_ViewImports.cshtml`, `_ViewStart.cshtml`: minden nézetre érvényes beállítások\
+⑦ `Program.cs`
+
 4. A `_Layout.cshtml`-ben: `<html lang="hu">`; a `<title>` vége és a márkanév (`navbar-brand`) `Iskolai könyvtár` legyen, a `LibraryWeb` szöveg helyett; a *Home* menüpont felirata `Kezdőlap`, a *Privacy* menüponté és a lábléc linkjéé `Adatvédelem`.
 5. Új osztály a `Models` mappában:
 
@@ -5699,6 +5892,13 @@ A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary
    ```
 
 8. A `_Layout.cshtml` menüjébe, a *Kezdőlap* után új menüpont: `Könyvek` (`asp-controller="Books"`, `asp-action="Index"`).
+
+**Képernyőkép:** a könyvek listája keresés után.
+
+<p class="figure"><img class="shot" src="img/shot_web_book_search.png" alt="Könyvek oldal: keresőmező jókai szöveggel, három találat, két könyvnél kötelező jelvény" width="560"></p>
+
+① a keresőűrlap `GET` kérést küld: `/books?search=jókai`\
+② a kötelező olvasmány jelvénye
 
 **Ellenőrizd:**
 
@@ -5950,6 +6150,10 @@ A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary
    ```
 
    A `_ValidationScriptsPartial` a sablon része: betölti a jQuery Validation könyvtárat, amely a `data-val-…` attribútumokból dolgozik. A layout a `@RenderSectionAsync("Scripts", …)` helyére teszi, a többi szkript után.
+
+**Képernyőkép:** az új könyv űrlapja üres *Mentés* után.
+
+<p class="figure"><img class="shot" src="img/shot_web_book_form.png" alt="Új könyv űrlap öt piros hibaüzenettel a mezők alatt" width="420"></p>
 
 **Ellenőrizd:**
 
@@ -6312,6 +6516,13 @@ Location: http://localhost:5271/api/books/41     ← nálad más port lesz
 - `/patients/details/{id}`: a páciens adatai (`dl class="row"`), a gazdi neve és telefonszáma (ha nincs: „nincs telefonszám”). Alatta a vizitek táblázata dátum szerint csökkenő sorrendben (Dátum, Ok, Díj (Ft) ezres tagolással: `ToString("N0")`), alatta „Összesen: … Ft”. Ha még nem volt vizit: „Még nem járt nálunk.” Nem létező páciensre 404.
 - Új vizit: *Új vizit* gomb az adatlapon, a cím `/visits/create?patientId=…` (egy `VisitsController`). Az oldal címe „Új vizit: «páciens neve»”; a mezők: Dátum (alapértéke a mai nap), Ok, Díj (Ft). A `VisitInputDto`: a dátum `DateOnly?`, kötelező, `[DataType(DataType.Date)]` attribútummal, hogy dátumválasztó legyen (nélküle sima szövegmező); az ok kötelező, legfeljebb 100 karakter; a díj kötelező, 0 és 500 000 között. Jövőbeli dátumra: „A vizit dátuma nem lehet a jövőben.”. Mentés után vissza az adatlapra, „A vizit rögzítve.” üzenettel.
 - Az új vizit űrlapjának címében ott kell lennie a páciens azonosítójának: `asp-route-patientId` (miért? lásd a „Mi a hiba?” E részét).
+
+**Képernyőkép:** a kész kezdőlap.
+
+<p class="figure"><img class="shot" src="img/shot_web_patients.png" alt="Páciensek oldal: fajszűrő, 10 páciens táblázata, négy nincs oltva jelvény" width="560"></p>
+
+① a faj szerinti szűrés\
+② „nincs oltva” jelvény
 
 **Ellenőrizd:**
 

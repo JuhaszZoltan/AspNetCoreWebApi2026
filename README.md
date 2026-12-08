@@ -97,7 +97,7 @@ A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 
 Összeállította: [Juhász Zoltán](https://www.linkedin.com/in/juhaszzoltan/).
 
-Készült a Nógrád Megyei Szakképzési Centrum Szent-Györgyi Albert Technikuma számára.
+Készült az [NMSZC Szent-Györgyi Albert Technikum](https://szentgyorgyi-nmszc.hu/) számára.
 
 ## Licenc
 

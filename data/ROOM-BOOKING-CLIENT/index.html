@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teremfoglaló</title>
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
+</head>
+<body>
+  <main class="container py-4">
+    <h1 class="h3 mb-4">Teremfoglaló</h1>
+    <div class="row g-4">
+      <section class="col-lg-7">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <label for="date" class="form-label mb-0">Nap:</label>
+          <input type="date" id="date" class="form-control w-auto"
+            value="2027-03-15">
+        </div>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>Időpont</th>
+                <th>Terem</th>
+                <th>Esemény</th>
+                <th>Foglaló</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="bookings"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="text-secondary d-none">Erre a napra nincs foglalás.</p>
+      </section>
+      <section class="col-lg-5">
+        <h2 class="h5 mb-3">Új foglalás a kiválasztott napra</h2>
+        <div id="message" class="alert d-none"></div>
+        <form id="booking-form" novalidate>
+          <div class="mb-3">
+            <label for="roomId" class="form-label">Terem</label>
+            <select id="roomId" name="roomId" class="form-select">
+              <option value="">Válassz termet…</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="row">
+            <div class="col mb-3">
+              <label for="startTime" class="form-label">Kezdés</label>
+              <input type="time" id="startTime" name="startTime"
+                class="form-control">
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col mb-3">
+              <label for="endTime" class="form-label">Befejezés</label>
+              <input type="time" id="endTime" name="endTime"
+                class="form-control">
+              <div class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="title" class="form-label">Esemény</label>
+            <input type="text" id="title" name="title" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="mb-3">
+            <label for="bookedBy" class="form-label">Foglaló</label>
+            <input type="text" id="bookedBy" name="bookedBy"
+              class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Foglalás</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

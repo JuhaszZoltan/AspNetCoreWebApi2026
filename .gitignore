@@ -1,0 +1,16 @@
+# A PDF-ek a .md fájlokból készülnek (sh tools/build.sh), nem verziózzuk őket
+aspnet-notes.pdf
+aspnet-appendices.pdf
+# A build ideiglenes fájljai
+*.tmp.md
+*.tmp.html
+# Ha valaki a mappában próbálja ki a feladatokat
+bin/
+obj/
+.vs/
+.vscode/
+TestResults/
+# Rendszerfájlok
+Thumbs.db
+desktop.ini
+.DS_Store

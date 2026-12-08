@@ -1,0 +1,3 @@
+/* ASP.NET-jegyzet: a szövegközi kód (útvonal, hibaüzenet, kapcsolati szöveg)
+   hosszú lehet, ezért a bekezdésben, listában és táblázatban törhet. */
+p code, li code, td code, blockquote code { white-space: normal; overflow-wrap: anywhere; }

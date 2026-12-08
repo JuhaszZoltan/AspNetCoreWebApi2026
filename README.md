@@ -45,7 +45,8 @@ AspNetCoreWebApi2026/
 ├── aspnet-notes.md           a jegyzet (a forrás, ebből készül a PDF)
 ├── aspnet-appendices.md      a kiegészítők (A–E függelék)
 ├── img/
-│   └── school-logo.png       az iskola logója a fedőlaphoz
+│   ├── school-logo.png       az iskola logója a fedőlaphoz
+│   └── shot_*.png            képernyőképek számozott jelölésekkel
 ├── data/                     adatbázis-szkriptek és kész fájlok (kitalált adatok)
 │   ├── README.md             melyik fájl melyik feladathoz kell, és mire jó
 │   └── ROOM-BOOKING-CLIENT/  a 08. fejezet kész webes kliense

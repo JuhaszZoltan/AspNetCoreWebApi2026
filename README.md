@@ -2,7 +2,7 @@
 
 Jegyzet és feladatgyűjtemény a szoftverfejlesztő és -tesztelő technikusi vizsga backend-részeihez: REST API ASP.NET Core-ral és Entity Framework Core-ral, az első végponttól az adatbázison, a rétegeken, a klienseken és az automatikus teszteken át a teljes vizsgafeladatsorokig. Egy fejezet egy-két hét anyaga.
 
-**Verzió:** 0.1 (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.11.1](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/tag/v0.11.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
 **Legfrissebb verzió:** <https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest>
 
@@ -88,7 +88,7 @@ Az eredmény az `aspnet-notes.pdf` és az `aspnet-appendices.pdf`, amelyeket a `
 A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét követi (MAJOR.MINOR.PATCH), egy jegyzetre alkalmazva:
 
 - **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a tizenegy fejezet és az öt függelék lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
-- **MINOR:** új fejezet, függelék vagy feladat, illetve olyan átrendezés, amely megváltoztatja a feladatok számozását.
+- **MINOR:** az 1.0 előtt az elkészült fejezetek száma (tizenegy fejezet: 0.11); utána új fejezet, függelék vagy feladat, illetve olyan átrendezés, amely megváltoztatja a feladatok számozását.
 - **PATCH:** javítás, pontosítás, tördelés, illetve a meglévő feladatok módszerének igazítása, új feladat és átszámozás nélkül.
 
 A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.

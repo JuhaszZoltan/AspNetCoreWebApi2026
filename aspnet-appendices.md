@@ -302,11 +302,14 @@ A MySQL-típusok és a generált C#-típusok párjai (a `MySql.EntityFrameworkCo
 
 ## B.4 Eltérések, amikre figyelj
 
-**Kis- és nagybetű, ékezet.** Az SQL Server alapbeállítása (`SQL_Latin1_General_CP1_CI_AS`) a kis- és nagybetűt nem, az ékezetet viszont megkülönbözteti. A MySQL-szkriptek gyakori magyar rendezési szabálya (`utf8mb4_hungarian_ci`) MariaDB-n **az ékezetet sem**: a `LIKE '%ter%'` megtalálja a `Főtér`-t, sőt a `'tor' = 'tör'` is igaz. Egy keresővégpont (`Contains`) ezért MySQL-ben több találatot adhat, mint SQL Serveren. A rendezés mindkettőnél ékezethelyes: az `Újváros` a `Tópart` után jön.
+**Kis- és nagybetű, ékezet.** Az SQL Server alapbeállítása (`SQL_Latin1_General_CP1_CI_AS`) a kis- és nagybetűt nem, az ékezetet viszont megkülönbözteti. A MySQL-szkriptek gyakori magyar rendezési szabálya (`utf8mb4_hungarian_ci`) MariaDB-n **a hosszú és a rövid magánhangzót sem**: az `a`–`á`, `e`–`é`, `o`–`ó`, `u`–`ú`, `ö`–`ő` és `ü`–`ű` pár egyenlő, ezért a `LIKE '%ter%'` megtalálja a `Főtér`-t. Az `ö` és az `ü` viszont külön betű, nem az `o` és az `u` ékezetes változata: a `'tor' = 'tör'` hamis. (A másik két gyakori szabály, a `utf8mb4_general_ci` és a `utf8mb4_unicode_ci` ezeket is egyenlőnek veszi.) Egy keresővégpont (`Contains`) ezért MySQL-ben több találatot adhat, mint SQL Serveren.
+
+A rendezés a `utf8mb4_hungarian_ci` szabállyal a magyar ábécét követi: Oxford, Ózd, Örs, Ötvös. Az SQL Server alapbeállítása az `Ö`-t az `O`, az `Ü`-t az `U` közé keveri: Örs, Ötvös, Oxford, Ózd. Ha SQL Serveren magyar sorrend kell, `Hungarian_CI_AS` rendezési szabályt adj meg.
 
 | Feltétel | SQL Server (`CI_AS`) | MariaDB (`utf8mb4_hungarian_ci`) |
 |---|---|---|
 | `'Főtér' LIKE '%ter%'` | hamis | igaz |
+| `'Főtér' LIKE '%fo%'` | hamis | hamis |
 | `'Újváros' = 'újváros'` | igaz | igaz |
 | `'Szabó' LIKE '%zab%'` | igaz (`Hungarian_CI_AS`-sel hamis, 4.1) | igaz |
 
@@ -574,8 +577,8 @@ Ugyanaz az API, ugyanazok a válaszok a legtöbb esetben. A különbségek, amel
 | hol a végpont? | osztály, action, attribútumok | `Map…` hívás és kezelőfüggvény |
 | `[Required]`, `[Range]` ellenőrzése | magától | `builder.Services.AddValidation()` kell |
 | `Location` fejléc | `CreatedAtAction`: teljes cím (`http://localhost:5053/api/concerts/7`) | `Created(cím, …)`: amit megadsz (`/api/concerts/7`) |
-| hibás érték a query stringben (`?from=március`) | `400`, `"from": ["The value 'március' is not valid."]` | `400`, `Failed to bind parameter "Nullable<DateOnly> from" from "március".` |
-| hibás JSON a törzsben | `400`, a hiba a `$.date` kulcsnál | `400`, `Failed to read parameter "Concert concert" from the request body as JSON.` |
+| hibás érték a query stringben (`?from=március`) | `400`, `"from": ["The value 'március' is not valid."]` | `400`, fejlesztéskor `Failed to bind parameter "Nullable<DateOnly> from" from "március".`, élesben (Production) üres törzs |
+| hibás JSON a törzsben | `400`, a hiba a `$.date` kulcsnál | `400`, fejlesztéskor `Failed to read parameter "Concert concert" from the request body as JSON.`, élesben üres törzs |
 | kisbetűs cím a `Location`-ben | `LowercaseUrls = true` kell, mert a `[controller]` a nagybetűs osztálynévből jön | az kerül bele, amit a `Created`-be írsz |
 | integrációs teszt (09. fejezet) | `WebApplicationFactory<Program>` | ugyanúgy |
 
@@ -713,7 +716,7 @@ if (!context.Users.Any())
 }
 ```
 
-3. A titkos kulcs **nem** kerül az `appsettings.json`-ba, mert az a repóval együtt bárkihez eljut. Fejlesztéskor az `appsettings.Development.json`-ba írd, élesben környezeti változóból jön (E függelék):
+3. A titkos kulcs **nem** kerül az `appsettings.json`-ba, mert az a repóval együtt bárkihez eljut. Fejlesztéskor az `appsettings.Development.json`-ba írj egy külön fejlesztői kulcsot. Ez a fájl is a repóba kerül, ezért ezt a kulcsot bárki láthatja, és élesben sosem használható: ott egy másik kulcs jön környezeti változóból (E függelék):
 
 ```json
 "Jwt": {
@@ -880,7 +883,7 @@ public class AuthController(ApplicationDbContext context,
 }
 ```
 
-3. A bejelentkezés. Rossz felhasználónévre és rossz jelszóra **ugyanaz** a válasz, hogy egy támadó ne tudja kipróbálni, mely nevek léteznek:
+3. A bejelentkezés. Rossz felhasználónévre és rossz jelszóra **ugyanaz** a válasz, hogy a belépésnél ne lehessen kipróbálni, mely nevek léteznek (a regisztráció `409`-es válasza ezt továbbra is elárulja, itt ezt elfogadjuk):
 
 ```csharp
 [HttpPost("login")]
@@ -1194,7 +1197,7 @@ A célgépen a `dotnet --list-runtimes` parancs mutatja, mi van fent; a framewor
 
 ```powershell
 cd bin\Release\net10.0\publish
-$env:Jwt__Key = "eles-kulcs-ami-legalabb-harminckét-karakter-hosszu"
+$env:Jwt__Key = "eles-kulcs-ami-legalabb-harmincket-karakter-hosszu"
 dotnet RoomBookingApi.dll
 ```
 

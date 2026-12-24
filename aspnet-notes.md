@@ -2488,6 +2488,8 @@ Content-Type: application/json; charset=utf-8
 2. Új actionök: `[HttpGet("stats")]` a doboz alapján, és `[HttpGet("longest")]` a `FirstOrDefaultAsync` használatával.
 3. Nézd meg a konzolban: a statisztika hat külön SQL-utasítás. Egy kis adatbázisnál ez semmit sem számít, és így a legkönnyebb megírni.
 
+> **Figyeld meg:** üres `Books` táblánál a `stats` 500-at ad: `InvalidOperationException: Nullable object must have a value.` A `CountAsync` és a `SumAsync` ilyenkor 0, de nulla sornak nincs átlaga, legkisebb és legnagyobb értéke, az SQL eredménye `NULL`, és ez nem fér bele egy `int`-be. Ha az üres tábla előfordulhat, kérj `null`-t is megengedő értéket: `MinAsync(b => (int?)b.PublishedYear) ?? 0`, az `AverageAsync`-nél és a `MaxAsync`-nél ugyanígy.
+
 **Ellenőrizd:**
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
@@ -3085,7 +3087,7 @@ Content-Type: application/json; charset=utf-8
 1. DTO-k: `MemberDto` (`Id`, `Name`, `ClassName`, `Email`, `ActiveLoanCount`), `LoanDto` a fenti mezőkkel (a `ReturnDate` `DateOnly?`), `BorrowedBookDto` (`Id`, `Title`, `Author`, `LoanCount`).
 2. `MembersController` a listával: `Select`-ben `new MemberDto { … }`, név szerint rendezve.
 3. `LoansController`: a szűrők `IQueryable<Loan>`-en, a 4.2 feladat mintájára, utána a `ToDtos` és a rendezés. A legújabb kölcsönzés legyen elöl, azonos napon az azonosító döntsön.
-4. A `most-borrowed` végpont a `BooksController`-be kerül, a `{id:int}` végpont elé. A könyveket a kölcsönzések száma szerint csökkenő, azon belül cím szerint rendezd, és a `Take(top)` adja az első `top` darabot.
+4. A `most-borrowed` végpont a `BooksController`-be kerül. A könyveket a kölcsönzések száma szerint csökkenő, azon belül cím szerint rendezd, és a `Take(top)` adja az első `top` darabot.
 
 **Ellenőrizd:**
 
@@ -3318,7 +3320,7 @@ A szkript 9 gazdit, 10 pácienst és 17 rendelési alkalmat tölt be. Igazítsd 
 | `GET` | `/api/visits/{id}` | egy rendelési alkalom | 200 | 404 |
 | `POST` | `/api/visits` | új rendelési alkalom | 201 | 400 |
 
-A rendelési alkalom DTO-ja (`VisitDto`): `id`, `patientId`, `patientName`, `visitDate`, `reason`, `fee`. A bemenet szabályai: a páciens azonosítója kötelező, és ilyen páciensnek léteznie kell; a dátum kötelező, és nem lehet a jövőben; az ok kötelező, legfeljebb 100 karakter; a díj kötelező, 0 és 1 000 000 Ft között. Minden hiba 400, a megfelelő kulccsal.
+A rendelési alkalom DTO-ja (`VisitDto`): `id`, `patientId`, `patientName`, `visitDate`, `reason`, `fee`. A bemenet szabályai: a páciens azonosítója kötelező, és ilyen páciensnek léteznie kell; a dátum kötelező, és nem lehet a jövőben; az ok kötelező, legfeljebb 100 karakter; a díj kötelező, 0 és 500 000 Ft között. Minden hiba 400, a megfelelő kulccsal.
 
 **Kérés:**
 
@@ -3933,6 +3935,8 @@ A `TimeOnly` a JSON-ben szöveg: a kérésben `"09:30"` is elég, a válaszban m
 >
 > A szigorú `<` miatt a 08:00–09:30 és a 09:30–10:30 foglalás nem ütközik. Rajzold le számegyenesen a lehetséges eseteket (az új foglalás a meglévő előtt, után, benne, körülötte, az elejét vagy a végét fedi): a feltétel mindegyikre jó választ ad.
 
+> **Jó tudni:** az ellenőrzés és a mentés két külön lépés. Ha két kérés egyszerre érkezik, mindkettő szabadnak láthatja a termet, és mindkettő ment. Ahol a szabály egyedi indexszel leírható (például a terem neve), ott az adatbázis ezt megfogja. Az átfedésre nincs ilyen index: ott a két lépést egy `Serializable` szintű tranzakcióba kell zárni, és számítani kell arra, hogy az adatbázis az ütköző kérések egy részét hibával állítja le. Ebben a jegyzetben ezt nem oldjuk meg, de a vizsgaremek bemutatóján jó kérdés lehet.
+
 **Működés:**
 
 1. DTO-k: `BookingDto` és `BookingInputDto` (a dátum `DateOnly?`, az időpontok `TimeOnly?`, mind `[Required]`).
@@ -4136,7 +4140,7 @@ await context.SaveChangesAsync();
 3. **Szabad termek.** `GET /api/rooms/free?date=…&start=…&end=…&minCapacity=…`: azok a termek, amelyeknek nincs átfedő foglalásuk a megadott időszakban.
 4. **Új oszlop.** A foglalás kapjon egy elhagyható megjegyzést (`string? Note`, legfeljebb 200 karakter). Készíts hozzá migrációt, és nézd meg, mit ír a meglévő sorokba.
 5. **Database-first újra.** Generáld le a `RoomBooking` adatbázisból az osztályokat egy új projektbe a 3.2 feladat parancsával, és vesd össze az eredményt a kézzel írt modellel. Mi lett a kapcsolótáblából, a `CHECK` megkötésből és az egyedi indexekből?
-6. **Saját vizsgaremek.** Tervezd meg a saját vizsgaremeked adatbázisát code-firsttel: legalább négy tábla, egy-a-többhöz és több-a-többhöz kapcsolat, egyedi index és kezdőadatok. Készítsd el hozzá a 6.6 feladat három mellékletét.
+6. **Saját vizsgaremek.** Tervezd meg a saját vizsgaremeked adatbázisát code-firsttel: legalább négy tábla, egy-a-többhöz és több-a-többhöz kapcsolat, egyedi index és kezdőadatok. Készítsd el hozzá a 6.6 feladat két mellékletét.
 
 > **Vizsgaszemmel.** A vizsgaremek adatbázisa öt pontot ér (KKK 8.4.5), és a megosztott anyagnak tartalmaznia kell a diagramot és a dumpot (KKK 8.4.2). Code-firstnél a migrációk a forráskód részei: így a csapattársad egy `Update-Database` paranccsal ugyanazt az adatbázist kapja meg, a kezdőadatokkal együtt. A bemutatón tudd megindokolni a tervet: miért külön tábla a felszerelés, miért egyedi a terem neve, mi történik egy terem törlésekor. A helyszíni vizsgarészben viszont kész szkriptet kapsz: ott a database-first (03. fejezet) a gyorsabb út.
 
@@ -5806,7 +5810,7 @@ A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary
 > }
 > ```
 >
-> A `View(result)` paraméter nélkül a `Views/Books/Index.cshtml` nézetet keresi (a controller és az action nevéből), ha ott nincs, a `Views/Shared/Index.cshtml`-t. A `ToDto` metódus az 5. fejezet `BooksController`-éből jön, változtatás nélkül.
+> A `View(result)` hívásban nincs megadva a nézet neve, ezért a `Views/Books/Index.cshtml` nézetet keresi (a controller és az action nevéből), ha ott nincs, a `Views/Shared/Index.cshtml`-t. A `ToDto` metódus az 5. fejezet `BooksController`-éből jön, változtatás nélkül.
 
 > **Új elem: `ViewData` és a GET-űrlap**
 >
@@ -6514,7 +6518,7 @@ Location: http://localhost:5271/api/books/41     ← nálad más port lesz
 - `/patients`: táblázat név szerint rendezve; oszlopok: Név (link az adatlapra), Faj, Gazdi, Született, Tömeg (kg) két tizedesjeggyel (`ToString("0.00")`), jobbra igazítva. Az oltatlan páciens neve mellett piros jelvény: „nincs oltva”. A táblázat fölött a páciensek száma („10 páciens”).
 - Szűrés faj szerint: `<select name="species">` GET-űrlapban, a lehetőségek az adatbázisban előforduló fajok (`Distinct()`), az első lehetőség „minden faj” üres értékkel. A szűrés után a kiválasztott faj maradjon kiválasztva: `new SelectList(allSpecies, species)` (a második paraméter a kiválasztott érték).
 - `/patients/details/{id}`: a páciens adatai (`dl class="row"`), a gazdi neve és telefonszáma (ha nincs: „nincs telefonszám”). Alatta a vizitek táblázata dátum szerint csökkenő sorrendben (Dátum, Ok, Díj (Ft) ezres tagolással: `ToString("N0")`), alatta „Összesen: … Ft”. Ha még nem volt vizit: „Még nem járt nálunk.” Nem létező páciensre 404.
-- Új vizit: *Új vizit* gomb az adatlapon, a cím `/visits/create?patientId=…` (egy `VisitsController`). Az oldal címe „Új vizit: «páciens neve»”; a mezők: Dátum (alapértéke a mai nap), Ok, Díj (Ft). A `VisitInputDto`: a dátum `DateOnly?`, kötelező, `[DataType(DataType.Date)]` attribútummal, hogy dátumválasztó legyen (nélküle sima szövegmező); az ok kötelező, legfeljebb 100 karakter; a díj kötelező, 0 és 500 000 között. Jövőbeli dátumra: „A vizit dátuma nem lehet a jövőben.”. Mentés után vissza az adatlapra, „A vizit rögzítve.” üzenettel.
+- Új vizit: *Új vizit* gomb az adatlapon, a cím `/visits/create?patientId=…` (egy `VisitsController`). Az oldal címe „Új vizit: «páciens neve»”; a mezők: Dátum (alapértéke a mai nap), Ok, Díj (Ft). A `VisitInputDto`: a dátum `DateOnly?`, kötelező, `[DataType(DataType.Date)]` attribútummal, hogy dátumválasztó legyen (nélküle sima szövegmező); az ok kötelező, legfeljebb 100 karakter; a díj kötelező, 0 és 500 000 között. Jövőbeli dátumra: „A vizit dátuma nem lehet a jövőben.”; ezt a `ModelState.IsValid` vizsgálata **előtt** ellenőrizd, hogy a többi hibával együtt jelenjen meg. Mentés után vissza az adatlapra, „A vizit rögzítve.” üzenettel.
 - Az új vizit űrlapjának címében ott kell lennie a páciens azonosítójának: `asp-route-patientId` (miért? lásd a „Mi a hiba?” E részét).
 
 **Képernyőkép:** a kész kezdőlap.

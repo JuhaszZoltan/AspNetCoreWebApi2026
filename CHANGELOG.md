@@ -2,7 +2,9 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
-## [Kiadatlan]
+## [0.11.1] – 2026-12-24
+
+Javító kiadás a 0.1 után. A verziószám második tagja mostantól az elkészült fejezetek száma, ezért ugrik 0.1-ről 0.11.1-re.
 
 ### Javítva
 
@@ -10,6 +12,15 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 - A.3: új sor az `NU1903` figyelmeztetésről.
 - D.3: teendő, ha a JWT-csomag után `NU1903` figyelmeztetés jelenik meg.
 - PDF: a függelékek három táblázatának fejsora eddig nem látszott.
+- B.4: mit tekint egyenlőnek a `utf8mb4_hungarian_ci`, és hogyan rendez a két adatbázis az ékezetes betűknél.
+- C.3: a Minimal API részletes hibaszövege csak fejlesztéskor jelenik meg.
+- D.3, D.4, E.3: a fejlesztői kulcs szerepe, a foglalt felhasználónév, ékezet nélküli mintakulcs.
+- 5.3, 5.6, 6. fejezet gyakorló feladatai, 10.2, 10.7: pontatlan megfogalmazások; a rendelési díj felső határa mindenhol 500 000 Ft.
+
+### Hozzáadva
+
+- 4.4: a statisztika üres táblánál.
+- 6.5: egyszerre érkező foglalások.
 
 ## [0.1] – 2026-12-08
 
@@ -23,3 +34,6 @@ Az első változat.
 - Adatbázis-szkriptek (SQL Server és egy MySQL-változat), a teremfoglaló kezdőadatai és kész webes kliense a `data` mappában, leírásuk a `data/README.md` fájlban.
 - Képernyőképek (29 ábra) számozott jelölésekkel és jelmagyarázattal: a Visual Studio ablakai (új projekt, `.http` fájl és Endpoints Explorer, NuGet, migrációk és SQL Server Object Explorer, naplózás és indítási profilok, Test Explorer, MVC-sablon) és a kész weboldalak; a kiegészítőkben a hibakeresés és a `.http` fájl buktatói.
 - PDF-építés: `tools/build.sh` (pandoc és Chromium).
+
+[0.11.1]: https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/compare/v0.1...v0.11.1
+[0.1]: https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/tag/v0.1

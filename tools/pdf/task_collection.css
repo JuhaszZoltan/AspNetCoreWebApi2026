@@ -13,9 +13,11 @@ figure { margin: 7pt 0 9pt 0; text-align: center; break-inside: avoid; }
 figure img { width: auto; max-width: 100%; }  /* az SVG saját mérete: minden ábra azonos léptékű */
 figcaption { display: none; }
 table { break-inside: auto; }
-/* fejléc-táblák üres fejlécsorral (pandoc): a fejlécsort elrejtjük */
-thead tr th:empty { display: none; }
-thead:has(th:empty) { display: none; }
+/* fejléc-táblák üres fejlécsorral (pandoc): a fejlécsort csak akkor rejtjük el, ha MINDEN cellája üres
+   (a „| | Osztály | Struktúra |” fejsornak látszania kell) */
+thead:not(:has(th:not(:empty))) { display: none; }
+/* a fejsorba írt kód ne legyen nagybetűs (a test_sheet.css a th szövegét nagybetűsíti) */
+th code { text-transform: none; letter-spacing: 0; }
 /* a „UI-vázlat:”, „Vezérlők:” stb. bevezető sor ne maradjon árván az oldal alján */
 p:has(+ figure), p:has(+ table), p:has(+ ol), p:has(+ ul) { break-after: avoid; }
 /* a pandoc kódsor-horgonyai miatti behúzás kikapcsolása */

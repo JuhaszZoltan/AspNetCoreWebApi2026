@@ -2,6 +2,15 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [Kiadatlan]
+
+### Javítva
+
+- 3.2: a NuGet-csomagoknál a legfrissebb 10.0.x verzió választása; a konkrét verziószám csak példa.
+- A.3: új sor az `NU1903` figyelmeztetésről.
+- D.3: teendő, ha a JWT-csomag után `NU1903` figyelmeztetés jelenik meg.
+- PDF: a függelékek három táblázatának fejsora eddig nem látszott.
+
 ## [0.1] – 2026-12-08
 
 Az első változat.

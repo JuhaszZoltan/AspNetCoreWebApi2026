@@ -96,6 +96,7 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 | `Scaffold-DbContext`: `The following file(s) already exist …` | az osztályok már megvannak | a parancs végére `-Force` (3.6) |
 | `Scaffold-DbContext`: `Build failed.` | a projekt nem fordul le | előbb javítsd a fordítási hibákat (*Error List*) |
 | a NuGet-csomag telepítése `NU1202: Package Microsoft.EntityFrameworkCore.SqlServer 11.0.0 is not compatible with net10.0` hibával leáll | a csomag újabb .NET-hez készült (a *Version* lista alapértéke a legújabb) | a legfrissebb 10.0.x verziót válaszd (3.2) |
+| fordításkor vagy csomagtelepítéskor `NU1903: Package '…' … has a known high severity vulnerability` figyelmeztetés | egy csomagban, vagy egy általa magával hozott másik csomagban azóta biztonsági hibát találtak; az üzenet sokszor ez utóbbit nevezi meg, amelyet nem te telepítettél | frissítsd a saját csomagjaidat a legfrissebb 10.0.x verzióra (NuGet-ablak, *Updates* fül), az EF-csomagokat egyszerre, azonos verzióra (3.2) |
 | a *Package Manager Console* nem ismeri a `Scaffold-DbContext` parancsot | hiányzik a `Microsoft.EntityFrameworkCore.Tools` csomag | telepítsd (3.2), a verziója egyezzen a többi EF-csomagéval |
 | `A connection was successfully established with the server, but then an error occurred …` (tanúsítványhiba) | SQL Server Express vagy teljes SQL Server, titkosított kapcsolattal | a kapcsolati szöveg végére `;TrustServerCertificate=True` (E.4) |
 | `DbUpdateException: … See the inner exception for details.` | az adatbázis elutasította a mentést: idegen kulcs, egyedi index, `CHECK` megkötés | nézd meg a belső kivételt; ellenőrizd az adatot mentés előtt, és adj `400`-at vagy `409`-et (5.5, 6.4) |
@@ -701,7 +702,7 @@ if (!context.Users.Any())
 
 **Működés:**
 
-1. NuGet: `Microsoft.AspNetCore.Authentication.JwtBearer`, a 10.0.x verzió.
+1. NuGet: `Microsoft.AspNetCore.Authentication.JwtBearer`, a 10.0.x verzió. Ha a fordítás ezután `NU1903` figyelmeztetést ad a `Microsoft.Bcl.Cryptography` csomagra (a jegyzet készítésekor így volt), telepítsd azt is külön, szintén a legfrissebb 10.0.x verzióban: ezzel a javított változat kerül a projektbe a JWT-csomag által hozott régebbi helyett.
 2. Az `appsettings.json`-ba új szakasz:
 
 ```json

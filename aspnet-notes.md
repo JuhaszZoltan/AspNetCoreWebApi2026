@@ -1534,7 +1534,7 @@ Nyiss egy új lekérdezést az adatbázison (jobb kattintás a `SchoolLibrary`-n
 > - `Microsoft.EntityFrameworkCore.SqlServer`: az EF Core és az SQL Serverhez való szolgáltató (provider);
 > - `Microsoft.EntityFrameworkCore.Tools`: a generáláshoz és a migrációhoz szükséges parancsok.
 >
-> A csomag verziója a projektével egyezzen: a .NET 10-es projekthez a **10.0.x** verziót válaszd a *Version* listából, akkor is, ha újabbat is felkínál.
+> A csomag verziója a projektével egyezzen: a .NET 10-es projekthez a *Version* listában a **legfelső `10.0.`-val kezdődő** verziót válaszd, akkor is, ha a lista alapértéke (*Latest stable*) újabb. A jegyzet készítésekor ez a **10.0.16** volt, de ez csak példa: a Microsoft rendszeresen ad ki javított változatot, ezért a te listádban már újabb is lehet. Régebbi 10.0.x-et se válassz: a korábbi kiadásokban később ismert biztonsági hibát találhatnak, és ilyenkor a telepítés `NU1903` figyelmeztetést ad (A.3). A jegyzet további részeiben a **10.0.x** mindig ezt a legfrissebb 10.0-s verziót jelenti.
 
 **Képernyőkép:** a csomag verziója a NuGet-ablakban.
 
@@ -1542,7 +1542,7 @@ Nyiss egy új lekérdezést az adatbázison (jobb kattintás a `SchoolLibrary`-n
 
 ① *Version*\
 ② *Latest stable 11.0.0*: a .NET 11-hez való, .NET 10-es projektben a telepítés `NU1202` hibával leáll (A.3)\
-③ a legfrissebb 10.0.x: ezt válaszd
+③ a legfrissebb 10.0.x (a képernyőkép készítésekor 10.0.15): ezt válaszd
 
 **Működés:**
 

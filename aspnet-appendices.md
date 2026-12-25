@@ -94,7 +94,7 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 | `Update-Database`: `… has pending changes. Add a new migration …` | a modell változott, de nincs hozzá migráció | előbb `Add-Migration «Név»` (6.2) |
 | `The migration '…' has already been applied to the database.` | lefutott migrációt próbáltál a `Remove-Migration`-nel törölni | előbb vissza: `Update-Database «előző migráció»` (6.2) |
 | `Scaffold-DbContext`: `The following file(s) already exist …` | az osztályok már megvannak | a parancs végére `-Force` (3.6) |
-| `Scaffold-DbContext`: `Build failed.` | a projekt nem fordul le | előbb javítsd a fordítási hibákat (*Error List*) |
+| `Scaffold-DbContext`: `Build failed.` | a projekt nem fordul le, például mert a kód már az új, még nem generált oszlopra hivatkozik | előbb javítsd a fordítási hibákat (*Error List*), utána generálj újra (3.6) |
 | a NuGet-csomag telepítése `NU1202: Package Microsoft.EntityFrameworkCore.SqlServer 11.0.0 is not compatible with net10.0` hibával leáll | a csomag újabb .NET-hez készült (a *Version* lista alapértéke a legújabb) | a legfrissebb 10.0.x verziót válaszd (3.2) |
 | fordításkor vagy csomagtelepítéskor `NU1903: Package '…' … has a known high severity vulnerability` figyelmeztetés | egy csomagban, vagy egy általa magával hozott másik csomagban azóta biztonsági hibát találtak; az üzenet sokszor ez utóbbit nevezi meg, amelyet nem te telepítettél | frissítsd a saját csomagjaidat a legfrissebb 10.0.x verzióra (NuGet-ablak, *Updates* fül), az EF-csomagokat egyszerre, azonos verzióra (3.2) |
 | a *Package Manager Console* nem ismeri a `Scaffold-DbContext` parancsot | hiányzik a `Microsoft.EntityFrameworkCore.Tools` csomag | telepítsd (3.2), a verziója egyezzen a többi EF-csomagéval |
@@ -117,6 +117,7 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 | `400`, az `errors`-ban `"$.hourlyPrice": ["The JSON value could not be converted to …"]` és `"input": ["The input field is required."]` | a JSON egy értéke rossz típusú (szöveg szám helyett) | javítsd az értéket; az `input` hiba csak következmény |
 | `400`, `"$": ["… trailing comma …"]` vagy más JSON-hiba | hibás JSON: vessző az utolsó elem után, hiányzó idézőjel vagy zárójel | javítsd a törzset |
 | `400`, `"from": ["The value 'március' is not valid."]` | a query string értéke nem alakítható át (dátum `ÉÉÉÉ-HH-NN` alakban kell) | javítsd a kérést |
+| a query stringben küldött `21,5`-ből `215` lesz, hibaüzenet nélkül | a szerver tizedespontot vár, a vessző ezres elválasztó | `21.5` |
 | `500`, `AmbiguousMatchException: The request matched multiple endpoints.` | két action ugyanarra az útvonalra és metódusra illeszkedik | az egyik útvonalát írd át; az üzenet felsorolja mindkettőt |
 | `500`, `Unable to resolve service for type '…' while attempting to activate '…Controller'.` | a controller olyan service-t kér, amely nincs regisztrálva | `AddDbContext`, `AddScoped<IRoomService, RoomService>()` … a `Program.cs`-ben (3.2, 7.1) |
 | `200` jön `201` helyett, és nincs `Location` | `Ok(…)` a `CreatedAtAction` helyett | `CreatedAtAction(nameof(GetX), new { id = x.Id }, dto)` (2.2) |

@@ -792,7 +792,7 @@ J: POST /api/numbers
 Mindegyiket egy új projektben vagy a `FirstApi` új controllerében oldd meg, és mindegyikhez írj kéréseket a `.http` fájlba: tipikus esetet, határértéket és hibás kérést is.
 
 1. **Névjegy.** `GET /api/profile`: egy kitalált személy adatai (név, szak, kedvenc programozási nyelv, a tanult nyelvek listája) egy objektumban.
-2. **Hőmérséklet-átváltó.** `GET /api/temperature?celsius=21.5`: a válasz `{ "celsius": 21.5, "fahrenheit": 70.7 }`. Az abszolút nulla fok (−273,15 °C) alatti érték 400.
+2. **Hőmérséklet-átváltó.** `GET /api/temperature?celsius=21.5`: a válasz `{ "celsius": 21.5, "fahrenheit": 70.7 }`. Az abszolút nulla fok (−273,15 °C) alatti érték 400. Próbáld ki `celsius=21,5`-tel is: hibaüzenet helyett 215 fokot kapsz. A query string számait a szerver mindig tizedesponttal várja, a vesszőt pedig ezres elválasztónak veszi, és átugorja.
 3. **Idézetek.** Öt idézet egy listában (szerző, szöveg). `GET /api/quotes` mindet, `GET /api/quotes/{id:int}` egyet adja vissza (404, ha nincs), `GET /api/quotes/random` egy véletlenszerűt (`Random.Shared.Next()`).
 4. **Órarend.** `GET /api/lessons?day=2`: a nap óráinak listája (óra sorszáma, tantárgy, terem). A `day` 1 és 5 között lehet, különben 400; ha a `day` hiányzik, az egész heti órarend jön vissza.
 5. **Szótár.** Egy `Dictionary<string, string>` angol–magyar szópárokkal. `GET /api/words/{english}`: a magyar jelentés (404, ha nincs ilyen szó). Szöveges route-paraméterhez nem kell megkötés.
@@ -1458,8 +1458,8 @@ Milyen `Location` fejlécet kapsz a 3. kérésre? Miért nem 2-es azonosítót k
 Mindegyik önálló projekt, memóriában tárolt adatokkal és legalább öt kezdő elemmel. Mindegyikhez írj kéréseket a `.http` fájlba, a hibás esetekre is.
 
 1. **Bevásárlólista.** Tétel: név, mennyiség (1–99), megvan-e. Teljes CRUD, és `PATCH /api/items/{id}/bought`. A lista elején legyenek a még meg nem vett tételek.
-2. **Filmtár.** Film: cím, rendező, megjelenés éve (1900-tól az idei évig), hossz percben, értékelés (1–10). Teljes CRUD, szűrés évtartományra és minimális értékelésre.
-3. **Diákigazolványok.** Igazolvány: szám (8 számjegy, `[RegularExpression]`), név, osztály, lejárati dátum, érvényes-e. `PATCH /api/cards/{id}/revoke` érvényteleníti. Lekérdezés: `?expiresBefore=2027-01-01`.
+2. **Filmtár.** Film: cím, rendező, megjelenés éve (1900-tól az idei évig), hossz percben, értékelés (1–10). Teljes CRUD, szűrés évtartományra és minimális értékelésre. Az idei év nem írható a `[Range]`-be (`CS0182`: attribútumban csak állandó érték állhat), ezért a felső határt az actionben ellenőrizd (2.6), a `POST`-ban és a `PUT`-ban is.
+3. **Diákigazolványok.** Igazolvány: szám (pontosan 8 számjegy, `string`, hogy a kezdő nulla megmaradjon: `[RegularExpression("[0-9]{8}")]`), név, osztály, lejárati dátum, érvényes-e. `PATCH /api/cards/{id}/revoke` érvényteleníti. Lekérdezés: `?expiresBefore=2027-01-01`.
 4. **Kölcsönzött eszközök.** Eszköz: megnevezés, kategória (laptop, kamera, mikrofon: `[AllowedValues]`), ki vitte el (elhagyható), kölcsönzés dátuma. `PATCH /api/devices/{id}/return` visszaveszi az eszközt (a kölcsönző és a dátum `null` lesz).
 5. **Szavazás.** Lehetőségek névvel és szavazatszámmal. `POST /api/options/{id}/votes` eggyel növeli a szavazatot (`204`), `GET /api/options/winner` a legtöbb szavazatot kapottat adja vissza. Döntetlen esetén az összes győztest.
 6. **Recepttár.** Recept: név, elkészítési idő percben, adag, vegetáriánus-e, hozzávalók listája (`List<string>`). Keresés hozzávalóra: `?ingredient=tojás` azokat adja, amelyek hozzávalói között szerepel.
@@ -1912,6 +1912,8 @@ Content-Type: application/json; charset=utf-8
 > Ha az adatbázis szerkezete megváltozik, az osztályokat újra kell generálni. Ha a fájlok már léteznek, a `Scaffold-DbContext` megtagadja a munkát: `The following file(s) already exist in directory …: … Use the Force flag to overwrite these files.` A parancs végére írt `-Force` felülírja őket.
 >
 > Ami a generált fájlokban kézzel módosult, az ilyenkor elvész. Ezért kerül a validáció a DTO-ba, a saját kiegészítés pedig külön fájlba, `partial` osztályba.
+>
+> **Előbb generálj, utána írd át a kódot.** A parancs először lefordítja a projektet. Ha az új oszlopra már hivatkozol a DTO-ban vagy a controllerben, a projekt nem fordul, és csak ennyit látsz: `Build failed.` Ilyenkor előbb a fordítási hibákat javítsd (vagy tedd megjegyzésbe az új sorokat), és utána add ki újra a parancsot.
 
 **Működés:**
 
@@ -2046,10 +2048,10 @@ return Ok(book);
 ## Gyakorló feladatok
 
 1. **Kötelező olvasmányok.** `GET /api/books/compulsory`: a kötelező olvasmányok szerző, azon belül cím szerint rendezve.
-2. **Véletlen ajánló.** `GET /api/books/random`: egy véletlenszerűen választott könyv. (Kérd le a darabszámot, sorsolj egy sorszámot, és a `Skip` és a `FirstAsync` metódussal kérd le az adott sort.)
-3. **Példányszám.** `PATCH /api/books/{id}/copies?change=-1`: a példányszámot a megadott értékkel növeli vagy csökkenti. Ha negatív lenne, a válasz 400 (`ValidationProblem`).
+2. **Véletlen ajánló.** `GET /api/books/random`: egy véletlenszerűen választott könyv. (Kérd le a darabszámot, sorsolj egy sorszámot, és `OrderBy(b => b.Id)` után a `Skip` és a `FirstAsync` metódussal kérd le az adott sort. Rendezés nélkül az EF Core figyelmeztet a konzolon: a sorok sorrendje nem rögzített.)
+3. **Példányszám.** `PATCH /api/books/{id}/copies?change=-1`: a példányszámot a megadott értékkel növeli vagy csökkenti. Ha az eredmény 0 alá vagy 100 fölé kerülne, a válasz 400 (`ValidationProblem`).
 4. **Saját adatbázis.** Írj egy SQL-szkriptet egy általad választott témához: egy tábla, legalább hat oszlop, legalább négyféle típus (köztük `DATE` vagy `DECIMAL`), tíz sor. Generáld le az osztályokat, és készíts hozzá teljes CRUD API-t DTO-kkal.
-5. **Csipazonosító.** A rendelő adatbázisa új, elhagyható oszlopot kap: `MicrochipId NVARCHAR(15) NULL`. Írd meg az `ALTER TABLE` utasítást, generáld újra az osztályokat, és vedd fel az új adatot a DTO-kba.
+5. **Csipazonosító.** A rendelő adatbázisa új, elhagyható oszlopot kap: `MicrochipId NVARCHAR(15) NULL`. Írd meg az `ALTER TABLE` utasítást, generáld újra az osztályokat, és csak utána vedd fel az új adatot a DTO-kba.
 6. **MySQL.** Ha a vizsgán a MySQL-változatot választanád, a függelékek B része leírja, mi a különbség. Oldd meg a 3.7 feladatot MySQL-adatbázissal is.
 
 > **Vizsgaszemmel.** A helyszíni backend-feladatban a database-first a legrövidebb út: lefuttatod a kapott szkriptet, kiadod a `Scaffold-DbContext` parancsot, regisztrálod a `DbContext`-et, és máris írhatod a végpontokat. Ezt a négy lépést annyiszor gyakorold, hogy fejből menjen, a parancs paramétereivel együtt: a vizsgán ez az idő a végpontokra kell. A vizsgaremekben a DTO-k használata, a validáció és az `async` végpontok mind a kódminőséget mutatják.
@@ -2749,9 +2751,9 @@ public async Task<ActionResult<List<BookDto>>> GetBooks(BookQuery query)
 1. **Évtizedek.** `GET /api/books/decades`: évtizedenként (1840, 1850 …) a könyvek száma, időrendben. A csoportosítás kulcsa: `b.PublishedYear / 10 * 10`.
 2. **Példányszám-szűrő.** A `BookQuery` két új paramétere: `minCopies` és `maxCopies`. Ha a minimum nagyobb a maximumnál, a válasz 400.
 3. **Kötelezők műfajonként.** A `genres` végpont válaszában legyen ott a kötelező olvasmányok száma is.
-4. **Lapozott válasz objektumban.** Az `X-Total-Count` fejléc helyett a válasz egy objektum legyen: `{ "items": […], "totalCount": 40, "page": 2, "pageSize": 10, "totalPages": 4 }`. Írj hozzá egy `BookPageDto` osztályt.
+4. **Lapozott válasz objektumban.** Az `X-Total-Count` fejléc helyett a válasz egy objektum legyen: `{ "items": […], "totalCount": 40, "page": 2, "pageSize": 10, "totalPages": 4 }`. Írj hozzá egy `BookPageDto` osztályt. `page` nélkül az 1. oldal jöjjön.
 5. **Szerző könyvei.** `GET /api/books/authors/{name}/books`: egy szerző könyvei kiadási év szerint. Ha a szerzőnek nincs könyve a könyvtárban, a válasz 404.
-6. **SQL-párhuzam.** Írd meg kézzel SQL-ben a 4.5 két lekérdezését, futtasd le a Visual Studio lekérdezőablakában, és vesd össze az eredményt a végpontok válaszával és a konzolban látott, generált SQL-lel.
+6. **SQL-párhuzam.** Írd meg kézzel SQL-ben a 4.5 két lekérdezését, futtasd le a Visual Studio lekérdezőablakában, és vesd össze az eredményt a végpontok válaszával és a konzolban látott, generált SQL-lel. Az `AVG(Pages)` egész számot ad, a végpont tizedeset: mit csinál másképp a generált SQL?
 
 > **Vizsgaszemmel.** A backend-feladatok végpontjainak nagy része lekérdezés: szűrés egy mezőre, rendezés, darabszám, átlag, „a legnagyobb”, csoportosítás. A LINQ-metódusok ugyanazok, mint a C#-feladatokban, csak `await` és az `Async` végű lezáró metódus kerül melléjük. A feltételt mindig a `ToListAsync` előtt add meg: így az adatbázis szűr, és csak a kért adatok jönnek át. Olvasd el pontosan, mit kér a feladat hibás paraméterre és üres eredményre: a 400 (a kérés hibás), a 404 (nincs ilyen erőforrás) és az üres tömb (a kérés jó, csak nincs találat) három különböző válasz.
 
@@ -3446,11 +3448,11 @@ return CreatedAtAction(nameof(GetBook), new { id = book.Id },
 ## Gyakorló feladatok
 
 1. **Egy tag kölcsönzései.** `GET /api/members/{id}/loans`: beágyazott útvonal a tag kölcsönzéseihez, a legújabb elöl. Ha nincs ilyen tag, 404.
-2. **Új tag.** `POST /api/members`. Az e-mail-cím egyedi: ha már van ilyen tag, a válasz 409. Próbáld ki az ellenőrzés nélkül is: mit válaszol a szerver, ha ugyanazt a címet kétszer küldöd el?
+2. **Új tag.** `POST /api/members`. Az e-mail-cím egyedi: ha már van ilyen tag, a válasz 409. Próbáld ki az ellenőrzés nélkül is: mit válaszol a szerver, ha ugyanazt a címet kétszer küldöd el? A `201` `Location` fejlécéhez kell egy `GET /api/members/{id}` is.
 3. **Késők.** `GET /api/members/late`: azok a tagok, akik valaha a határidő után hoztak vissza könyvet, a késések számával, csökkenő sorrendben.
 4. **Hosszabbítás.** `PATCH /api/loans/{id}/extend`: a határidő 14 nappal kitolódik. Lejárt vagy már visszahozott kölcsönzésnél 409. Egy kölcsönzés csak egyszer hosszabbítható: ehhez új oszlop kell (`IsExtended BIT NOT NULL DEFAULT 0`), írd meg az `ALTER TABLE` utasítást, és generáld újra az osztályokat.
-5. **Több szerző.** Írj szkriptet, amely a könyv és a szerző közötti kapcsolatot több-a-többhöz kapcsolattá alakítja: új `BookAuthors` tábla (`BookId`, `AuthorId`, a kettő együtt az elsődleges kulcs), a `Books` táblából pedig kikerül az `AuthorId`. Generáld újra az osztályokat, és nézd meg, hogyan jelenik meg a kapcsolat a `Book` és az `Author` osztályban.
-6. **Selejtezés.** A `Books` tábla új oszlopa: `IsWithdrawn BIT NOT NULL DEFAULT 0`. A könyv törlése ne töröljön, csak jelölje selejtezettnek, és a selejtezett könyvek ne jelenjenek meg a listákban és a keresésben.
+5. **Több szerző.** Írj szkriptet, amely a könyv és a szerző közötti kapcsolatot több-a-többhöz kapcsolattá alakítja: új `BookAuthors` tábla (`BookId`, `AuthorId`, a kettő együtt az elsődleges kulcs), a `Books` táblából pedig kikerül az `AuthorId`. A sorrend: új tábla, a meglévő párok átmásolása (`INSERT … SELECT`), az idegen kulcs törlése, végül az oszlopé. Az osztályokat egy új, üres projektbe generáld (a `LibraryApi` kódja az `AuthorId`-re épül, utána nem fordulna), és nézd meg, hogyan jelenik meg a kapcsolat a `Book` és az `Author` osztályban.
+6. **Selejtezés.** A `Books` tábla új oszlopa: `IsWithdrawn BIT NOT NULL DEFAULT 0`. A könyv törlése ne töröljön, csak jelölje selejtezettnek, és a selejtezett könyvek ne jelenjenek meg a listákban és a keresésben. Döntsd el, és írd le: beleszámítanak-e a statisztikába és a szerző könyveinek számába, kölcsönözhetők-e, és selejtezhető-e olyan könyv, amelynek egy példánya kint van.
 
 > **Vizsgaszemmel.** Több táblás adatbázisnál a végpontok legtöbbször a kapcsolt adatot is kérik: a könyv mellett a szerző nevét, a kölcsönzés mellett a könyv címét. Erre két eszközöd van: az `Include`, ha az entitással dolgozol tovább, és a `Select`-be írt DTO, ha az adat csak a válaszhoz kell. Az utóbbi a biztosabb: nem felejtheted le a kapcsolt adatot, és körhivatkozás sem lehet belőle. Az entitást ne add vissza közvetlenül. Minden végpontnál gondold végig a hibás eseteket is: nem létező azonosító (404 vagy 400), szabálysértés (409), és tudd megindokolni, melyik mikor jár.
 
@@ -4138,10 +4140,10 @@ await context.SaveChangesAsync();
 ## Gyakorló feladatok
 
 1. **Terem törlése.** `DELETE /api/rooms/{id}`: ha a teremnek van foglalása, vagy valamelyik osztály osztályterme, 409, a megfelelő magyarázattal.
-2. **Osztályok.** `GET /api/classes` (név szerint, az osztályterem nevével) és `PUT /api/classes/{id}/homeroom/{roomId}`: új osztályterem. Ha a terem már egy másik osztályé, 409.
-3. **Szabad termek.** `GET /api/rooms/free?date=…&start=…&end=…&minCapacity=…`: azok a termek, amelyeknek nincs átfedő foglalásuk a megadott időszakban.
+2. **Osztályok.** `GET /api/classes` (név szerint, az osztályterem nevével) és `PUT /api/classes/{id}/homeroom/{roomId}`: új osztályterem. Ha a terem már egy másik osztályé, 409. A névsor eleje 10.A lesz, a vége 9.B: miért?
+3. **Szabad termek.** `GET /api/rooms/free?date=…&start=…&end=…&minCapacity=…`: azok a termek, amelyeknek nincs átfedő foglalásuk a megadott időszakban. A dátum és a két időpont kötelező: `[Required] DateOnly? date`. Sima `DateOnly`-val a hiányzó paraméterből 0001-01-01 lenne, és minden terem szabadnak látszana.
 4. **Új oszlop.** A foglalás kapjon egy elhagyható megjegyzést (`string? Note`, legfeljebb 200 karakter). Készíts hozzá migrációt, és nézd meg, mit ír a meglévő sorokba.
-5. **Database-first újra.** Generáld le a `RoomBooking` adatbázisból az osztályokat egy új projektbe a 3.2 feladat parancsával, és vesd össze az eredményt a kézzel írt modellel. Mi lett a kapcsolótáblából, a `CHECK` megkötésből és az egyedi indexekből?
+5. **Database-first újra.** Generáld le a `RoomBooking` adatbázisból az osztályokat egy új projektbe a 3.2 feladat parancsával, és vesd össze az eredményt a kézzel írt modellel. Mi lett a kapcsolótáblából és az egyedi indexekből? Az egyik szabály hiányozni fog a generált kódból: melyik?
 6. **Saját vizsgaremek.** Tervezd meg a saját vizsgaremeked adatbázisát code-firsttel: legalább négy tábla, egy-a-többhöz és több-a-többhöz kapcsolat, egyedi index és kezdőadatok. Készítsd el hozzá a 6.6 feladat két mellékletét.
 
 > **Vizsgaszemmel.** A vizsgaremek adatbázisa öt pontot ér (KKK 8.4.5), és a megosztott anyagnak tartalmaznia kell a diagramot és a dumpot (KKK 8.4.2). Code-firstnél a migrációk a forráskód részei: így a csapattársad egy `Update-Database` paranccsal ugyanazt az adatbázist kapja meg, a kezdőadatokkal együtt. A bemutatón tudd megindokolni a tervet: miért külön tábla a felszerelés, miért egyedi a terem neve, mi történik egy terem törlésekor. A helyszíni vizsgarészben viszont kész szkriptet kapsz: ott a database-first (03. fejezet) a gyorsabb út.
@@ -4777,7 +4779,7 @@ Előbb gondold végig, mi történik, utána próbáld ki, és javítsd ki.
 1. **Terem törlése a service-ben.** `DELETE /api/rooms/{id}` (a 06. fejezet 1. gyakorló feladata): a 409-es eseteket `ConflictException` jelezze.
 2. **Felszerelések.** A felszereléslista (`GET /api/equipment`) is service-ből jöjjön: `IEquipmentService`.
 3. **A foglalás hossza.** A beállítások közé vedd fel a foglalás leghosszabb időtartamát (`"MaxHours": 4`). Ennél hosszabb foglalás 400 az `EndTime` kulccsal.
-4. **Múltbeli foglalás.** Múltbeli napra ne lehessen foglalni (400, `Date`). A mai dátumot ne a `DateTime.Now`-ból vedd, hanem egy `TimeProvider`-ből: `builder.Services.AddSingleton(TimeProvider.System);`, a service-ben `timeProvider.GetLocalNow()`. Így a 09. fejezet tesztjei egy rögzített időpontot adhatnak be helyette.
+4. **Múltbeli foglalás.** Múltbeli napra ne lehessen foglalni (400, `Date`). A mai dátumot ne a `DateTime.Now`-ból vedd, hanem egy `TimeProvider`-ből: `builder.Services.AddSingleton(TimeProvider.System);`, a service-ben `timeProvider.GetLocalNow()`. Így a 09. fejezet tesztjei egy rögzített időpontot adhatnak be helyette (9. fejezet, 5. gyakorló feladat; azt is oldd meg, mert a 09. fejezet tesztjei 2027 tavaszára foglalnak, és utána elbuknának).
 5. **Több napló.** `LogInformation` minden új teremnél, `LogWarning`, ha valaki nem létező terem foglalását kéri. Ellenőrizd a konzolon.
 6. **Saját vizsgaremek.** Bontsd rétegekre a saját API-dat: service-ek interfésszel, kivételek és kivételkezelő, napló a fontos eseményeknél, a beállítható értékek az `appsettings.json`-ben.
 
@@ -5478,7 +5480,7 @@ private static BookingInputDto NewBooking(
 
 **Működés:**
 
-1. `FakeRoomService` a tesztprojektbe: a `GetRoomsAsync` és a `GetRoomAsync` a doboz szerint, a `CreateRoomAsync` `ConflictException`-t dob („Ilyen nevű terem már van.”), a felszerelés két metódusa `NotImplementedException`-t.
+1. `FakeRoomService` a tesztprojektbe: a `GetRoomsAsync` és a `GetRoomAsync` a doboz szerint, a `CreateRoomAsync` `ConflictException`-t dob („Ilyen nevű terem már van.”), a felszerelés két metódusa `NotImplementedException`-t. Ha a 07. fejezet 1. gyakorló feladatát megoldottad, az `IRoomService`-ben törlő metódus is van: az is kell ide, különben `CS0535` hibát kapsz.
 2. Új tesztosztály: `RoomsWithFakeServiceTests`, a sima `WebApplicationFactory<Program>`-ral (nem kell tesztadatbázis), a fenti `client` mezővel (`using Microsoft.AspNetCore.TestHost;` és `using Microsoft.Extensions.DependencyInjection;`).
 3. Négy teszt: a terem-lista egyetlen eleme a *Próbaterem* (`Assert.Single`); `GET /api/rooms/5` 404, `Detail` „Nincs 5 azonosítójú terem.”; `POST /api/rooms` érvényes adattal 409; `POST /api/rooms` üres névvel 400.
 
@@ -5591,11 +5593,11 @@ Assert.Null(room);
 
 ## Gyakorló feladatok
 
-1. **Termek felvétele.** Tesztek a `POST /api/rooms`-ra: sikeres felvétel (201, a `Location` útvonala), foglalt név (409), túl nagy férőhely (400, `Capacity` kulcs).
+1. **Termek felvétele.** Tesztek a `POST /api/rooms`-ra: sikeres felvétel (201, a `Location` útvonala), foglalt név (409), túl nagy férőhely (400, `Capacity` kulcs). Külön tesztosztályba kerüljenek: egy osztály tesztjei közös adatbázist használnak, és ha az új terem előbb jön létre, a `RoomsTests` tíz termet váró tesztje elbukik.
 2. **Nyitvatartás.** `[Theory]` a nyitvatartás szabályára (7.5): 06:30-kor kezdődő és 21:00-kor végződő foglalás 400, a megfelelő kulccsal.
 3. **Felszerelések.** Tesztek a felszerelés hozzárendelésére és elvételére (204, 409, 404).
 4. **Hamis foglalási service.** `FakeBookingService`, amely mindig `ConflictException`-t dob; teszteld vele, hogy a `POST /api/bookings` 409-et ad, adatbázis nélkül.
-5. **Múltbeli foglalás.** Ha a 07. fejezet 4. gyakorló feladatát megoldottad (`TimeProvider`), a tesztben cseréld le a `TimeProvider`-t egy rögzített időt adó változatra (`ConfigureTestServices`), és teszteld a múltbeli foglalás tiltását.
+5. **Múltbeli foglalás.** Ha a 07. fejezet 4. gyakorló feladatát megoldottad (`TimeProvider`), a tesztben cseréld le a `TimeProvider`-t egy rögzített időt adó változatra, és teszteld a múltbeli foglalás tiltását. A leszármazottban a `GetUtcNow` metódust és a `LocalTimeZone` tulajdonságot írd felül; a `GetLocalNow` nem írható felül (`CS0506`), ebből a kettőből számol. A csere a közös `RoomBookingApiFactory`-ba kerüljön, 2027 eleji időponttal: így a többi teszt márciusi és áprilisi foglalásai sosem lesznek múltbeliek.
 6. **Saját vizsgaremek.** Írj integrációs teszteket a saját API-d legfontosabb végpontjaira (siker és hibaesetek), és készítsd el a teszteredmények dokumentációját.
 
 > **Vizsgaszemmel.** A vizsgaremek pontozásában a szoftver tesztelésének bemutatása 3 pontot ér (KKK 8.4.5), és a megosztott anyagnak tartalmaznia kell a tesztkódot és a teszteredmények dokumentációját (KKK 8.4.2). A bemutatón futtasd le élőben a teszteket, és mutass meg egyet közelebbről: mit küld, és mit ellenőriz. Jó, ha a hibaesetekre (400, 404, 409) is van teszt: ezekből látszik, hogy a szabályokat tényleg ellenőrizted, nem csak a sikeres utat.
@@ -6578,7 +6580,7 @@ LibraryWeb.Dtos.BookDto]'.
 
 ## Gyakorló feladatok
 
-1. **Lapozás.** A könyvlista oldalanként 10 könyvet mutasson (`Skip`, `Take`), alatta *Előző* és *Következő* link (`asp-route-page`, a keresőszöveg megtartásával: `asp-route-search`). Az utolsó oldalon a *Következő* ne jelenjen meg.
+1. **Lapozás.** A könyvlista oldalanként 10 könyvet mutasson (`Skip`, `Take`), alatta *Előző* és *Következő* link (`asp-route-page`, a keresőszöveg megtartásával: `asp-route-search`). Az utolsó oldalon a *Következő* ne jelenjen meg. Három dologra figyelj: a lapozás új service-metódusba kerüljön, mert a `GetBooksAsync`-et a 10.6 API-ja is használja; a „Találatok” sorba az összes találat száma kell, nem a `Model.Count`; a `?page=0` pedig ne adjon `500`-at (a `Skip` negatív számmal SQL-hiba).
 2. **Rendezés.** Az oszlopfejlécekre kattintva a lista cím, szerző vagy év szerint rendeződjön (`asp-route-sort`), a 4.2 feladat `switch`-ével.
 3. **Szerzők.** `/authors` oldal a szerzőkkel és a könyveik számával; a szerző adatlapján a könyvei, linkkel a könyv adatlapjára.
 4. **Kölcsönzések.** A könyv adatlapján a kölcsönzései táblázatban (tag neve, kölcsönzés napja, határidő, visszahozta-e), a lejártak pirossal (`table-danger` a sorra). A dátumok magyar formában: `UseRequestLocalization("hu-HU")`.

@@ -6677,6 +6677,32 @@ Néhány döntés, amely időt spórol:
 - **Validáció attribútumokkal**, magyar üzenettel; ami az adatbázistól függ (létezik-e a hivatkozott sor, foglalt-e a név), az az actionben, `ModelState.AddModelError` + `ValidationProblem`, illetve `Problem(…, statusCode: 409)`.
 - **`.http` fájl a végpontokkal párhuzamosan.** Minden végpont után küldd el a kérést, és vesd össze a mintával. Ha a végén nincs időd ellenőrizni, a már kipróbált végpontok legalább biztosan jók.
 
+> **Ha a feladat más alakú hibaüzenetet kér**
+>
+> A jegyzet a szabványos ProblemDetails alakot használja. Ha a feladat sajátot ír elő, például `{ "error": "Nincs ilyen állomás." }`, akkor azt add vissza, pontosan a kért mezőnévvel:
+>
+> ```csharp
+> return NotFound(new { error = "Nincs ilyen állomás." });         // 404
+> return BadRequest(new { error = "A bérlés 1–24 óra lehet." });   // 400
+> return Conflict(new { error = "Ez a kerékpár már foglalt." });   // 409
+> ```
+>
+> A validáló attribútumok hibáira az `[ApiController]` ettől még ProblemDetails-t küld, mielőtt az action elindulna. Ha ott is a saját alak kell, két út van: az attribútum helyett az actionben ellenőrzöl, és `BadRequest(new { … })`-tel térsz vissza, vagy a `Program.cs`-ben (`using Microsoft.AspNetCore.Mvc;`) egyszer beállítod az automatikus választ:
+>
+> ```csharp
+> builder.Services.AddControllers()
+>     .ConfigureApiBehaviorOptions(options =>
+>         options.InvalidModelStateResponseFactory = context =>
+>             new BadRequestObjectResult(new
+>             {
+>                 error = context.ModelState.Values
+>                     .SelectMany(entry => entry.Errors)
+>                     .First().ErrorMessage
+>             }));
+> ```
+>
+> Ez csak az automatikus `400`-at cseréli le. Az üres `NotFound()` és az actionben hívott `ValidationProblem` továbbra is ProblemDetails-t ad.
+
 ---
 
 ## 11.3 Ellenőrzőlista és tíz gyakori hiba
@@ -6688,7 +6714,7 @@ Néhány döntés, amely időt spórol:
 - [ ] A lista rendezése a kért szempont szerint, holtversenynél a második szempont is.
 - [ ] Üres találat: `200` és `[]`, nem 404. Nem létező azonosító: `404`.
 - [ ] Új elem: `201`, `Location` fejléc, a törzsben az új elem.
-- [ ] Hibás adat: `400` ProblemDetails, az `errors`-ban a mező nevével; ütközés: `409`.
+- [ ] Hibás adat: `400` ProblemDetails, az `errors`-ban a mező nevével; ütközés: `409`. Ha a feladat saját alakot kér, akkor az (11.2).
 - [ ] A projekt hiba és figyelmeztetés nélkül fordul (*Error List*).
 - [ ] A projektmappa a feladat által kért helyen és néven van.
 

@@ -4,6 +4,10 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 
 ## [Kiadatlan]
 
+### Hozzáadva
+
+- 11.2: doboz arról, mit tegyél, ha a feladat a ProblemDetails helyett saját alakú hibaüzenetet kér; a 11.3 ellenőrzőlistája is utal rá.
+
 ### Javítva
 
 - PDF: a felsorolásokban és a dobozokban álló Razor-, HTTP- és szöveges kódrészletek egy sorba folytak össze (főleg a 10. és a 11. fejezetben); most a sortörések és a behúzás is megmarad.

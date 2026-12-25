@@ -3435,7 +3435,7 @@ if (!await context.Authors.AnyAsync(a => a.Id == input.AuthorId))
 {
     …
 }
-var book = new Book();
+Book book = new();
 CopyInput(input, book);
 context.Books.Add(book);
 await context.SaveChangesAsync();
@@ -3800,9 +3800,9 @@ Content-Type: application/json; charset=utf-8
 >     {
 >         return;
 >     }
->     var projector = new Equipment { Name = "projektor" };
+>     Equipment projector = new() { Name = "projektor" };
 >     …
->     var hall = new Room { Name = "Díszterem", Floor = 0, Capacity = 120,
+>     Room hall = new() { Name = "Díszterem", Floor = 0, Capacity = 120,
 >         Equipment = [projector, sound, piano] };
 >     …
 >     context.Rooms.AddRange(hall, library, gym, it1, it2, lab,
@@ -4126,7 +4126,7 @@ Előbb gondold végig, mi történik, utána próbáld ki, és javítsd ki.
 **D)** `POST /api/bookings` fordított időpontokkal (`"startTime": "12:00"`, `"endTime": "11:00"`), ha a controller nem ellenőrzi őket:
 
 ```csharp
-var booking = new Booking { … };
+Booking booking = new() { … };
 context.Bookings.Add(booking);
 await context.SaveChangesAsync();
 ```
@@ -5329,7 +5329,7 @@ Eddig a tesztek a fejlesztői adatbázist olvasták. Ez két okból rossz: ha k�
 >         // Minden tesztosztály tiszta adatbázissal indul:
 >         // törlés, a migrációk és a kezdőadatok (UseSeeding).
 >         using IServiceScope scope = host.Services.CreateScope();
->         var context = scope.ServiceProvider
+>         ApplicationDbContext context = scope.ServiceProvider
 >             .GetRequiredService<ApplicationDbContext>();
 >         context.Database.EnsureDeleted();
 >         context.Database.Migrate();
@@ -5394,7 +5394,7 @@ Az EF Core-nak van egy memóriában működő szolgáltatója is (*InMemory*), a
 > A `Location` fejléc teljes cím (`http://localhost/api/bookings/11`); az `AbsolutePath` ennek az útvonal része. A hibaválasz is objektumba olvasható: 400-nál `ValidationProblemDetails` (az `Errors` szótárban a mezők nevei), a többinél `ProblemDetails` (a `Detail` az üzenet). Mindkettő a `Microsoft.AspNetCore.Mvc` névtérben van.
 >
 > ```csharp
-> var problem = await response.Content
+> ValidationProblemDetails? problem = await response.Content
 >     .ReadFromJsonAsync<ValidationProblemDetails>();
 > Assert.NotNull(problem);
 > Assert.True(problem.Errors.ContainsKey("EndTime"));
@@ -5450,7 +5450,7 @@ private static BookingInputDto NewBooking(
 >     public Task<List<RoomDto>> GetRoomsAsync(
 >         string? equipment, int? minCapacity)
 >     {
->         var rooms = new List<RoomDto>
+>         List<RoomDto> rooms = new()
 >         {
 >             new() { Id = 1, Name = "Próbaterem", Floor = 0, Capacity = 10 }
 >         };
@@ -6065,7 +6065,7 @@ A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary
            await LoadAuthorsAsync();
            return View(input);
        }
-       var book = new Book();
+       Book book = new();
        CopyInput(input, book);
        context.Books.Add(book);
        await context.SaveChangesAsync();
@@ -6404,7 +6404,7 @@ Location: http://localhost:5271/api/books/41     ← nálad más port lesz
    public async Task<BookDto> CreateBookAsync(BookInputDto input)
    {
        Author author = await FindAuthorAsync(input.AuthorId);
-       var book = new Book { Author = author };
+       Book book = new() { Author = author };
        CopyInput(input, book);
        context.Books.Add(book);
        await context.SaveChangesAsync();

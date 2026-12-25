@@ -13,6 +13,7 @@ A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását köve
 - PDF: a felsorolásokban és a dobozokban álló Razor-, HTTP- és szöveges kódrészletek egy sorba folytak össze (főleg a 10. és a 11. fejezetben); most a sortörések és a behúzás is megmarad.
 - PDF: a számozott lépés egy oldalra kerül a hozzá tartozó kóddal (öt helyen a kód a következő oldalra csúszott).
 - C.3: rövidebb megfogalmazás, változatlan tartalommal.
+- A példakódokban és a `data/room-booking-seed-data.cs` fájlban a változók típusa ki van írva; `var` csak LINQ-eredménynél és a sablon `builder`, `app` sorában maradt.
 - 2.6, 4.1, 4. fejezet „Mi a hiba?”: a szövegkeresés `OrdinalIgnoreCase` összehasonlítással, mert a nyelvi összehasonlítás a magyar kettős betűknél nem talált meg minden szót.
 
 ## [0.11.1] – 2026-12-24

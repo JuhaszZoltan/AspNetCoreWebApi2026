@@ -12,32 +12,32 @@ public static class SeedData
             return;
         }
 
-        var projector = new Equipment { Name = "projektor" };
-        var board = new Equipment { Name = "interaktív tábla" };
-        var sound = new Equipment { Name = "hangosítás" };
-        var computers = new Equipment { Name = "tanulói számítógépek" };
-        var headphones = new Equipment { Name = "fejhallgatók" };
-        var piano = new Equipment { Name = "zongora" };
+        Equipment projector = new() { Name = "projektor" };
+        Equipment board = new() { Name = "interaktív tábla" };
+        Equipment sound = new() { Name = "hangosítás" };
+        Equipment computers = new() { Name = "tanulói számítógépek" };
+        Equipment headphones = new() { Name = "fejhallgatók" };
+        Equipment piano = new() { Name = "zongora" };
 
-        var hall = new Room { Name = "Díszterem", Floor = 0, Capacity = 120,
+        Room hall = new() { Name = "Díszterem", Floor = 0, Capacity = 120,
             Equipment = [projector, sound, piano] };
-        var library = new Room { Name = "Könyvtár", Floor = 0, Capacity = 40,
+        Room library = new() { Name = "Könyvtár", Floor = 0, Capacity = 40,
             Equipment = [projector] };
-        var gym = new Room { Name = "Tornaterem", Floor = 0, Capacity = 60,
+        Room gym = new() { Name = "Tornaterem", Floor = 0, Capacity = 60,
             Equipment = [sound] };
-        var it1 = new Room { Name = "Informatika 1", Floor = 1, Capacity = 16,
+        Room it1 = new() { Name = "Informatika 1", Floor = 1, Capacity = 16,
             Equipment = [projector, computers] };
-        var it2 = new Room { Name = "Informatika 2", Floor = 1, Capacity = 16,
+        Room it2 = new() { Name = "Informatika 2", Floor = 1, Capacity = 16,
             Equipment = [projector, board, computers] };
-        var lab = new Room { Name = "Nyelvi labor", Floor = 1, Capacity = 20,
+        Room lab = new() { Name = "Nyelvi labor", Floor = 1, Capacity = 20,
             Equipment = [board, headphones, computers] };
-        var r101 = new Room { Name = "101", Floor = 1, Capacity = 32,
+        Room r101 = new() { Name = "101", Floor = 1, Capacity = 32,
             Equipment = [projector] };
-        var r102 = new Room { Name = "102", Floor = 1, Capacity = 32,
+        Room r102 = new() { Name = "102", Floor = 1, Capacity = 32,
             Equipment = [board] };
-        var r201 = new Room { Name = "201", Floor = 2, Capacity = 30,
+        Room r201 = new() { Name = "201", Floor = 2, Capacity = 30,
             Equipment = [projector, board] };
-        var r202 = new Room { Name = "202", Floor = 2, Capacity = 30 };
+        Room r202 = new() { Name = "202", Floor = 2, Capacity = 30 };
         context.Rooms.AddRange(hall, library, gym, it1, it2, lab,
             r101, r102, r201, r202);
 

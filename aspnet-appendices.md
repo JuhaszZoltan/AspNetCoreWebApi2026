@@ -640,7 +640,7 @@ Ez a függelék a teremfoglaló API-t (06–09. fejezet) bővíti: felhasználó
 > Az ASP.NET Core-ban kész osztály van rá, külön csomag nélkül (`using Microsoft.AspNetCore.Identity;`):
 >
 > ```csharp
-> var hasher = new PasswordHasher<AppUser>();
+> PasswordHasher<AppUser> hasher = new();
 > user.PasswordHash = hasher.HashPassword(user, "Admin123!");
 > PasswordVerificationResult result =
 >     hasher.VerifyHashedPassword(user, user.PasswordHash, "Admin123!");
@@ -681,7 +681,7 @@ public class AppUser
 ```csharp
 if (!context.Users.Any())
 {
-    var admin = new AppUser { UserName = "admin", Role = "admin" };
+    AppUser admin = new() { UserName = "admin", Role = "admin" };
     admin.PasswordHash = new PasswordHasher<AppUser>()
         .HashPassword(admin, "Admin123!");
     context.Users.Add(admin);
@@ -799,8 +799,8 @@ public class TokenService(IOptions<JwtOptions> options)
     public TokenDto CreateToken(AppUser user)
     {
         DateTime expiresAt = DateTime.UtcNow.AddMinutes(jwt.ExpiryMinutes);
-        var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Key));
-        var descriptor = new SecurityTokenDescriptor
+        SymmetricSecurityKey key = new(Encoding.UTF8.GetBytes(jwt.Key));
+        SecurityTokenDescriptor descriptor = new()
         {
             Issuer = jwt.Issuer,
             Audience = jwt.Audience,
@@ -860,7 +860,7 @@ public class AuthController(ApplicationDbContext context,
         {
             throw new ConflictException("Ez a felhasználónév már foglalt.");
         }
-        var user = new AppUser { UserName = input.UserName };
+        AppUser user = new() { UserName = input.UserName };
         user.PasswordHash = hasher.HashPassword(user, input.Password);
         context.Users.Add(user);
         await context.SaveChangesAsync();

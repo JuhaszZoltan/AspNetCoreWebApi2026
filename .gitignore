@@ -1,6 +1,8 @@
 # A PDF-ek a .md fájlokból készülnek (sh tools/build.sh), nem verziózzuk őket
 aspnet-notes.pdf
 aspnet-appendices.pdf
+# A kiadás csatolt fájljai (sh tools/release.sh)
+release/
 # A build ideiglenes fájljai
 *.tmp.md
 *.tmp.html

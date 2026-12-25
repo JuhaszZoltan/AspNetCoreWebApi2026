@@ -2,9 +2,9 @@
 
 Jegyzet és feladatgyűjtemény a szoftverfejlesztő és -tesztelő technikusi vizsga backend-részeihez: REST API ASP.NET Core-ral és Entity Framework Core-ral, az első végponttól az adatbázison, a rétegeken, a klienseken és az automatikus teszteken át a teljes vizsgafeladatsorokig. Egy fejezet egy-két hét anyaga.
 
-**Verzió:** [0.11.1](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/tag/v0.11.1) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.11.2](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/tag/v0.11.2) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
-**Legfrissebb verzió:** <https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest>
+**Legfrissebb verzió:** <https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest> (a jegyzet és a kiegészítők PDF-ben, a feladatok fájljai egy zipben)
 
 ## Jegyzet
 
@@ -54,6 +54,7 @@ AspNetCoreWebApi2026/
 │   └── ROOM-BOOKING-CLIENT/  a 08. fejezet kész webes kliense
 ├── tools/
 │   ├── build.sh              mindkét PDF újraépítése egy lépésben
+│   ├── release.sh            a kiadás csatolt fájljai: a két PDF és a feladatok zipje
 │   └── pdf/
 │       ├── build_collection.sh       Markdown → HTML (pandoc) → PDF (Chromium)
 │       ├── collection_preprocess.py  PDF-előkészítés: fedőlap, oldaltörések, összetartozó blokkok

@@ -87,7 +87,7 @@ A fejezetek végén három rövid rész van: a **Mit ad vissza?** (az első két
 | `← megjegyzés` | magyarázat, nem része a kérésnek vagy a válasznak |
 | `← nálad más lesz` | futásonként vagy gépenként változó érték: port, azonosító, dátum, `traceId` |
 
-A feladatokban szereplő nevek és adatok kitaláltak, és csak példák: a saját programodban nyugodtan használj másokat.
+A feladatok fájljai (adatbázis-szkriptek, kész kliens) a `data` mappában vannak, és a jegyzet [legfrissebb kiadásánál](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest) egy zipben is letölthetők. A nevek és az adatok kitaláltak: a saját programodban nyugodtan használj másokat.
 
 ---
 

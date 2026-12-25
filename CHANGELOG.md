@@ -2,11 +2,14 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
-## [Kiadatlan]
+## [0.11.2] – 2026-12-25
+
+Javító kiadás. Aki a 0.11.1-es PDF-et használja, cserélje le: abban a 10. és a 11. fejezet több kódrészlete egy sorba folyt össze.
 
 ### Hozzáadva
 
 - 11.2: doboz arról, mit tegyél, ha a feladat a ProblemDetails helyett saját alakú hibaüzenetet kér; a 11.3 ellenőrzőlistája is utal rá.
+- A feladatokhoz kellő fájlok (`data`) egy zipben is letölthetők a kiadás mellől.
 
 ### Javítva
 
@@ -51,5 +54,6 @@ Az első változat.
 - Képernyőképek (29 ábra) számozott jelölésekkel és jelmagyarázattal: a Visual Studio ablakai (új projekt, `.http` fájl és Endpoints Explorer, NuGet, migrációk és SQL Server Object Explorer, naplózás és indítási profilok, Test Explorer, MVC-sablon) és a kész weboldalak; a kiegészítőkben a hibakeresés és a `.http` fájl buktatói.
 - PDF-építés: `tools/build.sh` (pandoc és Chromium).
 
+[0.11.2]: https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/compare/v0.1...v0.11.1
 [0.1]: https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/tag/v0.1

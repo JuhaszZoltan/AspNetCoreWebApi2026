@@ -2,6 +2,15 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [Kiadatlan]
+
+### Javítva
+
+- PDF: a felsorolásokban és a dobozokban álló Razor-, HTTP- és szöveges kódrészletek egy sorba folytak össze (főleg a 10. és a 11. fejezetben); most a sortörések és a behúzás is megmarad.
+- PDF: a számozott lépés egy oldalra kerül a hozzá tartozó kóddal (öt helyen a kód a következő oldalra csúszott).
+- C.3: rövidebb megfogalmazás, változatlan tartalommal.
+- 2.6, 4.1, 4. fejezet „Mi a hiba?”: a szövegkeresés `OrdinalIgnoreCase` összehasonlítással, mert a nyelvi összehasonlítás a magyar kettős betűknél nem talált meg minden szót.
+
 ## [0.11.1] – 2026-12-24
 
 Javító kiadás a 0.1 után. A verziószám második tagja mostantól az elkészült fejezetek száma, ezért ugrik 0.1-ről 0.11.1-re.

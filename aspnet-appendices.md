@@ -570,7 +570,7 @@ return TypedResults.ValidationProblem(new Dictionary<string, string[]>
 
 ## C.3 Controller vagy Minimal API?
 
-Ugyanaz az API, ugyanazok a válaszok a legtöbb esetben. A különbségek, amelyeket a két koncertnaptár futtatásakor látni:
+Ugyanaz az API, a legtöbb esetben ugyanazok a válaszok. A két koncertnaptár futtatásakor látható különbségek:
 
 | | Controller (`[ApiController]`) | Minimal API |
 |---|---|---|
@@ -579,10 +579,10 @@ Ugyanaz az API, ugyanazok a válaszok a legtöbb esetben. A különbségek, amel
 | `Location` fejléc | `CreatedAtAction`: teljes cím (`http://localhost:5053/api/concerts/7`) | `Created(cím, …)`: amit megadsz (`/api/concerts/7`) |
 | hibás érték a query stringben (`?from=március`) | `400`, `"from": ["The value 'március' is not valid."]` | `400`, fejlesztéskor `Failed to bind parameter "Nullable<DateOnly> from" from "március".`, élesben (Production) üres törzs |
 | hibás JSON a törzsben | `400`, a hiba a `$.date` kulcsnál | `400`, fejlesztéskor `Failed to read parameter "Concert concert" from the request body as JSON.`, élesben üres törzs |
-| kisbetűs cím a `Location`-ben | `LowercaseUrls = true` kell, mert a `[controller]` a nagybetűs osztálynévből jön | az kerül bele, amit a `Created`-be írsz |
-| integrációs teszt (09. fejezet) | `WebApplicationFactory<Program>` | ugyanúgy |
+| kisbetűs `Location` | csak `LowercaseUrls = true` esetén | az kerül bele, amit a `Created`-be írsz |
+| integrációs teszt | `WebApplicationFactory<Program>` | ugyanúgy (09. fejezet) |
 
-Mikor melyik? A Microsoft új projektekhez a Minimal API-t ajánlja, sok meglévő vállalati kód viszont controlleres. Kis, néhány végpontos API-nál a Minimal API rövidebb. Ha sok a végpont és a közös szabály (szűrők, jogosultság, ellenőrzés), a controller osztályai áttekinthetőbbek lehetnek, de a `MapGroup` és a külön fájl ugyanezt a rendet adja.
+Mikor melyik? A Microsoft új projektekhez a Minimal API-t ajánlja, sok meglévő vállalati kód viszont controlleres. Kis, néhány végpontos API-nál a Minimal API rövidebb. Sok végpontnál és közös szabálynál (szűrők, jogosultság) a controller áttekinthetőbb lehet, bár a `MapGroup` és a külön fájl is rendet ad.
 
 > **Vizsgaszemmel.** A jegyzet és a 11. fejezet feladatsorai controllerekkel készülnek, és a vizsgán is egy módszert érdemes biztosan tudni. Ha a Minimal API-t választod, ellenőrizd, hogy az `AddValidation()` és az `AddProblemDetails()` a `Program.cs`-ben van, különben a hibás kérések is `201`-et kapnak.
 

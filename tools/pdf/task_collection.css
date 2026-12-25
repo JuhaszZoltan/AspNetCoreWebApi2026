@@ -20,6 +20,9 @@ thead:not(:has(th:not(:empty))) { display: none; }
 th code { text-transform: none; letter-spacing: 0; }
 /* a „UI-vázlat:”, „Vezérlők:” stb. bevezető sor ne maradjon árván az oldal alján */
 p:has(+ figure), p:has(+ table), p:has(+ ol), p:has(+ ul) { break-after: avoid; }
+/* A kód előtti lépés (számozott lista utolsó eleme) nem maradhat az oldal alján a kódja nélkül. */
+:is(ol, ul):has(+ div.sourceCode), :is(ol, ul):has(+ pre),
+:is(ol, ul):has(+ div.sourceCode) > li:last-child, :is(ol, ul):has(+ pre) > li:last-child { break-after: avoid; }
 /* a pandoc kódsor-horgonyai miatti behúzás kikapcsolása */
 pre code.sourceCode > span { padding-left: 0 !important; text-indent: 0 !important; }
 /* logikai blokkok (collection_preprocess.py): nem törhetnek két oldalra */

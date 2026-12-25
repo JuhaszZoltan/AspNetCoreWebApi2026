@@ -1299,11 +1299,13 @@ Content-Type: application/problem+json; charset=utf-8
 > if (venue is not null)
 > {
 >     result = result.Where(c => c.Venue.Contains(venue,
->         StringComparison.CurrentCultureIgnoreCase));
+>         StringComparison.OrdinalIgnoreCase));
 > }
 > …
 > return result.OrderBy(c => c.Date).ToList();
 > ```
+>
+> Az `OrdinalIgnoreCase` betűről betűre hasonlít össze, csak a kis- és nagybetű különbségét nézi el. A nyelvi párja (`CurrentCultureIgnoreCase`) magyar beállításnál a kettős betűket egynek veszi, ezért a `kős` keresésre nem találná meg a „kőszívű” szót.
 >
 > Ha a hibát nem attribútum, hanem a saját kódod veszi észre, ugyanolyan formájú választ adhatsz, mint az automatikus validáció:
 >
@@ -2155,7 +2157,7 @@ Content-Type: application/json; charset=utf-8
 
 Hogy a kis- és nagybetű, illetve az ékezet számít-e, azt nem a C#-kód dönti el, hanem az adatbázis **rendezési szabálya** (*collation*). A `school-library.sql` az SQL Server alapértelmezését használja: `SQL_Latin1_General_CP1_CI_AS`. A `CI` (*case insensitive*) azt jelenti, hogy a kis- és nagybetű nem számít, az `AS` (*accent sensitive*) azt, hogy az ékezet igen.
 
-> **Figyeld meg:** a 2.6 feladatban a `Contains`-nek megadtad, hogy ne figyeljen a kis- és nagybetűre (`StringComparison.CurrentCultureIgnoreCase`). Az adatbázis-lekérdezésben ez nem működik: az EF Core nem tudja SQL-re fordítani (a fejezet végén, a „Mi a hiba?” A része). Itt nincs is rá szükség, mert az adatbázis rendezési szabálya elvégzi.
+> **Figyeld meg:** a 2.6 feladatban a `Contains`-nek megadtad, hogy ne figyeljen a kis- és nagybetűre (`StringComparison.OrdinalIgnoreCase`). Az adatbázis-lekérdezésben ez nem működik: az EF Core nem tudja SQL-re fordítani (a fejezet végén, a „Mi a hiba?” A része). Itt nincs is rá szükség, mert az adatbázis rendezési szabálya elvégzi.
 
 **Működés:**
 
@@ -2694,7 +2696,7 @@ Mindegyik kódrészlet egy-egy hibás vagy gyanús végpont a `LibraryApi`-ban. 
 ```csharp
 return await context.Books
     .Where(b => b.Title.Contains(q,
-        StringComparison.CurrentCultureIgnoreCase))
+        StringComparison.OrdinalIgnoreCase))
     .ToListAsync();
 ```
 

@@ -1445,11 +1445,11 @@ A KKK 8.4.2 szerint a vizsgaremek dokumentációja tartalmazza a szoftver „mű
 
 A vizsgához egyik sem kell, és a vizsgaremekbe is csak akkor tedd be, ha el is tudod magyarázni. Egy valódi projektben viszont mindegyikkel találkozol: a kliens percek alatt lejáró tokennel dolgozik, a régi mobilapp nem frissül, és két ember egyszerre szerkeszti ugyanazt a sort. A szakaszok **függetlenek egymástól**, tetszőleges sorrendben veheted őket.
 
-**Olvasnivaló:** [Rate limiting middleware](https://learn.microsoft.com/aspnet/core/performance/rate-limit?view=aspnetcore-10.0), [Upload files](https://learn.microsoft.com/aspnet/core/mvc/models/file-uploads?view=aspnetcore-10.0) (Microsoft Learn, angolul), [ASP.NET API Versioning](https://github.com/dotnet/aspnet-api-versioning/wiki) (angolul).
+**Olvasnivaló:** [Rate limiting middleware](https://learn.microsoft.com/aspnet/core/performance/rate-limit?view=aspnetcore-10.0), [Upload files](https://learn.microsoft.com/aspnet/core/mvc/models/file-uploads?view=aspnetcore-10.0) (Microsoft Learn, angolul), [ASP.NET API Versioning](https://dotnet.github.io/aspnet-api-versioning/) (angolul).
 
 ## F.1 Kijelentkezés, ami tényleg kijelentkeztet
 
-**Cél:** a felhasználó két hétig ne lépjen be újra, egy ellopott token mégse legyen tíz percnél tovább jó, és a kijelentkezés azonnal érvényes legyen.
+**Cél:** a felhasználó két hétig ne lépjen be újra, egy ellopott token mégse legyen tíz percnél tovább jó, és a kijelentkezés után ne lehessen újat kérni.
 
 A D függelék egyórás tokenje mindkét irányban kényelmetlen. A felhasználónak óránként be kell lépnie, a kiadott tokent viszont egy órán át senki nem tudja visszavonni. A megoldás **két token**:
 
@@ -1796,6 +1796,7 @@ public class RoomsController(IRoomService roomService) : ControllerBase
     {
         return await roomService.GetRoomAsync(id);
     }
+    // …
 ```
 
 A lista és a felvétel ugyanígy két actiont kap. A felszerelés hozzáadása és elvétele nem változott, azon nincs `[MapToApiVersion]`, ezért mindkét verzióban él.

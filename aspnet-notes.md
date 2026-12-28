@@ -60,7 +60,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 | 10 | Szerveroldali renderelés: MVC és Razor | lektorálásra vár |
 | 11 | Vizsgafelkészítés: teljes feladatsorok | lektorálásra vár |
 
-Függelékek (külön dokumentum, *ASP.NET Core Web API: kiegészítők*): A – Ha valami nem megy, B – MySQL és MariaDB, C – Minimal API, D – Hitelesítés JWT-vel, E – Közzététel. Akkor nyúlj hozzájuk, amikor szükséged van rájuk: az A függelékben hibaüzenet szerint keresheted a javítást, a D a vizsgaremek bejelentkezéséhez, az E a bemutatóhoz kell.
+Függelékek (külön dokumentum, *ASP.NET Core Web API: kiegészítők*): A – Ha valami nem megy, B – MySQL és MariaDB, C – Minimal API, D – Hitelesítés JWT-vel, E – Közzététel, F – Ami egy munkahelyi API-ban még lesz. Akkor nyúlj hozzájuk, amikor szükséged van rájuk: az A függelékben hibaüzenet szerint keresheted a javítást, a D a vizsgaremek bejelentkezéséhez, az E a bemutatóhoz kell, az F már a vizsga utánra szól.
 
 ## Hogyan használd?
 
@@ -5617,7 +5617,7 @@ Eddig a szerver adatot küldött (JSON), az oldalt pedig a böngészőben futó 
 
 A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary` adatbázisára: könyvlista kereséssel, adatlap, új könyv, módosítás és törlés űrlappal. A 10.6 feladatban ugyanebbe a projektbe API is kerül, és a két felület ugyanazt a service-t használja. A záró feladatban az állatorvosi rendelő kap weboldalt.
 
-**Olvasnivaló a fejezethez:** [Overview of ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/mvc/overview?view=aspnetcore-10.0) és [Get started with ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/tutorials/first-mvc-app/start-mvc?view=aspnetcore-10.0) (Microsoft Learn, angolul; az utóbbi egy teljes, lépésenként vezetett filmes alkalmazás).
+**Olvasnivaló a fejezethez:** [Overview of ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/mvc/overview?view=aspnetcore-10.0) és [Get started with ASP.NET Core MVC](https://learn.microsoft.com/aspnet/core/tutorials/first-mvc-app/start-mvc?view=aspnetcore-10.0) (Microsoft Learn, angolul; az utóbbi egy teljes, lépésenként vezetett filmes alkalmazás). Ha ennél tovább mennél, az [ASP.NET Core MVC jegyzet](https://github.com/JuhaszZoltan/AspNetCoreMvc2026) az elejétől végigvezet egy nagyobb weboldalon: bejelentkezés, képfeltöltés, tesztek, közzététel.
 
 ---
 
@@ -6468,24 +6468,28 @@ Location: http://localhost:5271/api/books/41     ← nálad más port lesz
                return ValidationProblem(ModelState);
            }
        }
+   }
+   ```
 
-       // DELETE: api/books/5
-       [HttpDelete("{id:int}")]
-       public async Task<IActionResult> DeleteBook(int id)
+   Ugyanebbe az osztályba a törlés:
+
+   ```csharp
+   // DELETE: api/books/5
+   [HttpDelete("{id:int}")]
+   public async Task<IActionResult> DeleteBook(int id)
+   {
+       try
        {
-           try
+           if (!await bookService.DeleteBookAsync(id))
            {
-               if (!await bookService.DeleteBookAsync(id))
-               {
-                   return NotFound();
-               }
-               return NoContent();
+               return NotFound();
            }
-           catch (ConflictException ex)
-           {
-               return Problem(detail: ex.Message,
-                   statusCode: StatusCodes.Status409Conflict);
-           }
+           return NoContent();
+       }
+       catch (ConflictException ex)
+       {
+           return Problem(detail: ex.Message,
+               statusCode: StatusCodes.Status409Conflict);
        }
    }
    ```

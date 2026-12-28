@@ -12,3 +12,14 @@ p.figure img.shot { max-width: 100%; border: 1px solid #c8c8c8; }
 .cover-school a { color: inherit; text-decoration-thickness: 0.6pt; text-underline-offset: 1.5pt; }
 /* A képernyőkép felirata, képe és jelmagyarázata egy oldalra kerül. */
 .figure-block { break-inside: avoid; }
+/* Több kódblokkos lépés: a kódblokkok és a bekezdések között törhet, a kód előtti mondat a kódjával marad. */
+li:has(> div.sourceCode), li:has(> pre) { break-inside: auto; }
+li > p:has(+ div.sourceCode), li > p:has(+ pre) { break-inside: avoid; }
+/* A kódot is tartalmazó doboz hosszú lehet: két bekezdése között törhet, a háttere és a szegélye folytatódik. */
+blockquote:has(> div.sourceCode), blockquote:has(> pre), .keep:has(> blockquote > div.sourceCode), .keep:has(> blockquote > pre) { break-inside: auto; }
+blockquote { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+blockquote > p, blockquote > ul > li { break-inside: avoid; }
+/* A JSON-részlet (egyetlen kulcs, külső kapcsos zárójel nélkül) nem hiba: ne legyen piros. */
+pre code span.er { color: inherit; font-weight: inherit; }
+/* A pipálós lista négyzetei ne lógjanak ki a szedéstükörből. */
+ul.task-list { margin-left: 3pt; }

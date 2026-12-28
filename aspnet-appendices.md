@@ -7,7 +7,7 @@
 <p>Nógrád Megyei Szakképzési Centrum<br><strong><a href="https://szentgyorgyi-nmszc.hu/">Szent-Györgyi Albert Technikum</a></strong></p>
 </div>
 <p class="cover-title">ASP.NET Core Web API</p>
-<p class="cover-sub">Kiegészítők a jegyzethez: hibaelhárítás, MySQL, Minimal API, JWT, közzététel</p>
+<p class="cover-sub">Kiegészítők a jegyzethez: hibaelhárítás, MySQL, Minimal API, JWT, közzététel, munkahelyi API</p>
 -->
 
 <div class="credits">
@@ -25,15 +25,16 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 
 ## A kiegészítőkről
 
-Ez a dokumentum az *ASP.NET Core Web API* jegyzet folytatása. Az öt függelék nem újabb fejezet: akkor nyúlj hozzájuk, amikor szükséged van rájuk.
+Ez a dokumentum az *ASP.NET Core Web API* jegyzet folytatása. A hat függelék nem újabb fejezet: akkor nyúlj hozzájuk, amikor szükséged van rájuk.
 
 | Függelék | Mikor olvasd? | Mire jó? |
 |---|---|---|
 | A – Ha valami nem megy | bármikor, ha hibaüzenetet kapsz | a leggyakoribb hibák tünete, oka és javítása, csoportosítva |
-| B – MySQL és MariaDB | ha a feladathoz MySQL-szkriptet kapsz, vagy XAMPP-ot használsz | ugyanaz a database-first menet MySQL-adatbázissal |
+| B – MySQL és MariaDB | ha a feladathoz MySQL-szkriptet kapsz, vagy XAMPP-ot használsz | ugyanaz a database-first és code-first menet MySQL-adatbázissal |
 | C – Minimal API | a 02. fejezet után | ugyanaz az API controller nélkül; ipari kitekintés |
 | D – Hitelesítés JWT-vel | a 07–09. fejezet után | bejelentkezés és jogosultságok a vizsgaremekhez |
 | E – Közzététel | amikor a vizsgaremek elkészült | futtatás Visual Studio nélkül, a „működés műszaki feltételei” a dokumentációba |
+| F – Ami egy munkahelyi API-ban még lesz | a vizsga után, a D függelékre építve | frissítő token, sebességkorlát, verziózás, képfeltöltés, `ETag`; ipari kitekintés |
 
 A felépítés a jegyzetével azonos: a **Kérés:** és a **Válasz:** blokkok valódi futásból származnak, az **Ellenőrizd** táblázatok tesztesetek, a `← nálad más lesz` jelölés futásonként változó értéket jelöl. A minták a jegyzet projektjeire épülnek (koncertnaptár, teremfoglaló, kerékpárkölcsönző), ezért érdemes azokat megírni előbb.
 
@@ -190,10 +191,10 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 
 | | |
 |---|---|
-| **Témakör** | a database-first menet MySQL- vagy MariaDB-adatbázissal: XAMPP és phpMyAdmin, a `MySql.EntityFrameworkCore` szolgáltató, kapcsolati szöveg, típusmegfeleltetés, eltérések az SQL Servertől |
-| **Előfeltétel** | 03. fejezet (database-first), 11.4 („A” feladatsor) |
+| **Témakör** | a database-first és a code-first menet MySQL- vagy MariaDB-adatbázissal: XAMPP és phpMyAdmin, a `MySql.EntityFrameworkCore` szolgáltató, kapcsolati szöveg, típusmegfeleltetés, eltérések az SQL Servertől |
+| **Előfeltétel** | 03. fejezet (database-first), 11.4 („A” feladatsor); a B.5-höz a 06–09. fejezet |
 | **Emlékeztető** | [MySQL-szintaxis](https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html), [phpMyAdmin dokumentáció](https://docs.phpmyadmin.net/en/latest/) |
-| **Becsült idő** | 2 óra |
+| **Becsült idő** | 2 óra, a B.5 még 1 óra |
 
 A jegyzet SQL Serverrel dolgozik, mert a Visual Studióval együtt települ (LocalDB). Ha a feladathoz MySQL-szkriptet kapsz, vagy a gépen XAMPP fut (a webes tárgyakból ismered), az API ugyanúgy elkészíthető: a controllerek, a DTO-k és a LINQ-lekérdezések nem változnak, csak az adatbázis-szolgáltató, a kapcsolati szöveg és néhány típus.
 
@@ -323,6 +324,118 @@ A rendezés a `utf8mb4_hungarian_ci` szabállyal a magyar ábécét követi: Oxf
 | `Unable to connect to any of the specified MySQL hosts` | nem fut a MySQL, vagy rossz a port | XAMPP: *MySQL* → *Start*; nézd meg a portot a vezérlőpulton |
 | `Unknown database 'bikerentl'` | elírt adatbázisnév | javítsd a kapcsolati szövegben |
 | `Access denied for user 'root'@'localhost' (using password: YES)` | rossz jelszó | XAMPP-ban alapból üres: `Password=` |
+
+## B.5 Code-first MySQL-lel
+
+**Cél:** a 06–09. fejezet teremfoglaló API-ja MySQL-adatbázissal, a saját osztályaidból készülő táblákkal.
+
+A controllerek, a service-ek és a DTO-k itt sem változnak. Hat helyen viszont hozzá kell nyúlni a projekthez, és a hibák egy része csak futás közben derül ki. A lépéseket MariaDB 10.4-gyel és MySQL 8.4-gyel próbáltam ki, a `MySql.EntityFrameworkCore` 10.0.12-es változatával; egy későbbi kiadással némelyik fölöslegessé válhat.
+
+**Működés:**
+
+1. **Csomagok.** Távolítsd el a `Microsoft.EntityFrameworkCore.SqlServer`-t, és telepítsd a `MySql.EntityFrameworkCore`-t meg a `Microsoft.EntityFrameworkCore.Relational`-t (mindkettőből a legfrissebb 10.0.x). A második azért kell, mert a MySQL-csomag egy régebbi EF Core-t kér, és ettől a tesztprojekt nem fordulna le.
+2. **Kapcsolati szöveg**, a végén a kódolással:
+
+```json
+"DefaultConnection": "Server=localhost;Port=3306;Database=room_booking;User=root;Password=;CharSet=utf8mb4"
+```
+
+3. **Ellenőrző megszorítás** (6.3). A szögletes zárójel csak az SQL Serveré, nélküle mindkét adatbázis érti: `t.HasCheckConstraint("CK_Bookings_EndAfterStart", "EndTime > StartTime")`.
+4. **Dátum és idő.** A csomag `DateTime`-ot és `TimeSpan`-t olvas, `DateOnly`-t és `TimeOnly`-t nem. Az entitás maradhat a régi, ha megmondod, hogyan alakítsa át. Új fájl: `Data\MySqlConverters.cs`:
+
+```csharp
+public class DateOnlyConverter() : ValueConverter<DateOnly, DateTime>(
+    date => date.ToDateTime(TimeOnly.MinValue),
+    value => DateOnly.FromDateTime(value));
+
+public class TimeOnlyConverter() : ValueConverter<TimeOnly, TimeSpan>(
+    time => time.ToTimeSpan(),
+    value => TimeOnly.FromTimeSpan(value));
+```
+
+A contextben egyszer kell beállítani, minden entitásra érvényes:
+
+```csharp
+protected override void ConfigureConventions(
+    ModelConfigurationBuilder configurationBuilder)
+{
+    configurationBuilder.Properties<DateOnly>()
+        .HaveConversion<DateOnlyConverter>().HaveColumnType("date");
+    configurationBuilder.Properties<TimeOnly>()
+        .HaveConversion<TimeOnlyConverter>().HaveColumnType("time");
+}
+```
+
+5. **Regisztráció.** A MariaDB-hez (tehát a XAMPP-hoz is) egy interceptor is kell, a kódja lejjebb van. MySQL mellett sem zavar:
+
+```csharp
+options.UseMySQL(connectionString)
+    .AddInterceptors(new MariaDbLockInterceptor())
+```
+
+6. **Migrációk.** Az SQL Serverhez készültek itt le sem fordulnak: a `Migrations` mappa helyett új kell (`Add-Migration InitialCreate`). Az `Up` metódus **első** utasítása elé írd be:
+
+```csharp
+// A táblák innen öröklik a kódolást és a magyar rendezést.
+migrationBuilder.Sql("ALTER DATABASE CHARACTER SET utf8mb4 "
+    + "COLLATE utf8mb4_hungarian_ci;");
+```
+
+7. `Update-Database`. Közben megjelenhet egy `fail: … An error occurred using a transaction.` sor; ha az utolsó sor `Done.`, a táblák és a kezdőadatok is elkészültek.
+
+> **Új elem: interceptor**
+>
+> Olyan osztály, amely az EF Core és az adatbázis közé áll, és elküldés előtt beleszólhat az SQL-parancsba. A migráció előtt az EF Core zárolást kér, hogy ketten ne módosítsák egyszerre az adatbázist. A csomag ehhez `-1` várakozási időt ad meg: MySQL-ben ez azt jelenti, hogy „bármeddig”, a MariaDB-ben hibás érték.
+
+```csharp
+public class MariaDbLockInterceptor : DbCommandInterceptor
+{
+    public override InterceptionResult<object> ScalarExecuting(
+        DbCommand command, CommandEventData eventData,
+        InterceptionResult<object> result)
+    {
+        if (IsLock(command))
+        {
+            command.CommandText =
+                command.CommandText.Replace(",-1)", ",60)");
+        }
+        return result;
+    }
+
+    // A MariaDB válasza int, a csomag viszont long értéket vár.
+    public override object? ScalarExecuted(
+        DbCommand command, CommandExecutedEventData eventData,
+        object? result)
+    {
+        return IsLock(command) && result is int value
+            ? (long)value
+            : result;
+    }
+
+    private static bool IsLock(DbCommand command)
+    {
+        return command.CommandText.StartsWith(
+            "SELECT GET_LOCK(", StringComparison.Ordinal);
+    }
+}
+```
+
+**Melyik lépés maradt ki?**
+
+| Mit látsz? | Lépés |
+|---|---|
+| `CS1705: Assembly 'RoomBookingApi' … uses 'Microsoft.EntityFrameworkCore, Version=10.0.16.0 …'` a tesztprojekt fordításakor | 1. |
+| `Szűts Anna` helyett `Szuts Anna` az adatbázisban, hibaüzenet nélkül | 2. és 6. |
+| `You have an error in your SQL syntax; … near '[EndTime] > [StartTime])'` | 3. |
+| `500`, a konzolban `Unable to cast object of type 'System.DateTime' to type 'System.DateOnly'` | 4. |
+| `Unable to cast object of type 'System.DBNull' to type 'System.Int64'` az `Update-Database`-nél | 5. |
+| `Table 'Equipment' already exists` | egy korábbi migráció félbemaradt, lásd lejjebb |
+
+> **Figyeld meg: a félbemaradt migráció.** SQL Serveren egy hibás migráció nyomtalanul visszavonódik. A MySQL minden `CREATE TABLE` után magától véglegesít: ami a hibáig elkészült, az ott marad, és a következő `Update-Database` abba ütközik bele. Fejlesztéskor töröld az adatbázist (`Drop-Database`), és kezdd elölről.
+
+> **Figyeld meg: az elveszett ékezet.** A XAMPP mai változatai alapból `utf8mb4` kódolással indulnak, egy régebbi vagy másképp beállított szerver viszont `latin1`-gyel. Abban nincs `ő` és `ű`, és a szerver szó nélkül `o`-t és `u`-t ír helyettük. A kapcsolat és a tábla kódolása két külön dolog, mindkettőnek jónak kell lennie.
+
+**Ellenőrizd:** a 09. fejezet tesztprojektjében csak a tesztadatbázis kapcsolati szövegét írd át (`Database=room_booking_tests`), majd *Run All*: mind a 17 teszt zöld.
 
 > **Vizsgaszemmel.** Ha a feladathoz SQL Server- és MySQL-szkript is jár, azzal dolgozz, amelyikkel gyakoroltál: a parancsok, a csomagnevek és a tipikus hibák a kezedben legyenek. Ha MySQL-t választasz, a 11. fejezet ellenőrzőlistájában csak a csomag nevét, a `UseMySQL` sort és a kapcsolati szöveget kell másképp kipipálnod.
 
@@ -1042,7 +1155,7 @@ Egy védett kérés: `headers: { "Content-Type": "application/json", ...authHead
 | Jó jelszóval belépsz, és foglalsz | `201`; F12, *Application → Local Storage*: ott a `token` |
 | `logout()`, majd újra foglalsz | `401` |
 
-> **Jó tudni:** a `localStorage`-ot az oldal minden JavaScriptje olvashatja. Ha az oldalra kártékony szkript kerül (például ellenőrizetlenül kiírt felhasználói szövegből, ezért kell a `textContent`), az a tokent is ellophatja. Iskolai projektben ez elfogadható; nagy rendszerekben a tokent `HttpOnly` sütiben tartják, amelyhez a JavaScript nem fér hozzá.
+> **Jó tudni:** a `localStorage`-ot az oldal minden JavaScriptje olvashatja. Ha az oldalra kártékony szkript kerül (például ellenőrizetlenül kiírt felhasználói szövegből, ezért kell a `textContent`), az a tokent is ellophatja. Iskolai projektben ez elfogadható; nagy rendszerekben a tokent `HttpOnly` sütiben tartják, amelyhez a JavaScript nem fér hozzá (F.1).
 
 ## D.7 A tesztek tokennel
 
@@ -1114,7 +1227,8 @@ public async Task DeleteBooking_UserRole_ReturnsForbidden()
 | Ez a megoldás tudja | Ehhez már több kell |
 |---|---|
 | regisztráció, bejelentkezés, hash-elt jelszó | elfelejtett jelszó, e-mailes megerősítés |
-| lejáró token, szerepkörök | token visszavonása kilépéskor (a kiadott token a lejáratig érvényes), frissítő token (refresh token) |
+| lejáró token, szerepkörök | token visszavonása kilépéskor (a kiadott token a lejáratig érvényes), frissítő token (*refresh token*): F.1 |
+| tetszőleges számú belépési kísérlet | korlát a jelszópróbálgatás ellen: F.2 |
 | egy szerver, saját kulcs | több szolgáltatás közös bejelentkezése, külső belépés (Google, Microsoft) |
 | fejlesztés `http`-n | éles futtatás **csak HTTPS-en**: a token a kérésben utazik, titkosítatlan kapcsolaton bárki elolvashatja |
 
@@ -1316,3 +1430,602 @@ A KKK 8.4.2 szerint a vizsgaremek dokumentációja tartalmazza a szoftver „mű
 | Megnézed, mi hiányzott a leírásból | a hiányzó lépés bekerül a `README.md`-be |
 
 > **Vizsgaszemmel.** A bemutató előtti napon próbáljátok ki a teljes indítást azon a gépen, amelyen bemutattok, Visual Studio nélkül, a közzétett mappából. A leggyakoribb meglepetés: másik port, hiányzó adatbázis, elfelejtett környezeti változó és a CORS-cím.
+
+---
+
+# F – Ami egy munkahelyi API-ban még lesz
+
+| | |
+|---|---|
+| **Témakör** | frissítő token (*refresh token*) `HttpOnly` sütiben; sebességkorlát; verziózás; kép feltöltése és kiszolgálása; `ETag`, `If-Match` és `If-None-Match` |
+| **Előfeltétel** | D függelék (a teremfoglaló API bejelentkezéssel); az F.4 és az F.5 a 07–09. fejezet után is elvégezhető |
+| **Emlékeztető** | sütik: [Using HTTP cookies](https://developer.mozilla.org/docs/Web/HTTP/Guides/Cookies), feltételes kérések: [HTTP conditional requests](https://developer.mozilla.org/docs/Web/HTTP/Guides/Conditional_requests) (MDN) |
+| **NuGet** | F.3: `Asp.Versioning.Mvc`, `Asp.Versioning.OpenApi`; a többihez semmi |
+| **Becsült idő** | szakaszonként 1–2 óra |
+
+A vizsgához egyik sem kell, és a vizsgaremekbe is csak akkor tedd be, ha el is tudod magyarázni. Egy valódi projektben viszont mindegyikkel találkozol: a kliens percek alatt lejáró tokennel dolgozik, a régi mobilapp nem frissül, és két ember egyszerre szerkeszti ugyanazt a sort. A szakaszok **függetlenek egymástól**, tetszőleges sorrendben veheted őket.
+
+**Olvasnivaló:** [Rate limiting middleware](https://learn.microsoft.com/aspnet/core/performance/rate-limit?view=aspnetcore-10.0), [Upload files](https://learn.microsoft.com/aspnet/core/mvc/models/file-uploads?view=aspnetcore-10.0) (Microsoft Learn, angolul), [ASP.NET API Versioning](https://github.com/dotnet/aspnet-api-versioning/wiki) (angolul).
+
+## F.1 Kijelentkezés, ami tényleg kijelentkeztet
+
+**Cél:** a felhasználó két hétig ne lépjen be újra, egy ellopott token mégse legyen tíz percnél tovább jó, és a kijelentkezés azonnal érvényes legyen.
+
+A D függelék egyórás tokenje mindkét irányban kényelmetlen. A felhasználónak óránként be kell lépnie, a kiadott tokent viszont egy órán át senki nem tudja visszavonni. A megoldás **két token**:
+
+| | Hozzáférési token (*access token*) | Frissítő token (*refresh token*) |
+|---|---|---|
+| Mire jó? | minden védett kéréshez | csak új hozzáférési token kérésére |
+| Meddig él? | 10 perc | 14 nap, minden használatkor újraindul |
+| Mi van benne? | JWT: név, szerepkör | véletlen szöveg, semmit nem jelent |
+| Hol van a kliensnél? | egy JavaScript-változóban | `HttpOnly` sütiben, a JavaScript nem látja |
+| Tárolja a szerver? | nem | igen, a hash-ét |
+| Visszavonható? | nem, lejár | igen, azonnal |
+
+**Végpontok:**
+
+| Metódus | Útvonal | Mit csinál? | Siker | Hiba |
+|---|---|---|---|---|
+| `POST` | `/api/auth/login` | mint eddig, és beállítja a sütit | 200 | 400, 401 |
+| `POST` | `/api/auth/refresh` | a sütiért új hozzáférési token és új süti | 200 | 401 |
+| `POST` | `/api/auth/logout` | megszünteti a bejelentkezést | 204 | |
+
+**Működés:**
+
+1. Új entitás: `Models\LoginSession.cs`, a contextbe `public DbSet<LoginSession> Sessions { get; set; }`, majd `Add-Migration AddSessions` és `Update-Database`. Egy sor egy bejelentkezés egy eszközön:
+
+```csharp
+// Egy bejelentkezés egy eszközön. A tokennek csak a hash-e van itt.
+public class LoginSession
+{
+    public Guid Id { get; set; }
+
+    public int UserId { get; set; }
+
+    public AppUser User { get; set; } = null!;
+
+    [StringLength(64)]
+    public string SecretHash { get; set; } = "";
+
+    public DateTime ExpiresAt { get; set; }
+}
+```
+
+2. A `Services\SessionService.cs` három dolgot tud: elindít, megújít, megszüntet. A token két részből áll: a sor azonosítója és egy 32 bájtos véletlen szám (`{Id}.{titok}`). A sima SHA-256 itt elég, mert ezt a titkot, egy jelszóval ellentétben, nem lehet kitalálni:
+
+```csharp
+private static string CreateSecret()
+{
+    return Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+}
+
+private static string Hash(string secret)
+{
+    return Convert.ToHexString(
+        SHA256.HashData(Encoding.UTF8.GetBytes(secret)));
+}
+```
+
+3. A megújítás a lényeg. A régi titok helyére új kerül, ezért **minden frissítő token egyszer használható**:
+
+```csharp
+// Egyetlen utasítás: két egyszerre érkező kérésből csak egy nyerhet.
+int updated = await context.Sessions
+    .Where(s => s.Id == id && s.SecretHash == oldHash
+        && s.ExpiresAt > now)
+    .ExecuteUpdateAsync(set => set
+        .SetProperty(s => s.SecretHash, newHash)
+        .SetProperty(s => s.ExpiresAt, now + Lifetime));
+if (updated == 0)
+{
+    // Lejárt, vagy valaki már felhasználta: a bejelentkezés megszűnik.
+    await EndAsync(refreshToken);
+    return null;
+}
+```
+
+4. A süti beállításai az `AuthController`-ben. Törölni is ugyanezekkel kell, különben a böngésző másik sütinek nézi:
+
+```csharp
+private static CookieOptions CreateCookieOptions() => new()
+{
+    HttpOnly = true,                // a JavaScript nem látja
+    Secure = true,                  // csak HTTPS-en (és a localhoston)
+    SameSite = SameSiteMode.Strict, // más oldal kérése nem viszi magával
+    Path = "/api/auth"              // a többi végpont nem kapja meg
+};
+```
+
+5. A `refresh` végpont az adatbázisból olvassa a felhasználót, így a megváltozott szerepkör is legkésőbb tíz perc múlva érvényes:
+
+```csharp
+// POST: api/auth/refresh
+[HttpPost("refresh")]
+public async Task<ActionResult<TokenDto>> Refresh()
+{
+    RenewedSession? session =
+        await sessions.RenewAsync(Request.Cookies[CookieName]);
+    if (session is null)
+    {
+        return Problem(statusCode: StatusCodes.Status401Unauthorized,
+            detail: "Jelentkezz be újra.");
+    }
+    SetCookie(session.RefreshToken);
+    return tokenService.CreateToken(session.User);
+}
+```
+
+6. Az `ExpiryMinutes` legyen 10, és a `TokenValidationParameters`-be kerüljön be a `ClockSkew = TimeSpan.FromSeconds(30)`. Az alapértelmezett öt perc türelmi idő (D.5) egy tízperces tokennél már sok.
+
+**A kliens** (`wwwroot\session.js`): a védett kérések a `fetch` helyett az `api` függvényt hívják. Ha a válasz `401`, frissít, és **egyszer** újra próbálja:
+
+```javascript
+let accessToken = null;
+let refreshing = null;
+
+// Öt egyszerre lejárt kérés is csak egy frissítést indít,
+// a zár miatt két lap is egymás után.
+function refresh() {
+  refreshing ??= navigator.locks
+    .request("refresh", async () => {
+      const response = await fetch(`${API_BASE}/api/auth/refresh`, {
+        method: "POST",
+        credentials: "include"
+      });
+      accessToken = response.ok ? (await response.json()).token : null;
+      return response.ok;
+    })
+    .finally(() => { refreshing = null; });
+  return refreshing;
+}
+
+async function api(path, options = {}) {
+  const send = () => fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers: {
+      ...options.headers,
+      ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {})
+    }
+  });
+  const response = await send();
+  if (response.status === 401 && await refresh()) {
+    return await send();
+  }
+  return response;
+}
+```
+
+A `login` is `credentials: "include"` beállítással küldi a kérést, és a tokent a `localStorage` helyett az `accessToken` változóba teszi. Ha a kliens másik eredetről fut (8.1), a CORS-házirendbe `.AllowCredentials()` is kell.
+
+**A bejelentkezés válaszának új fejléce** (egy sor, itt tördelve):
+
+```text
+Set-Cookie: refresh=4be7acc1-675a-4c70-a7b9-8208eb9c0f8c.B0C1238B…;
+    max-age=1209600; path=/api/auth; secure; samesite=strict; httponly
+```
+
+**Ellenőrizd** (a böngészőben, `http://localhost:5194`, F12, *Console*):
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `await login("admin", "Admin123!")`, majd `document.cookie` | üres szöveg: a süti ott van (*Application → Cookies*), de a szkript nem látja |
+| Az oldal frissítése (F5), majd `(await api("/api/auth/me")).status` | `200`, a *Network* lapon egy `401`, egy `refresh` és egy `200` |
+| `await logout()`, majd ugyanez | `401` |
+| *Run All* a tesztekkel (`SessionTests`) | minden zöld |
+
+> **Figyeld meg: a lopás kiderül.** Ha valaki megszerzi a sütit, és felhasználja, a gazdája legközelebb egy már elhasznált tokennel jön. A szerver nem tudja, melyikük a tolvaj, ezért **mindkettőt** kijelentkezteti. A tulajdonosnak ez egy fölösleges belépés, a tolvajnak a hozzáférés vége.
+
+> **Figyeld meg: két lap, egy süti.** Ugyanez a szabály a jóhiszemű felhasználót is büntetheti. Ha két nyitott lapon egyszerre jár le a token, mindkettő ugyanazzal a sütivel indul, és a lassabbat a szerver tolvajnak nézi. Zár nélkül a próbán tízből **tízszer** dobott ki mindenkit. A `navigator.locks` a böngésző összes lapja között egy: a második lap megvárja az elsőt, és már az új sütit viszi.
+
+> **Figyeld meg: a `localhost` és a `127.0.0.1` két külön oldal.** A Live Server alapból a `http://127.0.0.1:5500` címet nyitja meg, az API pedig a `localhost:5194`-en fut. A bejelentkezés sikerül, frissítés után mégis `401`: a `SameSite=Strict` süti egy másik oldalról indított kéréssel nem megy el. Nyisd meg a klienst `http://localhost:5500` címen (a port nem számít). Élesben ugyanígy: `app.example.com` és `api.example.com` egy oldal, két külön domain nem.
+
+> **Jó tudni:** ha a frissítés válasza útközben elvész (alagút, gyenge térerő), a kliensnél a régi token marad, és a következő kérés kijelentkezteti. Mobilnál ezért néhány másodpercig a régi tokent is el szokták fogadni.
+
+## F.2 Sebességkorlát
+
+**Cél:** percenként legfeljebb öt bejelentkezési kísérlet egy címről, és egy elszabadult kliens se tudja megfogni a szervert.
+
+> **Új elem: `AddRateLimiter`**
+>
+> Beépített, csomag nem kell hozzá. A korlát **részekre** (partition) vonatkozik: megmondod, mi alapján számoljon külön, például IP-cím vagy felhasználó szerint. Két gyakori fajta:
+>
+> | Fajta | Hogyan számol? | Mire jó? |
+> |---|---|---|
+> | rögzített ablak (*fixed window*) | percenként 5, a perc végén nulláz | bejelentkezés |
+> | zsetonos vödör (*token bucket*) | 100 zseton, másodpercenként 10 jön vissza | általános: egy löketet elbír, a folyamatos terhelést nem |
+
+**Működés:**
+
+1. A `Program.cs`-be:
+
+```csharp
+int loginsPerMinute =
+    builder.Configuration.GetValue("Limits:LoginsPerMinute", 5);
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    // Bejelentkezés: IP-címenként.
+    options.AddPolicy("login", context =>
+        RateLimitPartition.GetFixedWindowLimiter(GetAddress(context),
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = loginsPerMinute,
+                Window = TimeSpan.FromMinutes(1)
+            }));
+});
+```
+
+Ugyanebbe a blokkba, az `AddPolicy` alá az általános korlát:
+
+```csharp
+// Minden kérés: felhasználónként, token nélkül IP-címenként.
+options.GlobalLimiter =
+    PartitionedRateLimiter.Create<HttpContext, string>(context =>
+        RateLimitPartition.GetTokenBucketLimiter(
+            context.User.FindFirst("sub")?.Value ?? GetAddress(context),
+            _ => new TokenBucketRateLimiterOptions
+            {
+                TokenLimit = 100,
+                TokensPerPeriod = 10,
+                ReplenishmentPeriod = TimeSpan.FromSeconds(1)
+            }));
+```
+
+A `GetAddress` a fájl végére kerülő segédfüggvény: `context.Connection.RemoteIpAddress?.ToString() ?? ""`.
+
+2. Az elutasítás is `ProblemDetails` legyen, és mondja meg, mennyit kell várni. Az `AddRateLimiter` blokkjának végére:
+
+```csharp
+options.OnRejected = async (rejected, cancellationToken) =>
+{
+    HttpContext context = rejected.HttpContext;
+    if (rejected.Lease.TryGetMetadata(
+        MetadataName.RetryAfter, out TimeSpan wait))
+    {
+        context.Response.Headers.RetryAfter = Math.Ceiling(
+            wait.TotalSeconds).ToString(CultureInfo.InvariantCulture);
+    }
+    await Results.Problem(detail: "Túl sok kérés. Várj egy kicsit.",
+        statusCode: StatusCodes.Status429TooManyRequests)
+        .ExecuteAsync(context);
+};
+```
+
+3. A `Login` fölé `[EnableRateLimiting("login")]`, a middleware-ek közé pedig:
+
+```csharp
+app.UseAuthentication();
+// A hitelesítés után, hogy a felhasználót is lássa.
+app.UseRateLimiter();
+app.UseAuthorization();
+```
+
+**A hatodik próbálkozás válasza:**
+
+```text
+HTTP/1.1 429 Too Many Requests
+Content-Type: application/problem+json; charset=utf-8
+Retry-After: 60
+
+{
+  "title": "Too Many Requests",
+  "status": 429,
+  "detail": "Túl sok kérés. Várj egy kicsit.",
+  "traceId": "00-cd548693e4f683275a98a3cb198c370c-…"        ← nálad más lesz
+}
+```
+
+> **Figyeld meg:** egy iskolában az egész gépterem egyetlen IP-címről jön ki. Ha ott egyszerre harmincan lépnek be, a hatodiktól mindenki `429`-et kap. Ezért beállítás a szám, és ezért nem elég önmagában: a felhasználónévre is lehet külön korlátot tenni. Fordított proxy mögött pedig minden kérés a proxy címéről érkezik, ott előbb a `ForwardedHeaders` middleware kell.
+
+> **Figyeld meg: a tesztek is korlát alá esnek.** Az integrációs tesztek egyetlen címről, egymás után sokszor jelentkeznek be. A `RoomBookingApiFactory`-ban `builder.UseSetting("Limits:LoginsPerMinute", "1000")` állítja át, és egyetlen teszt ellenőrzi ötösre visszaállítva, hogy a korlát működik.
+
+## F.3 Verziózás: ha a szerződés változik
+
+**Cél:** a termek felszerelésének azonosítója is legyen a válaszban, úgy, hogy a tavaly kiadott mobilapp is működjön tovább.
+
+A 8.2 kliensét az API-val együtt cseréled. Egy telefonos alkalmazást viszont a felhasználó frissít, amikor akar, egy másik cég programját pedig sosem te. Ami nekik megváltozik, az nekik elromlik.
+
+| Nem töri el a régi klienst | Eltöri |
+|---|---|
+| új végpont | végpont vagy mező törlése, átnevezése |
+| új mező a **válaszban** | mező típusának változása (szövegből objektum) |
+| új, **elhagyható** mező a kérésben | új kötelező mező |
+| | más állapotkód ugyanarra |
+
+Új verzió csak a jobb oldali oszlophoz kell. Most ez történik: az `"equipment": ["projektor"]` helyett `[{ "id": 1, "name": "projektor" }]` jön.
+
+**Működés:**
+
+1. NuGet: `Asp.Versioning.Mvc` és `Asp.Versioning.OpenApi`. A `Program.cs`-be, az eddigi `AddOpenApi()` sor **helyett**:
+
+```csharp
+builder.Services.AddApiVersioning(options =>
+{
+    // A verzió nélküli, régi címek az 1-est jelentik.
+    options.DefaultApiVersion = new ApiVersion(1);
+    options.AssumeDefaultVersionWhenUnspecified = true;
+    options.ReportApiVersions = true;
+    options.Policies.Sunset(1)
+        .Effective(new DateTimeOffset(2027, 8, 31, 0, 0, 0, TimeSpan.Zero));
+}).AddMvc().AddApiExplorer(options =>
+{
+    options.GroupNameFormat = "'v'V";
+    options.SubstituteApiVersionInUrl = true;
+}).AddOpenApi();
+```
+
+Az OpenAPI-leírásból is kettő lesz (`/openapi/v1.json`, `/openapi/v2.json`): `app.MapOpenApi().WithDocumentPerVersion();`
+
+2. A service mostantól az **új** alakot adja (`RoomV2Dto`), a régi ebből készül. Így a szabály és a lekérdezés egy helyen marad, a régi verzió csak csomagolás:
+
+```csharp
+// Az 1-es verzió csak egy régi alak: ugyanaz az adat, átcsomagolva.
+public static RoomDto From(RoomV2Dto room) => new()
+{
+    Id = room.Id,
+    Name = room.Name,
+    Floor = room.Floor,
+    Capacity = room.Capacity,
+    HomeroomClass = room.HomeroomClass,
+    Equipment = room.Equipment.Select(e => e.Name).ToList()
+};
+```
+
+3. A `RoomsController`:
+
+```csharp
+[Route("api/[controller]", Order = 1)]
+[Route("api/v{version:apiVersion}/[controller]")]
+[ApiVersion(1, Deprecated = true)]
+[ApiVersion(2)]
+[ApiController]
+public class RoomsController(IRoomService roomService) : ControllerBase
+{
+    // GET: api/v1/rooms/5
+    [HttpGet("{id:int}")]
+    [MapToApiVersion(1)]
+    public async Task<ActionResult<RoomDto>> GetRoomV1(int id)
+    {
+        return RoomDto.From(await roomService.GetRoomAsync(id));
+    }
+
+    // GET: api/v2/rooms/5
+    [HttpGet("{id:int}")]
+    [MapToApiVersion(2)]
+    public async Task<ActionResult<RoomV2Dto>> GetRoom(int id)
+    {
+        return await roomService.GetRoomAsync(id);
+    }
+```
+
+A lista és a felvétel ugyanígy két actiont kap. A felszerelés hozzáadása és elvétele nem változott, azon nincs `[MapToApiVersion]`, ezért mindkét verzióban él.
+
+4. Az `AuthController`, a `BookingsController` és az `EquipmentController` `[ApiVersionNeutral]`: egyik verzióhoz sem kötődik, mindkét leírásban benne van.
+
+**A régi verzió válaszának új fejlécei:**
+
+```text
+api-supported-versions: 2.0
+api-deprecated-versions: 1.0
+Sunset: Tue, 31 Aug 2027 00:00:00 GMT
+```
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| `GET /api/rooms/1` és `GET /api/v1/rooms/1` | a régi alak: `"equipment": ["hangosítás", "projektor", "zongora"]` |
+| `GET /api/v2/rooms/1` | az új: `"equipment": [{ "id": 2, "name": "hangosítás" }, …]` |
+| `GET /api/v3/rooms/1` | `404` |
+| `POST /api/v2/rooms` az `admin` tokenjével | `201`, a `Location` is `/api/v2/rooms/…` |
+
+> **Figyeld meg: a `Location` melyik verzióra mutat?** Az `Order = 1` nélkül a `POST /api/v2/rooms` válasza `Location: /api/rooms/12` volt, vagyis az új kliens a **régi** alakra kapott címet. A `CreatedAtAction` az első illeszkedő útvonalból készít linket, ezért a verzió nélkülit hátrébb kell sorolni. Olyan hiba, amelyet a kliens vesz észre, nem te.
+
+> **Jó tudni:** a verzió fejlécben vagy a query stringben is utazhat (`?api-version=2.0`). Az útvonalban lévő a legkevésbé „REST-es”, de ezt lehet böngészőbe beírni, naplóban keresni és leírásba másolni, ezért ez a leggyakoribb. A régi verziót pedig ki is kell vezetni: a `Sunset` fejléc a gépnek szól, az embereknek írj levelet, és a naplóból nézd meg, ki hívja még.
+
+## F.4 Kép feltöltése
+
+**Cél:** minden teremhez tartozhasson egy fénykép.
+
+**Végpontok:**
+
+| Metódus | Útvonal | Mit csinál? | Siker | Hiba |
+|---|---|---|---|---|
+| `PUT` | `/api/rooms/{roomId}/photo` | a terem képének feltöltése vagy cseréje (`admin`) | 204 | 400, 401, 403, 404 |
+| `GET` | `/api/rooms/{roomId}/photo` | maga a kép | 200 | 404 |
+
+> **Új elem: fájl a kérésben**
+>
+> A JSON szöveg, a kép bináris. A fájl ezért nem JSON-ban megy, hanem `multipart/form-data` törzsben, ahogy egy HTML-űrlap küldené. A controllerben egy `IFormFile` paraméter fogadja, a neve a mező neve. Van benne méret (`Length`), adatfolyam (`OpenReadStream`), és két olyan adat, amelynek **nem hihetsz**, mert a küldő írja: a `FileName` és a `ContentType`.
+
+**Működés:**
+
+1. A `Room` új tulajdonsága: `[StringLength(40)] public string? PhotoName { get; set; }`, majd `Add-Migration AddRoomPhoto`. Az adatbázisba csak a név kerül, a kép az `App_Data\photos` mappába (a `.gitignore`-ba: `App_Data/`).
+2. Új controller, rövid actionökkel:
+
+```csharp
+// PUT: api/rooms/5/photo (multipart/form-data, a mező neve: file)
+[HttpPut]
+[Authorize(Roles = "admin")]
+[RequestSizeLimit(PhotoService.MaxBytes + 10_000)]
+public async Task<IActionResult> PutPhoto(int roomId, IFormFile file)
+{
+    await photos.SaveAsync(roomId, file);
+    return NoContent();
+}
+
+// GET: api/rooms/5/photo
+[HttpGet]
+public async Task<IActionResult> GetPhoto(int roomId)
+{
+    PhotoFile photo = await photos.GetAsync(roomId);
+    return PhysicalFile(photo.Path, photo.ContentType);
+}
+```
+
+3. A `PhotoService` a fájl **első bájtjaiból** dönti el, hogy kép-e:
+
+```csharp
+byte[] start = new byte[8];
+await input.ReadAtLeastAsync(start, start.Length,
+    throwOnEndOfStream: false);
+input.Position = 0;
+return start switch
+{
+    [0xFF, 0xD8, 0xFF, ..] => ".jpg",
+    [0x89, 0x50, 0x4E, 0x47, ..] => ".png",
+    _ => null
+};
+```
+
+4. Ha nem kép, vagy 2 MB-nál nagyobb, `InvalidInputException` (7.3), tehát `400`. A mentett név a miénk: `$"{Guid.NewGuid():N}{extension}"`. A régi képet csak az adatbázis mentése **után** töröljük: ha a mentés nem sikerül, a régi kép még megvan.
+
+**A kliens oldalán:**
+
+```javascript
+const form = new FormData();
+form.append("file", document.getElementById("photo").files[0]);
+await api("/api/rooms/2/photo", { method: "PUT", body: form });
+```
+
+**Ellenőrizd:**
+
+| Mit csinálsz? | Mi az elvárt eredmény? |
+|---|---|
+| Egy fénykép feltöltése, majd `/api/rooms/2/photo` a böngészőben | a kép |
+| Egy szövegfájl `terem.png` néven | `400`, „Csak JPEG- vagy PNG-kép tölthető fel.” |
+| A 2 MB-ot épp átlépő kép | `400`, „A kép legfeljebb 2 MB lehet.” |
+| Egy 5 MB-os fájl | `400`, `"Failed to read the request form. Request body too large. …"`: a szerver be sem olvassa |
+
+> **Figyeld meg:** a `Content-Type` fejlécet a kliensben **nem** te állítod be. A `multipart/form-data` mellé egy elválasztó szöveg is kell (`boundary`), ezt a böngésző teszi hozzá. Ha kézzel írod be, a szerver nem találja a részek határát.
+
+> **Figyeld meg: miért nem a `wwwroot`?** Onnan a szerver mindent kérdés nélkül kiad, a feltöltött `.html` fájlt is, a te címedről futó szkripttel. Az SVG ugyanezért nincs a megengedettek között: képnek látszik, de JavaScript is lehet benne. Nyilvános oldalnál a képet újra is rajzolják kisebb méretben, mert a fénykép a készítés helyét is tartalmazhatja (EXIF).
+
+## F.5 Két szerkesztő, egy sor: `ETag`
+
+**Cél:** ha ketten szerkesztik ugyanazt a foglalást, a lassabbik ne írja felül észrevétlenül a gyorsabbik munkáját. Mellékesen: ami nem változott, azt ne kelljen újra elküldeni.
+
+> **Új elem: `ETag`**
+>
+> Az **entity tag** a válasz egy változatának azonosítója, a szerver küldi fejlécben. Hogy mi van benne, a klienst nem érdekli, csak visszaküldi:
+>
+> | Fejléc a kérésben | Jelentése | Válasz, ha nem teljesül |
+> |---|---|---|
+> | `If-None-Match: "…"` | küldd el, ha **megváltozott** | `304 Not Modified`, törzs nélkül |
+> | `If-Match: "…"` | módosítsd, ha **nem** változott meg | `412 Precondition Failed` |
+
+**Végpontok:**
+
+| Metódus | Útvonal | Mit csinál? | Siker | Hiba |
+|---|---|---|---|---|
+| `GET` | `/api/bookings/{id}` | mint eddig, `ETag` fejléccel | 200, 304 | 404 |
+| `PUT` | `/api/bookings/{id}` | a foglalás módosítása (`admin`), `If-Match` kötelező | 200 | 400, 401, 403, 404, 409, 412, 428 |
+
+**Működés:**
+
+1. Az SQL Server `rowversion` típusa pont erre való: minden módosításkor magától új értéket kap. A `Booking`-ba, majd `Add-Migration AddBookingVersion`:
+
+```csharp
+// Az SQL Server minden módosításkor új értéket ad neki.
+[Timestamp]
+public byte[] RowVersion { get; set; } = [];
+```
+
+2. A `BookingDto`-ba is bekerül, `[JsonIgnore]` attribútummal, mert nem a törzsben megy ki. Az ETag szövege: `$"\"{Convert.ToBase64String(rowVersion)}\""`, az idézőjel is a része.
+3. A lekérdezés:
+
+```csharp
+BookingDto booking = await bookingService.GetBookingAsync(id);
+string etag = EntityTag.Create(booking.RowVersion);
+Response.Headers.ETag = etag;
+if (Request.Headers.IfNoneMatch == etag)
+{
+    return StatusCode(StatusCodes.Status304NotModified);
+}
+return booking;
+```
+
+4. A módosítás actionje a fejlécet paraméterként kapja: `[FromHeader(Name = "If-Match")] string? etag`. Ha hiányzik, `428 Precondition Required`: aki nem mondja meg, melyik változatot látta, az nem módosíthat.
+5. A service összeveti, módosít, ment:
+
+```csharp
+if (EntityTag.Create(booking.RowVersion) != etag)
+{
+    throw new PreconditionFailedException();
+}
+await CheckAsync(input, ownId: id);
+```
+
+```csharp
+try
+{
+    await context.SaveChangesAsync();
+}
+catch (DbUpdateConcurrencyException)
+{
+    // Az összevetés és a mentés között változott meg.
+    throw new PreconditionFailedException();
+}
+```
+
+A `CheckAsync` a 7.4 ellenőrzései (nyitvatartás, ütközés) külön metódusban, hogy a felvétel és a módosítás is ezt hívja. Az ütközésnél a foglalás saját magát hagyja ki: `b.Id != ownId`. A `PreconditionFailedException`-ből az `ApiExceptionHandler` készít `412`-t.
+
+**Kérés:**
+
+```http
+PUT {{RoomBookingApi_HostAddress}}/api/bookings/1002
+Authorization: Bearer {{login.response.body.$.token}}
+If-Match: "AAAAAAAAB9s="
+Content-Type: application/json
+
+{
+  "roomId": 2, "date": "2027-05-03", "startTime": "10:00",
+  "endTime": "11:30", "title": "Olvasókör", "bookedBy": "Kiss Kata"
+}
+```
+
+**Válasz** (először, majd ugyanez a kérés még egyszer):
+
+```text
+HTTP/1.1 200 OK
+ETag: "AAAAAAAAB9w="                                        ← nálad más lesz
+```
+
+```text
+HTTP/1.1 412 Precondition Failed
+Content-Type: application/problem+json
+
+{
+  "title": "Precondition Failed",
+  "status": 412,
+  "detail": "Közben valaki módosította. Kérd le újra az adatokat."
+}
+```
+
+> **Figyeld meg: `409` vagy `412`?** Mindkettő ütközés. A `409` azt mondja: *a terem akkor foglalt*, válassz másik időpontot. A `412` azt: *nem a legfrissebb adatot láttad*, kérd le újra, és döntsd el, még mindig akarod-e. A kliens mást tesz a kettőnél, ezért más a kód.
+
+> **Figyeld meg: az ETag annyit lát, amennyit a sor.** A termekhez csábító lenne ugyanígy `rowversion`-t tenni. A terem válaszában viszont a felszerelések listája is ott van, az pedig **másik táblából** jön: új projektornál a `Rooms` sora nem változik, az ETag marad, és a kliens a régi listát mutatja `304`-gyel. Összetett válaszhoz a kész JSON-ból számolt hash való.
+
+> **Jó tudni:** a böngésző az `If-None-Match`-et magától is küldi, ha a választ eltárolta, és a `304`-ből a szkriptednek `200`-at mutat a tárolt törzzsel. A megtakarítás a hálózaton van: az adatbázis-lekérdezés ettől még lefut.
+
+## F.6 Mi van még?
+
+| Mi az? | Mikor kell? | Hol kezdd? |
+|---|---|---|
+| **API-kulcs** | nem ember, hanem egy másik szerver hív | saját `AuthenticationHandler`; a kulcsnak is csak a hash-ét tárold |
+| **Idempotencia-kulcs** | a kliens nem tudja, megérkezett-e a `POST`, és újraküldi (fizetés, rendelés) | a kliens küld egy véletlen azonosítót fejlécben, a szerver egyedi indexszel tárolja, és másodszorra a régi választ adja |
+| **Gyorsítótár** | sokan kérik ugyanazt | `HybridCache` a service-ben, vagy `AddOutputCache` a teljes válaszra |
+| **Háttérmunka, e-mail** | a válasznak nem kell megvárnia | `BackgroundService` |
+| **Külső API hívása** | időjárás, árfolyam, fizetés | `AddHttpClient`, `Microsoft.Extensions.Http.Resilience` |
+| **Webhook** | te szólsz a másik rendszernek, vagy ő neked | aláírt törzs, gyors `200`, ismétlés |
+| **Élő frissítés** | a kliens frissítés nélkül lássa a változást | SignalR |
+| **Állapotjelzés** (*health check*) | konténer, terheléselosztó | `AddHealthChecks`, `/health` |
+| **GraphQL**, **gRPC** | sokféle kliens más-más mezőt kér; két szerver gyorsan beszél egymással | előbb legyen egy jó REST API-d |
+
+A gyorsítótárat, a háttérmunkát, a külső szolgáltatásokat, a webhookot, a SignalR-t, a Dockert és az üzemeltetést az [ASP.NET Core MVC jegyzet](https://github.com/JuhaszZoltan/AspNetCoreMvc2026) II. része mutatja be. Ott a kliens egy weboldal, de ezek a szerveren vannak, és egy Web API-ban ugyanígy működnek.
+
+**Továbbfejlesztési lehetőségek:**
+
+- `GET /api/auth/sessions`: hol vagyok bejelentkezve? Az eszköz nevét a `User-Agent` fejlécből tárold el. `DELETE /api/auth/sessions/{id}`: kijelentkeztetés egy másik eszközről.
+- Jelszócserénél minden **más** bejelentkezés szűnjön meg.
+- Az `ExpiresAt` szerint lejárt sorokat naponta egyszer töröld egy `BackgroundService`-ben.

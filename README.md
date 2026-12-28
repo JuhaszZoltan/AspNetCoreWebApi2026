@@ -38,14 +38,14 @@ A célokat és az alapelveket (mire épít, milyen eszközökkel, miért nincs m
 | D – Hitelesítés JWT-vel | regisztráció, bejelentkezés, szerepkörök, tokenes kliens és tesztek | lektorálásra vár |
 | E – Közzététel | futtatás Visual Studio nélkül, környezetek, adatbázis a célgépen | lektorálásra vár |
 
-A kiegészítők nem kötelező fejezetek: akkor kellenek, amikor valami elakad (A), vagy amikor a vizsgaremekhez szükség van rájuk (D, E).
+A kiegészítők nem kötelező fejezetek: akkor kellenek, amikor valami elakad (A), vagy amikor a vizsgaremekhez szükség van rájuk (D, E); az F a vizsga utánra szól.
 
 ## Mappaszerkezet
 
 ```text
 AspNetCoreWebApi2026/
 ├── aspnet-notes.md           a jegyzet (a forrás, ebből készül a PDF)
-├── aspnet-appendices.md      a kiegészítők (A–E függelék)
+├── aspnet-appendices.md      a kiegészítők (A–F függelék)
 ├── img/
 │   ├── school-logo.png       az iskola logója a fedőlaphoz
 │   └── shot_*.png            képernyőképek számozott jelölésekkel
@@ -88,7 +88,7 @@ Az eredmény az `aspnet-notes.pdf` és az `aspnet-appendices.pdf`, amelyeket a `
 
 A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét követi (MAJOR.MINOR.PATCH), egy jegyzetre alkalmazva:
 
-- **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a tizenegy fejezet és az öt függelék lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
+- **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a tizenegy fejezet és a hat függelék lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
 - **MINOR:** az 1.0 előtt az elkészült fejezetek száma (tizenegy fejezet: 0.11); utána új fejezet, függelék vagy feladat, illetve olyan átrendezés, amely megváltoztatja a feladatok számozását.
 - **PATCH:** javítás, pontosítás, tördelés, illetve a meglévő feladatok módszerének igazítása, új feladat és átszámozás nélkül.
 

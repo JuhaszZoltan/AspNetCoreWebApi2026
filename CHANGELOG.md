@@ -2,6 +2,18 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [Kiadatlan]
+
+### Hozzáadva
+
+- F függelék: ami egy munkahelyi API-ban még lesz. Frissítő token `HttpOnly` sütiben, sebességkorlát, verziózás, kép feltöltése, `ETag` és `If-Match`.
+- B.5: a teremfoglaló API code-first módon MySQL- és MariaDB-adatbázissal.
+- 10. fejezet: hivatkozás az ASP.NET Core MVC jegyzetre.
+
+### Javítva
+
+- PDF: jóval kevesebb félig üres oldal; a pipálós listák négyzetei nem vágódnak le; a JSON-részletek nem jelennek meg pirossal.
+
 ## [0.11.2] – 2026-12-25
 
 Javító kiadás. Aki a 0.11.1-es PDF-et használja, cserélje le: abban a 10. és a 11. fejezet több kódrészlete egy sorba folyt össze.

@@ -44,6 +44,6 @@ A kapcsolati szövegek LocalDB-re mutatnak (`(localdb)\MSSQLLocalDB`), az `APPEN
 - **Közös adatbázis.** Ugyanazt az adatbázist több fejezet is használja, és a későbbi szkript lecseréli a korábbit. Ha visszalépsz egy korábbi fejezetre, futtasd újra annak a szkriptjét. A 6–9. fejezet adatbázisa ugyanaz.
 - **A tesztek adatbázisa** a `CH09`, az `APPENDIX-D` és az `APPENDIX-F` mappában azonos nevű: ne futtasd őket egyszerre.
 - **Számláló (7.2).** A `CounterController` és a `CallCounter` csak a `CH07`-ben van meg, a kísérlethez.
-- **Bejelentkezés (D–F).** Az első indítás után van egy `admin` felhasználó, a jelszava `Admin123!`. A JWT-kulcs csak az `appsettings.Development.json`-ban van, ezért Production környezetben a program indításkor hibát jelez: ez a szándék (E.1).
+- **Bejelentkezés (D–F).** Az `Update-Database` után van egy `admin` felhasználó, a jelszava `Admin123!`. A JWT-kulcs csak az `appsettings.Development.json`-ban van, ezért Production környezetben a program indításkor hibát jelez: ez a szándék (E.1).
 - **Süti (F.1).** A klienst `http://localhost:5194` címen nyisd meg; a `127.0.0.1` a böngészőnek másik oldal, oda a süti nem megy át. A feltöltött képek az `App_Data\photos` mappába kerülnek.
 - **Sablonfájlok.** A `LibraryWeb` `wwwroot\lib` mappájából csak a használt fájlok maradtak meg. A Bootstrap, a jQuery és a jQuery Validation MIT licencű, a licencük a mappájukban van. A többi fájlra a jegyzet licence érvényes ([CC BY-NC-SA 4.0](../LICENSE)).

@@ -2,6 +2,25 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [0.11.4] – 2026-12-29
+
+A feladatok változatlanok; a vezetett feladatok kész programja mostantól letölthető.
+
+### Hozzáadva
+
+- `samples`: a vezetett feladatok kész programja fejezetenként (1–11. fejezet, B–F függelék), magyarázó megjegyzésekkel; a 11. fejezetben a három feladatsor megoldása. A kiadás mellett külön zipben is megvan.
+- Minden fejezet és függelék fejlécében a hozzá tartozó mintakód és a kiinduló állapot; a 11.4–11.6 végén a megoldás helye.
+
+### Módosítva
+
+- „A jegyzetről”: melyik feladathoz van kész program, és melyikhez nincs.
+- A `data` mappa fájljainak neve a szövegben hivatkozás.
+
+### Javítva
+
+- PDF: a jegyzet fájljaira mutató hivatkozások a kiadáshoz tartozó változatot nyitják meg a GitHubon.
+- README: az F függelék a táblázatban.
+
 ## [0.11.3] – 2026-12-28
 
 A tizenegy fejezet változatlan, a kiegészítők bővültek: új függelék a munkahelyi API-król, és a teremfoglaló MySQL-lel.

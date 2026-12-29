@@ -1,0 +1,26 @@
+@* 10.3: egy könyv adatlapja. A @ kiírás HTML-kódol, a cím nem tud szkriptet bevinni. *@
+@model BookDto
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Szerző</dt>
+    <dd class="col-sm-9">@Model.Author</dd>
+    <dt class="col-sm-3">Kiadás éve</dt>
+    <dd class="col-sm-9">@Model.PublishedYear</dd>
+    <dt class="col-sm-3">Műfaj</dt>
+    <dd class="col-sm-9">@Model.Genre</dd>
+    <dt class="col-sm-3">Oldalszám</dt>
+    <dd class="col-sm-9">@Model.Pages</dd>
+    <dt class="col-sm-3">Példányszám</dt>
+    <dd class="col-sm-9">@Model.Copies</dd>
+    <dt class="col-sm-3">Polcjelzet</dt>
+    <dd class="col-sm-9">@(Model.ShelfCode ?? "–")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Módosítás</a>
+<a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Törlés</a>
+<a asp-action="Index" class="btn btn-link">Vissza a listához</a>

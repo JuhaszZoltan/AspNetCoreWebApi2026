@@ -1,0 +1,44 @@
+@RoomBookingApi_HostAddress = http://localhost:5194
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### D.4 Regisztráció és bejelentkezés
+POST {{RoomBookingApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "admin",
+  "password": "Admin123!"
+}
+
+### D.5 Végpontok védelme
+# @name login
+POST {{RoomBookingApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "userName": "admin",
+  "password": "Admin123!"
+}
+
+###
+
+GET {{RoomBookingApi_HostAddress}}/api/auth/me
+Authorization: Bearer {{login.response.body.$.token}}
+
+### D.5 GET /api/rooms, GET /api/bookings token nélkül → 200, ahogy eddig
+GET {{RoomBookingApi_HostAddress}}/api/rooms
+Accept: application/json
+
+### D.5 GET /api/rooms, GET /api/bookings token nélkül → 200, ahogy eddig
+GET {{RoomBookingApi_HostAddress}}/api/bookings
+Accept: application/json
+
+### D.5 DELETE /api/bookings/1 a kovacs.anna tokenjével → 403 Forbidden (a login kérést előbb ezzel a felhasználóval küldd el)
+DELETE {{RoomBookingApi_HostAddress}}/api/bookings/1
+Accept: application/json
+Authorization: Bearer {{login.response.body.$.token}}
+
+###

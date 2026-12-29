@@ -1,0 +1,13 @@
+@* 10.5: megerősítő oldal: a törlés POST, mert egy link megnyitása nem törölhet. *@
+@model BookDto
+@{
+    ViewData["Title"] = "Törlés";
+}
+
+<h1>Biztosan törlöd?</h1>
+<p><strong>@Model.Title</strong> (@Model.Author, @Model.PublishedYear)</p>
+
+<form asp-action="Delete">
+    <button type="submit" class="btn btn-danger">Törlés</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-link">Mégse</a>
+</form>

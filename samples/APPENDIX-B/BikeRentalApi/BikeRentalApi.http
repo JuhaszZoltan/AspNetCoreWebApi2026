@@ -1,0 +1,50 @@
+@BikeRentalApi_HostAddress = http://localhost:5063
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 11.4 „A” feladatsor: Kerékpárkölcsönző
+POST {{BikeRentalApi_HostAddress}}/api/bikes
+Content-Type: application/json
+
+{
+  "code": "E-007",
+  "bikeType": "elektromos",
+  "stationId": 5,
+  "hourlyPrice": 1300
+}
+
+### 11.4 GET /api/bikes → 16 kerékpár; az első B-001 (Főtér), az utolsó E-006 (Strand)
+GET {{BikeRentalApi_HostAddress}}/api/bikes
+Accept: application/json
+
+### 11.4 ?type=trekking, majd ?available=false → 4, illetve 5 kerékpár (B-002, B-005, B-009, E-002, E-005)
+GET {{BikeRentalApi_HostAddress}}/api/bikes?type=trekking
+Accept: application/json
+
+### 11.4 ?type=trekking, majd ?available=false → 4, illetve 5 kerékpár (B-002, B-005, B-009, E-002, E-005)
+GET {{BikeRentalApi_HostAddress}}/api/bikes?available=false
+Accept: application/json
+
+### 11.4 ?type=roller → 200, []
+GET {{BikeRentalApi_HostAddress}}/api/bikes?type=roller
+Accept: application/json
+
+### 11.4 GET /api/bikes/99 → 404
+GET {{BikeRentalApi_HostAddress}}/api/bikes/99
+Accept: application/json
+
+### 11.4 GET /api/stations/5/bikes, majd /api/stations/9/bikes → 200 és [], illetve 404
+GET {{BikeRentalApi_HostAddress}}/api/stations/5/bikes
+Accept: application/json
+
+### 11.4 GET /api/stations/5/bikes, majd /api/stations/9/bikes → 200 és [], illetve 404
+GET {{BikeRentalApi_HostAddress}}/api/stations/9/bikes
+Accept: application/json
+
+### 11.4 GET /api/stations/summary → Egyetem 4/4, Főtér 4/3, Kórház 0/0, Strand 4/2, Vasútállomás 4/2
+GET {{BikeRentalApi_HostAddress}}/api/stations/summary
+Accept: application/json
+
+###

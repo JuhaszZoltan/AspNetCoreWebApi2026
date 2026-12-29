@@ -2,9 +2,9 @@
 
 Jegyzet és feladatgyűjtemény a szoftverfejlesztő és -tesztelő technikusi vizsga backend-részeihez: REST API ASP.NET Core-ral és Entity Framework Core-ral, az első végponttól az adatbázison, a rétegeken, a klienseken és az automatikus teszteken át a teljes vizsgafeladatsorokig. Egy fejezet egy-két hét anyaga.
 
-**Verzió:** [0.11.3](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/tag/v0.11.3) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
+**Verzió:** [0.11.4](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/tag/v0.11.4) (lásd [CHANGELOG.md](CHANGELOG.md)) · **Licenc:** [CC BY-NC-SA 4.0](LICENSE)
 
-**Legfrissebb verzió:** <https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest> (a jegyzet és a kiegészítők PDF-ben, a feladatok fájljai egy zipben)
+**Legfrissebb verzió:** <https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest> (a jegyzet és a kiegészítők PDF-ben, a feladatok fájljai és a kész programok egy-egy zipben)
 
 ## Jegyzet
 
@@ -24,7 +24,7 @@ Jegyzet és feladatgyűjtemény a szoftverfejlesztő és -tesztelő technikusi v
 | 10 | Szerveroldali renderelés: MVC és Razor | lektorálásra vár |
 | 11 | Vizsgafelkészítés: teljes feladatsorok | lektorálásra vár |
 
-A célokat és az alapelveket (mire épít, milyen eszközökkel, miért nincs mintamegoldás) a jegyzet elején „A jegyzetről: célok és elvek” rész foglalja össze. A HTML, a CSS, a JavaScript és a Bootstrap alapjait a jegyzet nem tanítja újra: a fejezetek elején és a feladatokban linkek vezetnek a dokumentációhoz.
+A célokat és az alapelveket (mire épít, milyen eszközökkel, melyik feladathoz van kész program) a jegyzet elején „A jegyzetről: célok és elvek” rész foglalja össze. A HTML, a CSS, a JavaScript és a Bootstrap alapjait a jegyzet nem tanítja újra: a fejezetek elején és a feladatokban linkek vezetnek a dokumentációhoz.
 
 ## Kiegészítők
 
@@ -37,6 +37,7 @@ A célokat és az alapelveket (mire épít, milyen eszközökkel, miért nincs m
 | C – Minimal API | a 02. fejezet koncertnaptára controllerek nélkül | lektorálásra vár |
 | D – Hitelesítés JWT-vel | regisztráció, bejelentkezés, szerepkörök, tokenes kliens és tesztek | lektorálásra vár |
 | E – Közzététel | futtatás Visual Studio nélkül, környezetek, adatbázis a célgépen | lektorálásra vár |
+| F – Ami egy munkahelyi API-ban még lesz | frissítő token, sebességkorlát, verziózás, képfeltöltés, `ETag` | lektorálásra vár |
 
 A kiegészítők nem kötelező fejezetek: akkor kellenek, amikor valami elakad (A), vagy amikor a vizsgaremekhez szükség van rájuk (D, E); az F a vizsga utánra szól.
 
@@ -52,9 +53,13 @@ AspNetCoreWebApi2026/
 ├── data/                     adatbázis-szkriptek és kész fájlok (kitalált adatok)
 │   ├── README.md             melyik fájl melyik feladathoz kell, és mire jó
 │   └── ROOM-BOOKING-CLIENT/  a 08. fejezet kész webes kliense
+├── samples/                  a vezetett feladatok kész programjai, megjegyzésekkel
+│   ├── README.md             melyik mappa melyik fejezet, adatbázis, port, indítás
+│   ├── CH01/ … CH11/         a fejezetek végállapota; a CH11 a három feladatsor megoldása
+│   └── APPENDIX-B/ … F/      a függelékek programjai
 ├── tools/
 │   ├── build.sh              mindkét PDF újraépítése egy lépésben
-│   ├── release.sh            a kiadás csatolt fájljai: a két PDF és a feladatok zipje
+│   ├── release.sh            a kiadás csatolt fájljai: a két PDF, a feladatok és a minták zipje
 │   └── pdf/
 │       ├── build_collection.sh       Markdown → HTML (pandoc) → PDF (Chromium)
 │       ├── collection_preprocess.py  PDF-előkészítés: fedőlap, oldaltörések, összetartozó blokkok
@@ -72,7 +77,7 @@ A `<!-- pdf-… -->` megjegyzések csak a PDF-építést vezérlik, a Markdown n
 
 ## A feladatok kipróbálása
 
-Kell hozzá: Visual Studio 2026 az *ASP.NET and web development* munkacsomaggal, .NET 10 SDK (vagy újabb SDK és .NET 10 runtime), és a Visual Studióval települő SQL Server LocalDB. A jegyzet NuGet-csomagjai: az Entity Framework Core (`Microsoft.EntityFrameworkCore.SqlServer` és `.Tools`), a 8.4-ben a `Microsoft.AspNetCore.OpenApi`, a 09. fejezetben a `Microsoft.AspNetCore.Mvc.Testing` (az xUnit tesztprojekt sablonja mellé). További csomag csak a kiegészítőkben fordul elő. A végpontokat a Visual Studio `.http` fájljával és az Endpoints Explorer ablakkal próbáljuk ki.
+Kell hozzá: Visual Studio 2026 az *ASP.NET and web development* munkacsomaggal, .NET 10 SDK (vagy újabb SDK és .NET 10 runtime), és a Visual Studióval települő SQL Server LocalDB. A jegyzet NuGet-csomagjai: az Entity Framework Core (`Microsoft.EntityFrameworkCore.SqlServer` és `.Tools`), a 8.4-ben a `Microsoft.AspNetCore.OpenApi`, a 09. fejezetben a `Microsoft.AspNetCore.Mvc.Testing` (az xUnit tesztprojekt sablonja mellé). További csomag csak a kiegészítőkben fordul elő. A kész programok indítása: [samples/README.md](samples/README.md). A végpontokat a Visual Studio `.http` fájljával és az Endpoints Explorer ablakkal próbáljuk ki.
 
 ## A PDF elkészítése
 
@@ -90,7 +95,7 @@ A verziószám a [Semantic Versioning](https://semver.org/lang/hu/) szerkezetét
 
 - **MAJOR:** az 1.0 akkor jelenik meg, amikor mind a tizenegy fejezet és a hat függelék lektorált. Utána akkor nő, ha a jegyzet felépítése alapjaiban változik (például a fejezetek sorrendje vagy beosztása).
 - **MINOR:** az 1.0 előtt az elkészült fejezetek száma (tizenegy fejezet: 0.11); utána új fejezet, függelék vagy feladat, illetve olyan átrendezés, amely megváltoztatja a feladatok számozását.
-- **PATCH:** javítás, pontosítás, tördelés, illetve a meglévő feladatok módszerének igazítása, új feladat és átszámozás nélkül.
+- **PATCH:** javítás, pontosítás, tördelés, a mintaprogramok, illetve a meglévő feladatok módszerének igazítása, új feladat és átszámozás nélkül.
 
 A változások részletei a [CHANGELOG.md](CHANGELOG.md) fájlban vannak.
 

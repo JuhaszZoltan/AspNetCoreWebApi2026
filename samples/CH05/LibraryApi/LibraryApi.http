@@ -1,0 +1,143 @@
+@LibraryApi_HostAddress = http://localhost:5082
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 5.1 Szerzők külön táblában
+GET {{LibraryApi_HostAddress}}/api/books/7
+Accept: application/json
+
+### 5.1 GET /api/books/7 → a fenti válasz, "authorId": 6 és "author": "Jókai Mór"
+GET {{LibraryApi_HostAddress}}/api/books/7
+Accept: application/json
+
+### 5.1 GET /api/books?sort=author&page=1&pageSize=3 → És aztán nem maradt egy sem, Gyilkosság az Orient expresszen (Agatha Christie), A pragmatikus programozó
+GET {{LibraryApi_HostAddress}}/api/books?sort=author&page=1&pageSize=3
+Accept: application/json
+
+### 5.1 GET /api/books/search?q=magda → Abigél, Az ajtó
+GET {{LibraryApi_HostAddress}}/api/books/search?q=magda
+Accept: application/json
+
+### 5.1 GET /api/books/stats → ugyanaz, mint a 4.4 feladatban: a könyvek nem változtak
+GET {{LibraryApi_HostAddress}}/api/books/stats
+Accept: application/json
+
+### 5.2 A szerzők végpontjai
+GET {{LibraryApi_HostAddress}}/api/authors/6
+Accept: application/json
+
+### 5.2 GET /api/authors → 27 szerző név szerint; az első Agatha Christie (2 könyv), utána Andrew Hunt, David Thomas (1 könyv, "birthYear": null)
+GET {{LibraryApi_HostAddress}}/api/authors
+Accept: application/json
+
+### 5.2 GET /api/authors/6 → a fenti válasz
+GET {{LibraryApi_HostAddress}}/api/authors/6
+Accept: application/json
+
+### 5.2 GET /api/authors/6/books → A kőszívű ember fiai (1869), Fekete gyémántok (1870), Az arany ember (1872), és ha az 5.1-ben felvetted, Egy magyar nábob (1853) az elején
+GET {{LibraryApi_HostAddress}}/api/authors/6/books
+Accept: application/json
+
+### 5.2 GET /api/authors/99, illetve /api/authors/99/books → 404
+GET {{LibraryApi_HostAddress}}/api/authors/99
+Accept: application/json
+
+### 5.2 GET /api/authors/99, illetve /api/authors/99/books → 404
+GET {{LibraryApi_HostAddress}}/api/authors/99/books
+Accept: application/json
+
+### 5.3 Tagok és kölcsönzések
+GET {{LibraryApi_HostAddress}}/api/books/most-borrowed
+Accept: application/json
+
+### 5.3 GET /api/members → 14 tag; Kovács Bence "activeLoanCount": 3, Takács Bálint 0
+GET {{LibraryApi_HostAddress}}/api/members
+Accept: application/json
+
+### 5.3 GET /api/loans → 30 kölcsönzés, az első a 30-as (Dűne, Kovács Bence)
+GET {{LibraryApi_HostAddress}}/api/loans
+Accept: application/json
+
+### 5.3 ?active=true → 9 kölcsönzés
+GET {{LibraryApi_HostAddress}}/api/loans?active=true
+Accept: application/json
+
+### 5.3 ?overdue=true → 3 kölcsönzés: 1984 (Kiss Dominik), Egri csillagok (Horváth Máté), Abigél (Molnár Hanna)
+GET {{LibraryApi_HostAddress}}/api/loans?overdue=true
+Accept: application/json
+
+### 5.3 ?memberId=3 → Tóth Ádám három kölcsönzése: A pragmatikus programozó (még nála van), Abigél, Egri csillagok
+GET {{LibraryApi_HostAddress}}/api/loans?memberId=3
+Accept: application/json
+
+### 5.3 ?memberId=3&active=true → csak A pragmatikus programozó
+GET {{LibraryApi_HostAddress}}/api/loans?memberId=3&active=true
+Accept: application/json
+
+### 5.3 ?memberId=99 → üres tömb
+GET {{LibraryApi_HostAddress}}/api/loans?memberId=99
+Accept: application/json
+
+### 5.3 GET /api/loans/24 → Az éhezők viadala, Farkas Zsófi; a határidő ma van, ezért "isOverdue": false
+GET {{LibraryApi_HostAddress}}/api/loans/24
+Accept: application/json
+
+### 5.3 GET /api/books/most-borrowed → Harry Potter (5), A Pál utcai fiúk (4), Egri csillagok (4), A hobbit (3), Abigél (3)
+GET {{LibraryApi_HostAddress}}/api/books/most-borrowed
+Accept: application/json
+
+### 5.3 ?top=1 → csak a Harry Potter
+GET {{LibraryApi_HostAddress}}/api/books/most-borrowed?top=1
+Accept: application/json
+
+### 5.3 ?top=0, illetve ?top=21 → 400, a top kulcsnál a saját üzeneted
+GET {{LibraryApi_HostAddress}}/api/books/most-borrowed?top=0
+Accept: application/json
+
+### 5.3 ?top=0, illetve ?top=21 → 400, a top kulcsnál a saját üzeneted
+GET {{LibraryApi_HostAddress}}/api/books/most-borrowed?top=21
+Accept: application/json
+
+### 5.4 Kölcsönzés és visszahozás
+POST {{LibraryApi_HostAddress}}/api/loans
+Content-Type: application/json
+Accept: application/json
+
+{
+  "bookId": 26,
+  "memberId": 13
+}
+
+### 5.4 Kölcsönzés és visszahozás
+POST {{LibraryApi_HostAddress}}/api/loans
+Content-Type: application/json
+Accept: application/json
+
+{
+  "bookId": 38,
+  "memberId": 2
+}
+
+### 5.4 PATCH /api/loans/29/return → 204; utána a GET /api/loans/29 válaszában a returnDate a mai nap
+PATCH {{LibraryApi_HostAddress}}/api/loans/29/return
+Accept: application/json
+
+### 5.4 PATCH /api/loans/99/return → 404
+PATCH {{LibraryApi_HostAddress}}/api/loans/99/return
+Accept: application/json
+
+### 5.5 DELETE /api/books/26 a javítás előtt → 500, DbUpdateException
+DELETE {{LibraryApi_HostAddress}}/api/books/26
+Accept: application/json
+
+### 5.5 DELETE /api/books/40 (nincs kölcsönzése) kétszer → 204, majd 404
+DELETE {{LibraryApi_HostAddress}}/api/books/40
+Accept: application/json
+
+### 5.5 DELETE /api/authors/6 → 409: Jókai Mórnak vannak könyvei
+DELETE {{LibraryApi_HostAddress}}/api/authors/6
+Accept: application/json
+
+###

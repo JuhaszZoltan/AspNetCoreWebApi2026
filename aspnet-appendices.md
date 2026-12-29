@@ -36,7 +36,7 @@ Ez a dokumentum az *ASP.NET Core Web API* jegyzet folytatása. A hat függelék 
 | E – Közzététel | amikor a vizsgaremek elkészült | futtatás Visual Studio nélkül, a „működés műszaki feltételei” a dokumentációba |
 | F – Ami egy munkahelyi API-ban még lesz | a vizsga után, a D függelékre építve | frissítő token, sebességkorlát, verziózás, képfeltöltés, `ETag`; ipari kitekintés |
 
-A felépítés a jegyzetével azonos: a **Kérés:** és a **Válasz:** blokkok valódi futásból származnak, az **Ellenőrizd** táblázatok tesztesetek, a `← nálad más lesz` jelölés futásonként változó értéket jelöl. A minták a jegyzet projektjeire épülnek (koncertnaptár, teremfoglaló, kerékpárkölcsönző), ezért érdemes azokat megírni előbb.
+A felépítés a jegyzetével azonos: a **Kérés:** és a **Válasz:** blokkok valódi futásból származnak, az **Ellenőrizd** táblázatok tesztesetek, a `← nálad más lesz` jelölés futásonként változó értéket jelöl. A minták a jegyzet projektjeire épülnek (koncertnaptár, teremfoglaló, kerékpárkölcsönző), ezért érdemes azokat megírni előbb. A függelékek kész programja is a jegyzet [`samples`](samples) mappájában van, megjegyzésekkel.
 
 A függelékekben szereplő nevek és adatok kitaláltak.
 
@@ -195,6 +195,7 @@ Ez a függelék kézikönyv: nem kell végigolvasni. Ha hibát kapsz, keresd meg
 | **Előfeltétel** | 03. fejezet (database-first), 11.4 („A” feladatsor); a B.5-höz a 06–09. fejezet |
 | **Emlékeztető** | [MySQL-szintaxis](https://dev.mysql.com/doc/refman/8.4/en/sql-statements.html), [phpMyAdmin dokumentáció](https://docs.phpmyadmin.net/en/latest/) |
 | **Becsült idő** | 2 óra, a B.5 még 1 óra |
+| **Mintakód** | [`samples/APPENDIX-B`](samples/APPENDIX-B): a kerékpárkölcsönző és a teremfoglaló MySQL-lel, a tesztekkel |
 
 A jegyzet SQL Serverrel dolgozik, mert a Visual Studióval együtt települ (LocalDB). Ha a feladathoz MySQL-szkriptet kapsz, vagy a gépen XAMPP fut (a webes tárgyakból ismered), az API ugyanúgy elkészíthető: a controllerek, a DTO-k és a LINQ-lekérdezések nem változnak, csak az adatbázis-szolgáltató, a kapcsolati szöveg és néhány típus.
 
@@ -225,7 +226,7 @@ A kapcsolati szöveg XAMPP alapbeállításával (`root` felhasználó, jelszó 
 
 ## B.2 Az adatbázis létrehozása
 
-**Cél:** a 11.4 „A” feladatsor (kerékpárkölcsönző) adatbázisa MySQL-ben. A szkript: `data/exam-a-bike-rental-mysql.sql`.
+**Cél:** a 11.4 „A” feladatsor (kerékpárkölcsönző) adatbázisa MySQL-ben. A szkript: [`data/exam-a-bike-rental-mysql.sql`](data/exam-a-bike-rental-mysql.sql).
 
 **Működés:**
 
@@ -451,6 +452,7 @@ public class MariaDbLockInterceptor : DbCommandInterceptor
 | **Előfeltétel** | 02. fejezet (koncertnaptár) |
 | **Emlékeztető** | [Lambdakifejezések](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/lambda-expressions), [bővítő metódusok](https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/extension-methods) (C#-dokumentáció) |
 | **Becsült idő** | 2 óra |
+| **Mintakód** | [`samples/APPENDIX-C`](samples/APPENDIX-C): a koncertnaptár a C.2 után |
 
 A jegyzet controllerekkel dolgozik: egy végpont egy osztály egy metódusa, az útvonalat attribútumok adják. A **Minimal API** ugyanezt controller nélkül írja le: a `Program.cs`-ben (vagy egy külön fájlban) egy sor köt össze egy útvonalat egy függvénnyel. A Microsoft dokumentációja új projektekhez ezt ajánlja, a Visual Studio *ASP.NET Core Web API* sablonja is ilyen kódot ad, ha a *Use controllers* jelölőnégyzet nincs bekapcsolva.
 
@@ -713,6 +715,7 @@ Mikor melyik? A Microsoft új projektekhez a Minimal API-t ajánlja, sok meglév
 | **Emlékeztető** | [`localStorage`](https://developer.mozilla.org/docs/Web/API/Window/localStorage), [`fetch` fejlécekkel](https://developer.mozilla.org/docs/Web/API/Fetch_API/Using_Fetch#setting_headers) (MDN) |
 | **NuGet** | `Microsoft.AspNetCore.Authentication.JwtBearer` (10.0.x) |
 | **Becsült idő** | 4–6 óra |
+| **Mintakód** | [`samples/APPENDIX-D`](samples/APPENDIX-D): a teremfoglaló bejelentkezéssel, a tesztekkel; a kiinduló állapota: [`samples/CH09`](samples/CH09) |
 
 A jegyzet API-jait bárki használhatja, aki eléri a címüket. Egy valódi alkalmazásban ez ritkán elég: foglalni csak bejelentkezett felhasználó tudjon, termet felvenni csak az adminisztrátor. A KKK és a PTT nem kéri a hitelesítést, a vizsgaremekben mégis sokszor kell, mert az alkalmazás egy valódi problémát old meg (KKK 8.4.2).
 
@@ -1252,6 +1255,7 @@ A teljes felhasználókezeléshez az ASP.NET Core **Identity** könyvtára való
 | **Előfeltétel** | 06–08. fejezet (a teremfoglaló API és kliense); a D függelék nem kötelező, de a példák a kulcsát is beállítják |
 | **Emlékeztető** | [Környezeti változók a Windowsban](https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables) (PowerShell-dokumentáció) |
 | **Becsült idő** | 2 óra |
+| **Mintakód** | [`samples/APPENDIX-E`](samples/APPENDIX-E): a D függelék programja, közzétételre előkészítve |
 
 Eddig a programot mindig a Visual Studio indította (F5). A vizsgaremek bemutatóján, egy iskolai szerveren vagy egy társad gépén viszont Visual Studio nélkül kell futnia. A **közzététel** (publish) előállítja azt a mappát, amelyből a program önállóan elindul. A PTT a backend-tárgy első témakörében említi is: „Alkalmazás hosztolása (pl.: Heroku segítségével)”.
 
@@ -1442,6 +1446,7 @@ A KKK 8.4.2 szerint a vizsgaremek dokumentációja tartalmazza a szoftver „mű
 | **Emlékeztető** | sütik: [Using HTTP cookies](https://developer.mozilla.org/docs/Web/HTTP/Guides/Cookies), feltételes kérések: [HTTP conditional requests](https://developer.mozilla.org/docs/Web/HTTP/Guides/Conditional_requests) (MDN) |
 | **NuGet** | F.3: `Asp.Versioning.Mvc`, `Asp.Versioning.OpenApi`; a többihez semmi |
 | **Becsült idő** | szakaszonként 1–2 óra |
+| **Mintakód** | [`samples/APPENDIX-F`](samples/APPENDIX-F): a teremfoglaló mind az öt kiegészítéssel, a tesztekkel; a kiinduló állapota: [`samples/APPENDIX-D`](samples/APPENDIX-D) |
 
 A vizsgához egyik sem kell, és a vizsgaremekbe is csak akkor tedd be, ha el is tudod magyarázni. Egy valódi projektben viszont mindegyikkel találkozol: a kliens percek alatt lejáró tokennel dolgozik, a régi mobilapp nem frissül, és két ember egyszerre szerkeszti ugyanazt a sort. A szakaszok **függetlenek egymástól**, tetszőleges sorrendben veheted őket.
 

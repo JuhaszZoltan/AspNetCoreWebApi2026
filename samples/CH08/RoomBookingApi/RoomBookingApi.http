@@ -1,0 +1,21 @@
+@RoomBookingApi_HostAddress = http://localhost:5194
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 8.1 Kliens egy másik címről: CORS
+OPTIONS {{RoomBookingApi_HostAddress}}/api/bookings
+Origin: http://127.0.0.1:5500
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
+
+### 8.4 GET /openapi/v1.json → 200, "openapi": "3.1.1", "title": "RoomBookingApi \
+GET {{RoomBookingApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+### 8.4 a GET /api/bookings paraméterei → date és roomId, a <param> szövegével
+GET {{RoomBookingApi_HostAddress}}/api/bookings
+Accept: application/json
+
+###

@@ -1,0 +1,35 @@
+@RoomBookingApi_HostAddress = http://localhost:5194
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 7.1 A 6.4 feladat terem-sorai (GET /api/rooms a szűrőkkel, GET /api/rooms/6, a két POST) → ugyanazok a válaszok, mint a 6.4-ben
+GET {{RoomBookingApi_HostAddress}}/api/rooms
+Accept: application/json
+
+### 7.1 A 6.4 feladat terem-sorai (GET /api/rooms a szűrőkkel, GET /api/rooms/6, a két POST) → ugyanazok a válaszok, mint a 6.4-ben
+GET {{RoomBookingApi_HostAddress}}/api/rooms/6
+Accept: application/json
+
+### 7.1 GET /api/rooms/99 → 404
+GET {{RoomBookingApi_HostAddress}}/api/rooms/99
+Accept: application/json
+
+### 7.3 Egységes hibaválaszok
+GET {{RoomBookingApi_HostAddress}}/api/rooms/99
+Accept: application/json
+
+### 7.3 DELETE /api/rooms/10/equipment/1 kétszer → 204, majd 404, „A teremben nincs ilyen felszerelés.”
+DELETE {{RoomBookingApi_HostAddress}}/api/rooms/10/equipment/1
+Accept: application/json
+
+### 7.4 DELETE /api/bookings/11 kétszer → 204 (a konzolon Foglalás törölve: 11), majd 404, „Nincs 11 azonosítójú foglalás.”
+DELETE {{RoomBookingApi_HostAddress}}/api/bookings/11
+Accept: application/json
+
+### 7.5 GET /api/bookings?roomId=2 a http profillal → a konzolon dbug: és Lekérdezés: dátum (null), terem 2
+GET {{RoomBookingApi_HostAddress}}/api/bookings?roomId=2
+Accept: application/json
+
+###

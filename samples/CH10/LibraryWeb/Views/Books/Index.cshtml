@@ -1,0 +1,54 @@
+@* 10.2: a könyvek táblázata és a kereső. *@
+@model List<BookDto>
+@{
+    ViewData["Title"] = "Könyvek";
+}
+
+<h1>Könyvek</h1>
+
+@* GET-űrlap: a keresett szöveg a címbe kerül, így a találati lista linkelhető. *@
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input name="search" value="@ViewData["Search"]"
+               class="form-control" placeholder="cím vagy szerző" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Keresés</button>
+    </div>
+</form>
+
+<p>
+    Találatok: @Model.Count könyv
+    <a asp-action="Create" class="btn btn-success btn-sm ms-3">Új könyv</a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Cím</th>
+                <th>Szerző</th>
+                <th>Kiadás éve</th>
+                <th>Műfaj</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (BookDto book in Model)
+            {
+                <tr>
+                    <td>
+                        @* A tag helper az útvonalszabályokból állítja elő a href-et. *@
+                        <a asp-action="Details" asp-route-id="@book.Id">@book.Title</a>
+                        @if (book.IsCompulsory)
+                        {
+                            <span class="badge text-bg-warning">kötelező</span>
+                        }
+                    </td>
+                    <td>@book.Author</td>
+                    <td>@book.PublishedYear</td>
+                    <td>@book.Genre</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,71 @@
+@LibraryApi_HostAddress = http://localhost:5082
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 3.3 Könyvek lekérdezése
+GET {{LibraryApi_HostAddress}}/api/books/7
+Accept: application/json
+
+### 3.3 GET /api/books → 40 könyv; az első az 1984, utána A Gyűrű Szövetsége
+GET {{LibraryApi_HostAddress}}/api/books
+Accept: application/json
+
+### 3.3 GET /api/books/7 → A kőszívű ember fiai
+GET {{LibraryApi_HostAddress}}/api/books/7
+Accept: application/json
+
+### 3.3 GET /api/books/1 és /api/books/40 → Egri csillagok, illetve Rövid válaszok a nagy kérdésekre
+GET {{LibraryApi_HostAddress}}/api/books/1
+Accept: application/json
+
+### 3.3 GET /api/books/1 és /api/books/40 → Egri csillagok, illetve Rövid válaszok a nagy kérdésekre
+GET {{LibraryApi_HostAddress}}/api/books/40
+Accept: application/json
+
+### 3.3 GET /api/books/41 → 404 Not Found
+GET {{LibraryApi_HostAddress}}/api/books/41
+Accept: application/json
+
+### 3.4 Felvétel, módosítás, törlés
+POST {{LibraryApi_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "A Gyűrűk Ura: A két torony",
+  "author": "J. R. R. Tolkien",
+  "publishedYear": 1954,
+  "genre": "fantasy",
+  "pages": 448,
+  "copies": 3,
+  "isCompulsory": false
+}
+
+### 3.4 DELETE /api/books/41, majd újra ugyanez → 204, majd 404
+DELETE {{LibraryApi_HostAddress}}/api/books/41
+Accept: application/json
+
+### 3.5 Mit lát a kliens? DTO
+POST {{LibraryApi_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "Teszt",
+  "genre": "regény",
+  "pages": 0,
+  "copies": 101
+}
+
+###
+
+### 3.6 Ha változik az adatbázis
+GET {{LibraryApi_HostAddress}}/api/books/7
+Accept: application/json
+
+### 3.6 GET /api/books/7 a 3. lépés után → ugyanaz a válasz, mint eddig: nincs benne sem shelfCode, sem purchasePrice
+GET {{LibraryApi_HostAddress}}/api/books/7
+Accept: application/json
+
+###

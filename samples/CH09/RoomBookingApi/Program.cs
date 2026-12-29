@@ -1,0 +1,61 @@
+using Microsoft.EntityFrameworkCore;
+using RoomBookingApi.Data;
+using RoomBookingApi.Exceptions;
+using RoomBookingApi.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+string connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException(
+        "Nincs DefaultConnection kapcsolati szöveg.");
+builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseSqlServer(connectionString)
+        // 6.4: az Update-Database a migrációk után meghívja, így az új adatbázis nem üres.
+        .UseSeeding((context, _) =>
+            SeedData.Fill((ApplicationDbContext)context)));
+
+// 7.1: aki IRoomService-t kér, RoomService-t kap; kérésenként egyet, mint a DbContextből.
+builder.Services.AddScoped<IRoomService, RoomService>();
+builder.Services.AddScoped<IBookingService, BookingService>();
+// 7.5: a nyitvatartás az appsettings.json-ból jön, nem a kódból.
+builder.Services.Configure<BookingOptions>(
+    builder.Configuration.GetSection("Booking"));
+
+// 7.3: a saját kivételeinkből itt lesz 404, 409 vagy 400.
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+builder.Services.AddProblemDetails();
+builder.Services.AddControllers();
+// 8.4: az API leírása a /openapi/v1.json címen.
+builder.Services.AddOpenApi();
+// 8.1: ezekről a címekről hívhatja a böngésző az API-t.
+builder.Services.AddCors(options =>
+    options.AddPolicy("Frontend", policy =>
+        policy.WithOrigins("http://127.0.0.1:5500", "http://localhost:5500")
+            .AllowAnyHeader()
+            .AllowAnyMethod()));
+builder.Services.AddRouting(options => options.LowercaseUrls = true);
+
+var app = builder.Build();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+// Az elején áll, hogy a mögötte lévő lépések hibáit is elkapja.
+app.UseExceptionHandler();
+
+app.UseHttpsRedirection();
+
+// 8.2: a / címre az index.html; a UseStaticFiles előtt kell állnia.
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+app.UseCors("Frontend");
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

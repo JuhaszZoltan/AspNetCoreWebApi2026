@@ -1,0 +1,30 @@
+@LibraryWeb_HostAddress = http://localhost:5271
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 10.6 Közös logika: service a weboldal és az API alatt
+POST {{LibraryWeb_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "title": "A láthatatlan ember",
+  "authorId": 1,
+  "publishedYear": 1902,
+  "genre": "regény",
+  "pages": 380,
+  "copies": 2,
+  "isCompulsory": false,
+  "shelfCode": "R-041"
+}
+
+### 10.6 GET /api/books?search=jókai → 200, 3 könyv JSON-ban, ugyanaz a sorrend, mint a /books?search=jókai oldalon
+GET {{LibraryWeb_HostAddress}}/api/books?search=jókai
+Accept: application/json
+
+### 10.6 DELETE /api/books/25 → 409, "detail": "A könyvnek vannak kölcsönzései, ezért nem törölhető."
+DELETE {{LibraryWeb_HostAddress}}/api/books/25
+Accept: application/json
+
+###

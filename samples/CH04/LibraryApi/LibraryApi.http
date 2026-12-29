@@ -1,0 +1,95 @@
+@LibraryApi_HostAddress = http://localhost:5082
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 4.1 Keresés
+GET {{LibraryApi_HostAddress}}/api/books/search?q=zab
+Accept: application/json
+
+### 4.2 Szűrés és rendezés
+GET {{LibraryApi_HostAddress}}/api/books?genre=vers&sort=year&desc=true
+Accept: application/json
+
+### 4.2 Szűrés és rendezés
+GET {{LibraryApi_HostAddress}}/api/books?sort=rating
+Accept: application/json
+
+### 4.2 GET /api/books paraméterek nélkül → a 40 könyv cím szerint, ahogy eddig
+GET {{LibraryApi_HostAddress}}/api/books
+Accept: application/json
+
+### 4.2 ?genre=dráma → 5 könyv
+GET {{LibraryApi_HostAddress}}/api/books?genre=dráma
+Accept: application/json
+
+### 4.2 ?genre=DRÁMA&sort=year → Rómeó és Júlia, Hamlet, Bánk bán, Az ember tragédiája, Tóték: a kisbetű és a nagybetű itt sem számít
+GET {{LibraryApi_HostAddress}}/api/books?genre=DRÁMA&sort=year
+Accept: application/json
+
+### 4.2 ?fromYear=1900&toYear=1950&compulsory=true → 1984, A Pál utcai fiúk, Édes Anna, Kincskereső kisködmön, Légy jó mindhalálig
+GET {{LibraryApi_HostAddress}}/api/books?fromYear=1900&toYear=1950&compulsory=true
+Accept: application/json
+
+### 4.2 ?sort=pages → az első A helység kalapácsa (64 oldal), utána A kis herceg és János vitéz (96–96 oldal: a cím dönt)
+GET {{LibraryApi_HostAddress}}/api/books?sort=pages
+Accept: application/json
+
+### 4.2 ?sort=pages&desc=true → Dűne, Egri csillagok, A Gyűrű Szövetsége …
+GET {{LibraryApi_HostAddress}}/api/books?sort=pages&desc=true
+Accept: application/json
+
+### 4.2 ?sort=Title, illetve ?sort=rating → 400, a Sort kulcsnál a saját üzeneted: az [AllowedValues] megkülönbözteti a kis- és nagybetűt
+GET {{LibraryApi_HostAddress}}/api/books?sort=Title
+Accept: application/json
+
+### 4.2 ?sort=Title, illetve ?sort=rating → 400, a Sort kulcsnál a saját üzeneted: az [AllowedValues] megkülönbözteti a kis- és nagybetűt
+GET {{LibraryApi_HostAddress}}/api/books?sort=rating
+Accept: application/json
+
+### 4.2 ?compulsory=igen → 400, The value 'igen' is not valid for Compulsory.
+GET {{LibraryApi_HostAddress}}/api/books?compulsory=igen
+Accept: application/json
+
+### 4.3 Lapozás
+GET {{LibraryApi_HostAddress}}/api/books?genre=vers&page=2&pageSize=2
+Accept: application/json
+
+### 4.4 Statisztika
+GET {{LibraryApi_HostAddress}}/api/books/stats
+Accept: application/json
+
+### 4.4 GET /api/books/stats → a fenti válasz
+GET {{LibraryApi_HostAddress}}/api/books/stats
+Accept: application/json
+
+### 4.4 GET /api/books/longest → Dűne, "shelfCode": "S-030"
+GET {{LibraryApi_HostAddress}}/api/books/longest
+Accept: application/json
+
+### 4.5 Csoportosítás
+GET {{LibraryApi_HostAddress}}/api/books/genres
+Accept: application/json
+
+### 4.5 GET /api/books/genres → 9 műfaj; regény 11 könyv, 75 példány, 352.7 oldal; utána dráma (5) és ifjúsági (5): a holtversenyben az ábécé dönt
+GET {{LibraryApi_HostAddress}}/api/books/genres
+Accept: application/json
+
+### 4.5 GET /api/books/authors → 27 szerző
+GET {{LibraryApi_HostAddress}}/api/books/authors
+Accept: application/json
+
+### 4.5 ?minBooks=2 → 12 szerző: Jókai Mór 3 könyvvel, utána 11 szerző 2-vel, Agatha Christie-től William Shakespeare-ig
+GET {{LibraryApi_HostAddress}}/api/books/authors?minBooks=2
+Accept: application/json
+
+### 4.5 ?minBooks=3, illetve ?minBooks=4 → csak Jókai Mór, illetve üres tömb
+GET {{LibraryApi_HostAddress}}/api/books/authors?minBooks=3
+Accept: application/json
+
+### 4.5 ?minBooks=3, illetve ?minBooks=4 → csak Jókai Mór, illetve üres tömb
+GET {{LibraryApi_HostAddress}}/api/books/authors?minBooks=4
+Accept: application/json
+
+###

@@ -1,0 +1,26 @@
+@* 10.1: a @model a nézet típusos adata; a @foreach és az @if C#, a szerveren fut. *@
+@model List<OpeningHours>
+@{
+    ViewData["Title"] = "Kezdőlap";
+}
+
+<h1>Iskolai könyvtár</h1>
+<p>Kölcsönzés és olvasóterem a főépület első emeletén.</p>
+
+<h2 class="h4">Nyitvatartás</h2>
+<table class="table table-sm w-auto">
+    <tbody>
+        @foreach (OpeningHours item in Model)
+        {
+            <tr>
+                <th scope="row">@item.Day</th>
+                <td>@item.Hours</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p>Hetente @(Model.Count(h => h.Hours != "zárva")) napon vagyunk nyitva.</p>
+@if (DateTime.Today.DayOfWeek == DayOfWeek.Friday)
+{
+    <p class="text-danger">Ma 13 órakor zárunk.</p>
+}

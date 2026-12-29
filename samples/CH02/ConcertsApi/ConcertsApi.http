@@ -1,0 +1,97 @@
+@ConcertsApi_HostAddress = http://localhost:5053
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 2.1 Koncertnaptár
+GET {{ConcertsApi_HostAddress}}/api/concerts/3
+Accept: application/json
+
+### 2.1 GET /api/concerts → 200 OK, hat koncert, a decemberiekkel kezdve; a dátum "2026-12-12" alakú
+GET {{ConcertsApi_HostAddress}}/api/concerts
+Accept: application/json
+
+### 2.1 GET /api/concerts/3 → 200 OK, a Szélmalom Kvartett koncertje
+GET {{ConcertsApi_HostAddress}}/api/concerts/3
+Accept: application/json
+
+### 2.1 GET /api/concerts/1 és /api/concerts/6 → 200 OK, az első és az utolsó koncert
+GET {{ConcertsApi_HostAddress}}/api/concerts/1
+Accept: application/json
+
+### 2.1 GET /api/concerts/1 és /api/concerts/6 → 200 OK, az első és az utolsó koncert
+GET {{ConcertsApi_HostAddress}}/api/concerts/6
+Accept: application/json
+
+### 2.1 GET /api/concerts/99 → 404 Not Found
+GET {{ConcertsApi_HostAddress}}/api/concerts/99
+Accept: application/json
+
+### 2.2 Új koncert felvétele
+POST {{ConcertsApi_HostAddress}}/api/concerts
+Content-Type: application/json
+
+{
+  "performer": "Hétfői Hangulat",
+  "venue": "Rockkert",
+  "date": "2027-04-10",
+  "ticketPrice": 4900
+}
+
+### 2.2 Utána GET /api/concerts/7 → 200 OK, az új koncert
+GET {{ConcertsApi_HostAddress}}/api/concerts/7
+Accept: application/json
+
+### 2.3 Érvényes adatok
+POST {{ConcertsApi_HostAddress}}/api/concerts
+Content-Type: application/json
+
+{
+  "performer": "",
+  "venue": "Rockkert",
+  "date": "2027-04-10",
+  "ticketPrice": 60000
+}
+
+### 2.4 Módosítás és törlés
+PUT {{ConcertsApi_HostAddress}}/api/concerts/3
+Content-Type: application/json
+
+{
+  "id": 3,
+  "performer": "Szélmalom Kvartett",
+  "venue": "Ifjúsági Ház",
+  "date": "2027-01-23",
+  "ticketPrice": 3900,
+  "isSoldOut": false
+}
+
+### 2.4 DELETE /api/concerts/6, utána GET /api/concerts/6 → 204, majd 404
+DELETE {{ConcertsApi_HostAddress}}/api/concerts/6
+Accept: application/json
+
+### 2.5 Telt ház
+PATCH {{ConcertsApi_HostAddress}}/api/concerts/1/sold-out
+
+### 2.5 PATCH /api/concerts/1/sold-out, utána GET /api/concerts/1 → 204, majd "isSoldOut": true
+PATCH {{ConcertsApi_HostAddress}}/api/concerts/1/sold-out
+Accept: application/json
+
+### 2.5 PATCH /api/concerts/99/sold-out → 404 Not Found
+PATCH {{ConcertsApi_HostAddress}}/api/concerts/99/sold-out
+Accept: application/json
+
+### 2.5 GET /api/concerts/1/sold-out → 405 Method Not Allowed: ez az útvonal csak PATCH-re válaszol
+GET {{ConcertsApi_HostAddress}}/api/concerts/1/sold-out
+Accept: application/json
+
+### 2.6 Keresés a koncertek között
+GET {{ConcertsApi_HostAddress}}/api/concerts?venue=rockkert&from=2027-01-01
+Accept: application/json
+
+### 2.6 Keresés a koncertek között
+GET {{ConcertsApi_HostAddress}}/api/concerts?from=2027-03-01&to=2027-01-01
+Accept: application/json
+
+###

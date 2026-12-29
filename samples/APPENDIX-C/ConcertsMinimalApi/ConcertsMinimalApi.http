@@ -1,0 +1,54 @@
+@ConcertsMinimalApi_HostAddress = http://localhost:5267
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### C.1 Az első végpontok
+POST {{ConcertsMinimalApi_HostAddress}}/api/concerts
+Content-Type: application/json
+
+{
+  "performer": "",
+  "venue": "Rockkert",
+  "date": "2027-04-10",
+  "ticketPrice": 60000
+}
+
+### C.1 GET /api/concerts → 200, hat koncert időrendben
+GET {{ConcertsMinimalApi_HostAddress}}/api/concerts
+Accept: application/json
+
+### C.1 GET /api/concerts/3, majd /api/concerts/99 → 200 a Szélmalom Kvartettel, majd 404
+GET {{ConcertsMinimalApi_HostAddress}}/api/concerts/3
+Accept: application/json
+
+### C.1 GET /api/concerts/3, majd /api/concerts/99 → 200 a Szélmalom Kvartettel, majd 404
+GET {{ConcertsMinimalApi_HostAddress}}/api/concerts/99
+Accept: application/json
+
+### C.1 GET /api/concerts/abc → 404: az {id:int} megkötés itt is működik
+GET {{ConcertsMinimalApi_HostAddress}}/api/concerts/abc
+Accept: application/json
+
+### C.1 DELETE /api/concerts/7 kétszer → 204, majd 404
+DELETE {{ConcertsMinimalApi_HostAddress}}/api/concerts/7
+Accept: application/json
+
+### C.2 GET /api/concerts?venue=rockkert&available=true → a Délibáb Expressz és a Neonlepke
+GET {{ConcertsMinimalApi_HostAddress}}/api/concerts?venue=rockkert&available=true
+Accept: application/json
+
+### C.2 GET /api/concerts?from=2027-03-01&to=2027-01-01 → 400, a from kulcsnál a magyar hibaüzenet
+GET {{ConcertsMinimalApi_HostAddress}}/api/concerts?from=2027-03-01&to=2027-01-01
+Accept: application/json
+
+### C.2 PATCH /api/concerts/1/sold-out, majd GET /api/concerts/1/sold-out → 204, majd 405 Method Not Allowed, Allow: PATCH
+PATCH {{ConcertsMinimalApi_HostAddress}}/api/concerts/1/sold-out
+Accept: application/json
+
+### C.2 PATCH /api/concerts/1/sold-out, majd GET /api/concerts/1/sold-out → 204, majd 405 Method Not Allowed, Allow: PATCH
+GET {{ConcertsMinimalApi_HostAddress}}/api/concerts/1/sold-out
+Accept: application/json
+
+###

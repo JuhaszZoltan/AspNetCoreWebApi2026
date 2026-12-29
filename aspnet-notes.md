@@ -34,7 +34,7 @@ Licenc: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed
 - **Egy fejezet egy-két hét.** Az 01–05. fejezet a helyszíni backend-feladat eszközeit adja: HTTP, végpontok, adatbázis, lekérdezések, kapcsolódó táblák. A 06–09. fejezet a vizsgaremekhez kell: adatbázis kódból, rétegek, kliensek, automatikus tesztek. A 10. fejezet a szerveroldali nézeteket (MVC) mutatja be, ezt a tanterv kéri. A 11. fejezet teljes vizsgafeladatsorokkal zár.
 - Minden feladat **egy-két új elemet** hoz, minden más már ismert.
 - A fejezetek első feladatai **vezetettek**: az új elemhez kódminta is tartozik. A fejezet végi feladatokban és a „Gyakorló feladatok” között már csak a leírás van.
-- Mintamegoldás nincs. A leírás, a végpontok táblázata, a minta válaszok és az **Ellenőrizd** táblázat együtt megmutatja, mikor jó a program.
+- A vezetett feladatok kész programja fejezetenként a [`samples`](samples) mappában van, magyarázó megjegyzésekkel. Akkor nyisd meg, ha elakadtál vagy kihagytál egy fejezetet. A záró és a gyakorló feladatokhoz nincs megoldás: a leírás, a minta válaszok és az **Ellenőrizd** táblázat megmutatja, mikor jó a program.
 
 **Milyen eszközökkel?** Visual Studio 2026, .NET 10, SQL Server (a Visual Studióval települő LocalDB), és az Entity Framework Core. A .NET 10 hosszú távú támogatású (LTS) kiadás: 2028 őszéig kap javításokat, ezért egy iskolai évfolyam végig ugyanazzal dolgozhat. A végpontokat a Visual Studio saját eszközeivel próbáljuk ki: `.http` fájllal és az **Endpoints Explorer** ablakkal. Külső csomagot (NuGet) csak az adatbázis-kezeléshez és a tesztekhez telepítünk.
 
@@ -87,7 +87,7 @@ A fejezetek végén három rövid rész van: a **Mit ad vissza?** (az első két
 | `← megjegyzés` | magyarázat, nem része a kérésnek vagy a válasznak |
 | `← nálad más lesz` | futásonként vagy gépenként változó érték: port, azonosító, dátum, `traceId` |
 
-A feladatok fájljai (adatbázis-szkriptek, kész kliens) a `data` mappában vannak, és a jegyzet [legfrissebb kiadásánál](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest) egy zipben is letölthetők. A nevek és az adatok kitaláltak: a saját programodban nyugodtan használj másokat.
+A feladatok fájljai (adatbázis-szkriptek, kész kliens) a [`data`](data), a kész programok a [`samples`](samples) mappában vannak, a [legfrissebb kiadásnál](https://github.com/JuhaszZoltan/AspNetCoreWebApi2026/releases/latest) zipben is. A nevek és az adatok kitaláltak: a saját programodban nyugodtan használj másokat.
 
 ---
 
@@ -99,6 +99,7 @@ A feladatok fájljai (adatbázis-szkriptek, kész kliens) a `data` mappában van
 | **Előfeltétel** | C#: osztály, tulajdonság, `List<T>`, LINQ (`Where`, `FirstOrDefault`); a JSON formátum |
 | **Emlékeztető** | [A HTTP áttekintése](https://developer.mozilla.org/docs/Web/HTTP/Guides/Overview), [HTTP-státuszkódok](https://developer.mozilla.org/docs/Web/HTTP/Reference/Status), [JSON](https://developer.mozilla.org/docs/Learn_web_development/Core/Scripting/JSON) (MDN) |
 | **Becsült idő** | 2 hét (kb. 8 óra) |
+| **Mintakód** | [`samples/CH01`](samples/CH01): a `FirstApi` a fejezet végén |
 
 A frontendről már ismered a másik oldalt: a böngészőben futó JavaScript `fetch`-csel kérést küld egy címre, és JSON-t kap vissza. Ebben a fejezetben megírod azt a programot, amelyik ezt a JSON-t adja: a webes API-t (web API). Előbb megnézed, miből áll egy HTTP kérés és válasz, aztán létrehozod az első projektedet, és lépésről lépésre saját végpontokat írsz hozzá. Az adatok ebben a fejezetben még a kódba vannak írva; adatbázis a 03. fejezettől lesz.
 
@@ -812,6 +813,7 @@ Mindegyiket egy új projektben vagy a `FirstApi` új controllerében oldd meg, �
 | **Előfeltétel** | 01. fejezet; C#: `DateOnly` (dátum időpont nélkül), LINQ (`Where`, `OrderBy`), attribútum |
 | **Emlékeztető** | [HTTP-metódusok](https://developer.mozilla.org/docs/Web/HTTP/Reference/Methods), [a `Location` fejléc](https://developer.mozilla.org/docs/Web/HTTP/Reference/Headers/Location), [a `fetch` használata](https://developer.mozilla.org/docs/Web/API/Fetch_API/Using_Fetch) (MDN) |
 | **Becsült idő** | 2 hét (kb. 8 óra) |
+| **Mintakód** | [`samples/CH02`](samples/CH02): a `ConcertsApi` a fejezet végén |
 
 Egy webalkalmazás adataival négy dolgot lehet csinálni: létrehozni (create), lekérdezni (read), módosítani (update) és törölni (delete). Ez a **CRUD**, és a REST API-k legtöbb végpontja ezek valamelyike. Ebben a fejezetben egy koncertnaptár API-ját írod meg mind a négy művelettel. Az adatok még a memóriában vannak: a szerver újraindításakor visszaáll az eredeti állapot. A végpontok szerkezete viszont már pontosan olyan, mint az adatbázisos változaté lesz a 03. fejezetben.
 
@@ -1476,6 +1478,7 @@ Mindegyik önálló projekt, memóriában tárolt adatokkal és legalább öt ke
 | **Előfeltétel** | 02. fejezet; SQL: `CREATE TABLE`, `INSERT`, `SELECT`; JavaScript: `async` és `await` |
 | **Emlékeztető** | [`async` és `await` a JavaScriptben](https://developer.mozilla.org/docs/Learn_web_development/Extensions/Async_JS/Promises), [SQL Server-adattípusok](https://learn.microsoft.com/sql/t-sql/data-types/data-types-transact-sql) |
 | **Becsült idő** | 2 hét (kb. 8 óra) |
+| **Mintakód** | [`samples/CH03`](samples/CH03): a `LibraryApi` a 3.6 után |
 
 Eddig az adatok a memóriában voltak, és a szerver újraindításával elvesztek. Most egy valódi adatbázisba kerülnek. A C#-kód nem SQL-utasításokat küld, hanem egy **ORM** (object-relational mapper) végzi a fordítást: az **Entity Framework Core** (EF Core) a táblákat osztályokra, a sorokat objektumokra képezi le, a LINQ-lekérdezésekből pedig SQL-t készít. A vizsgán kész adatbázis-szkriptet kapsz, ezért abból indulunk ki: előbb létrehozzuk az adatbázist, aztán az EF Core legenerálja hozzá az osztályokat. Ez a **database-first** megközelítés. A fordítottja, amikor a kódból készül az adatbázis, a 06. fejezetben jön.
 
@@ -1493,7 +1496,7 @@ Eddig az adatok a memóriában voltak, és a szerver újraindításával elveszt
 
 **Működés:**
 
-1. Töltsd le a jegyzet `data` mappájából a `school-library.sql` szkriptet. Nézd meg: létrehozza az adatbázist, benne a `Books` táblát, és feltölti 40 könyvvel.
+1. Töltsd le a jegyzet `data` mappájából a [`school-library.sql`](data/school-library.sql) szkriptet. Nézd meg: létrehozza az adatbázist, benne a `Books` táblát, és feltölti 40 könyvvel.
 2. A Visual Studióban: *File → Open → File*, nyisd meg a szkriptet. A szerkesztő fölötti eszköztáron kattints a *Connect* gombra, és válaszd a `(localdb)\MSSQLLocalDB` szervert.
 3. Futtasd a szkriptet: *Execute* (Ctrl + Shift + E). Az üzenetek között a végén ezt kell látnod: `(40 rows affected)`.
 4. Az *SQL Server Object Explorerben* frissítsd a listát: megjelenik a `SchoolLibrary` adatbázis. A `Books` táblán jobb kattintás, *View Data*: ott a 40 könyv.
@@ -1917,7 +1920,7 @@ Content-Type: application/json; charset=utf-8
 
 **Működés:**
 
-1. Futtasd le az adatbázison a `school-library-update.sql` szkriptet (a 3.1 feladat módján). Két új, `NULL`-t megengedő oszlopot ad a `Books` táblához, és kitölti őket.
+1. Futtasd le az adatbázison a [`school-library-update.sql`](data/school-library-update.sql) szkriptet (a 3.1 feladat módján). Két új, `NULL`-t megengedő oszlopot ad a `Books` táblához, és kitölti őket.
 2. Add ki újra a 3.2 feladat `Scaffold-DbContext` parancsát, előbb `-Force` nélkül (nézd meg a hibaüzenetet), aztán `-Force`-szal.
 3. Nézd meg a `Book` osztályt: megjelent benne a `string? ShelfCode` és az `int? PurchasePrice`. Küldj egy `GET` kérést: a válasz **nem** változott, mert a `BookDto`-ban nincsenek benne az új tulajdonságok. Ha a controller közvetlenül az entitást adná vissza, most a beszerzési ár is kikerülne a kliensekhez.
 4. Vedd fel a `ShelfCode`-ot a `BookDto`-ba és a `BookInputDto`-ba (elhagyható, legfeljebb 10 karakter, magyar üzenettel), és egészítsd ki a két segédmetódust.
@@ -1937,7 +1940,7 @@ Content-Type: application/json; charset=utf-8
 
 **Cél:** egy állatorvosi rendelő pácienseinek nyilvántartása, a mellékelt adatbázisból kiindulva. A fejezet záró feladata: új elem nincs benne, a leírás alapján egyedül oldd meg.
 
-Hozd létre a `VetClinic` adatbázist a `vet-clinic.sql` szkriptből, és készíts egy új projektet: `VetClinicApi`. A `Patients` tábla oszlopai: `Id`, `Name` (az állat neve), `Species` (faj), `BirthDate` (`DATE`), `WeightKg` (`DECIMAL(5, 2)`), `OwnerName`, `OwnerPhone` (lehet `NULL`), `IsVaccinated` (`BIT`).
+Hozd létre a `VetClinic` adatbázist a [`vet-clinic.sql`](data/vet-clinic.sql) szkriptből, és készíts egy új projektet: `VetClinicApi`. A `Patients` tábla oszlopai: `Id`, `Name` (az állat neve), `Species` (faj), `BirthDate` (`DATE`), `WeightKg` (`DECIMAL(5, 2)`), `OwnerName`, `OwnerPhone` (lehet `NULL`), `IsVaccinated` (`BIT`).
 
 **Végpontok:**
 
@@ -2066,6 +2069,7 @@ return Ok(book);
 | **Előfeltétel** | 03. fejezet; C#: LINQ (`Where`, `OrderBy`, `Select`, `GroupBy`, `Count`, `Average`); SQL: `WHERE`, `LIKE`, `ORDER BY`, `GROUP BY`, `HAVING` |
 | **Emlékeztető** | [LINQ](https://learn.microsoft.com/dotnet/csharp/linq/), [a `LIKE` az SQL Serverben](https://learn.microsoft.com/sql/t-sql/language-elements/like-transact-sql), [a `GROUP BY` az SQL Serverben](https://learn.microsoft.com/sql/t-sql/queries/select-group-by-transact-sql), [a query string kezelése JavaScriptben: `URLSearchParams`](https://developer.mozilla.org/docs/Web/API/URLSearchParams) (MDN) |
 | **Becsült idő** | 1,5 hét (kb. 6 óra) |
+| **Mintakód** | [`samples/CH04`](samples/CH04): a `LibraryApi` a fejezet végén; a kiinduló állapota: [`samples/CH03`](samples/CH03) |
 
 A 03. fejezet végpontjai az összes könyvet vagy egyetlen könyvet adták vissza. Egy valódi kliensnek ennél több kell: keresés, szűrés, rendezés, lapozás és statisztika. Ezt mind LINQ-kel írod meg, ugyanazokkal a metódusokkal, amelyeket a C#-ból már ismersz. A különbség az, hogy most nem a memóriában futnak le: az EF Core a lekérdezésből SQL-utasítást készít, és a munkát az adatbázis végzi el. A fejezet a `LibraryApi`-t bővíti tovább, a 3.6 feladat végén elért állapotból (a DTO-ban már ott a `ShelfCode`). A záró feladatban az állatorvosi rendelő API-ja kap lekérdező végpontokat.
 
@@ -2157,7 +2161,7 @@ Content-Type: application/json; charset=utf-8
 >
 > A keresőszöveg nem kerül bele az utasítás szövegébe, hanem paraméterként (`@text_contains`) megy át. Így a kliens akármit küld, az adat marad, és sosem válik SQL-utasítássá: ez véd az SQL-befecskendezés (*SQL injection*) ellen.
 
-Hogy a kis- és nagybetű, illetve az ékezet számít-e, azt nem a C#-kód dönti el, hanem az adatbázis **rendezési szabálya** (*collation*). A `school-library.sql` az SQL Server alapértelmezését használja: `SQL_Latin1_General_CP1_CI_AS`. A `CI` (*case insensitive*) azt jelenti, hogy a kis- és nagybetű nem számít, az `AS` (*accent sensitive*) azt, hogy az ékezet igen.
+Hogy a kis- és nagybetű, illetve az ékezet számít-e, azt nem a C#-kód dönti el, hanem az adatbázis **rendezési szabálya** (*collation*). A [`school-library.sql`](data/school-library.sql) az SQL Server alapértelmezését használja: `SQL_Latin1_General_CP1_CI_AS`. A `CI` (*case insensitive*) azt jelenti, hogy a kis- és nagybetű nem számít, az `AS` (*accent sensitive*) azt, hogy az ékezet igen.
 
 > **Figyeld meg:** a 2.6 feladatban a `Contains`-nek megadtad, hogy ne figyeljen a kis- és nagybetűre (`StringComparison.OrdinalIgnoreCase`). Az adatbázis-lekérdezésben ez nem működik: az EF Core nem tudja SQL-re fordítani (a fejezet végén, a „Mi a hiba?” A része). Itt nincs is rá szükség, mert az adatbázis rendezési szabálya elvégzi.
 
@@ -2661,7 +2665,7 @@ Tipp: a beoltottakat a `g.Count(p => p.IsVaccinated)` számolja meg. Az átlagot
 
 **Ellenőrizd:**
 
-Az adatbázis legyen a kiinduló állapotban (futtasd újra a `vet-clinic.sql` szkriptet).
+Az adatbázis legyen a kiinduló állapotban (futtasd újra a [`vet-clinic.sql`](data/vet-clinic.sql) szkriptet).
 
 | Mit csinálsz? | Mi az elvárt eredmény? |
 |---|---|
@@ -2767,6 +2771,7 @@ public async Task<ActionResult<List<BookDto>>> GetBooks(BookQuery query)
 | **Előfeltétel** | 04. fejezet; SQL: `PRIMARY KEY`, `FOREIGN KEY`, `JOIN` |
 | **Emlékeztető** | [elsődleges és idegen kulcs az SQL Serverben](https://learn.microsoft.com/sql/relational-databases/tables/primary-and-foreign-key-constraints), [`JOIN` az SQL Serverben](https://learn.microsoft.com/sql/relational-databases/performance/joins), [a 409-es státuszkód](https://developer.mozilla.org/docs/Web/HTTP/Reference/Status/409) (MDN) |
 | **Becsült idő** | 2 hét (kb. 8 óra) |
+| **Mintakód** | [`samples/CH05`](samples/CH05): a `LibraryApi` a fejezet végén; a kiinduló állapota: [`samples/CH04`](samples/CH04) |
 
 Eddig minden adatbázis egyetlen táblából állt. A könyvtár adatbázisában például Jókai Mór neve három sorban is szerepelt: ha valaki egyszer elgépeli, a szerző „kettéválik”, és a szerzőnkénti statisztika hibás lesz. A megoldás a több tábla: a szerzők saját táblába kerülnek, a könyv pedig csak a szerzője azonosítóját tárolja (**idegen kulcs**). Ebben a fejezetben a könyvtár adatbázisa szerzőkkel, tagokkal és kölcsönzésekkel bővül. Egy szerzőnek több könyve is lehet (**egy-a-többhöz**, 1:N). Egy tag sok könyvet kölcsönözhet ki, és egy könyvet sok tag: ez **több-a-többhöz** (N:N) kapcsolat, amelyet egy harmadik tábla, a kölcsönzéseké köt össze, saját adatokkal (mikor vitte el, mikor hozta vissza).
 
@@ -2795,7 +2800,7 @@ A fejezet végpontjai egy helyen:
 
 ## 5.1 Szerzők külön táblában
 
-**Cél:** a `school-library-v2.sql` szkript újraépíti a `SchoolLibrary` adatbázist: a szerzők külön táblába kerülnek, és megjelennek a tagok és a kölcsönzések. Újragenerálod az osztályokat, és a `LibraryApi` úgy működik tovább, hogy a kliens alig vesz észre valamit: a könyv válaszában továbbra is ott a szerző neve, mellette új adatként az azonosítója.
+**Cél:** a [`school-library-v2.sql`](data/school-library-v2.sql) szkript újraépíti a `SchoolLibrary` adatbázist: a szerzők külön táblába kerülnek, és megjelennek a tagok és a kölcsönzések. Újragenerálod az osztályokat, és a `LibraryApi` úgy működik tovább, hogy a kliens alig vesz észre valamit: a könyv válaszában továbbra is ott a szerző neve, mellette új adatként az azonosítója.
 
 Az új adatbázis táblái:
 
@@ -3294,7 +3299,7 @@ statement conflicted with the REFERENCE constraint "FK_Loans_Books". …
 
 **Cél:** a rendelő adatbázisa is több táblás lesz: a gazdik külön táblába kerülnek, és új tábla tárolja a rendelési alkalmakat. A fejezet záró feladata: új elem nincs benne, a leírás alapján egyedül oldd meg.
 
-Futtasd le a `vet-clinic-v2.sql` szkriptet, és generáld újra a `VetClinicApi` osztályait (`-Force`). Az új táblák:
+Futtasd le a [`vet-clinic-v2.sql`](data/vet-clinic-v2.sql) szkriptet, és generáld újra a `VetClinicApi` osztályait (`-Force`). Az új táblák:
 
 | Tábla | Oszlopok | Kapcsolat |
 |---|---|---|
@@ -3466,6 +3471,7 @@ return CreatedAtAction(nameof(GetBook), new { id = book.Id },
 | **Előfeltétel** | 05. fejezet; C#: osztály, `List<T>`, attribútum |
 | **Emlékeztető** | [SQL Server-adattípusok](https://learn.microsoft.com/sql/t-sql/data-types/data-types-transact-sql), [`CHECK` megkötés](https://learn.microsoft.com/sql/relational-databases/tables/create-check-constraints), [egyedi index](https://learn.microsoft.com/sql/relational-databases/indexes/create-unique-indexes) |
 | **Becsült idő** | 2 hét (kb. 8 óra) |
+| **Mintakód** | [`samples/CH06`](samples/CH06): a `RoomBookingApi` a fejezet végén |
 
 Az eddigi fejezetekben kész adatbázisból indultunk ki, és az EF Core generálta hozzá az osztályokat (database-first). Most fordítva dolgozunk: megírod a C#-osztályokat, és az EF Core készíti el belőlük az adatbázist. Ez a **code-first** megközelítés. Ha később változik egy osztály, az EF Core egy **migrációban** írja le, mit kell módosítani az adatbázison, és ezt a migrációt bármelyik gépen le lehet futtatni: így a csapat minden tagjának ugyanolyan adatbázisa lesz. A vizsgaremekhez ez kényelmes út, a helyszíni vizsgán viszont kész szkriptet kapsz, ott a database-first a gyorsabb.
 
@@ -3846,7 +3852,7 @@ Content-Type: application/json; charset=utf-8
 
 **Működés:**
 
-1. Hozz létre a `Data` mappában egy `SeedData.cs` fájlt, és másold bele a jegyzet `data` mappájában lévő `room-booking-seed-data.cs` tartalmát. Nézd végig: melyik terembe milyen felszerelés kerül, és melyik osztálynak nincs osztályterme.
+1. Hozz létre a `Data` mappában egy `SeedData.cs` fájlt, és másold bele a jegyzet `data` mappájában lévő [`room-booking-seed-data.cs`](data/room-booking-seed-data.cs) tartalmát. Nézd végig: melyik terembe milyen felszerelés kerül, és melyik osztálynak nincs osztályterme.
 2. Egészítsd ki a `Program.cs`-t a doboz szerint.
 3. A 6.2 feladatban felvett két terem miatt a `Fill` nem csinálna semmit (már van terem), és a nevük is ütközne. Ezért töröld az adatbázist (`Drop-Database`, majd erősítsd meg), és hozd létre újra: `Update-Database`. Ez mind a három migrációt lefuttatja, a végén a kezdőadatokat is betölti.
 4. A `RoomDto` két új mezőt kap: `string? HomeroomClass` és `List<string> Equipment`. A `Select`-ben: `HomeroomClass = r.HomeroomClass == null ? null : r.HomeroomClass.Name`.
@@ -4158,6 +4164,7 @@ await context.SaveChangesAsync();
 | **Előfeltétel** | 06. fejezet (a `RoomBookingApi` és a `GymApi`); C#: osztály, öröklés (`: Form`), kivétel (`throw`, `try`–`catch`) |
 | **Emlékeztető** | [Interfészek](https://learn.microsoft.com/dotnet/csharp/fundamentals/types/interfaces), [kivételek](https://learn.microsoft.com/dotnet/csharp/fundamentals/exceptions/), [kivétel dobása](https://learn.microsoft.com/dotnet/csharp/fundamentals/exceptions/creating-and-throwing-exceptions) |
 | **Becsült idő** | 2 hét (kb. 8 óra) |
+| **Mintakód** | [`samples/CH07`](samples/CH07): a `RoomBookingApi` a fejezet végén; a kiinduló állapota: [`samples/CH06`](samples/CH06) |
 
 A teremfoglaló controllerei sok mindent csinálnak egyszerre: lekérdeznek, szabályokat ellenőriznek, mentenek, és eldöntik, milyen státuszkód menjen vissza. Amíg egy API néhány végpontból áll, ez rendben van. Egy vizsgaremekben viszont az API-t három kliens használja, automatikus tesztek futnak rajta, és többen dolgoznak rajta egyszerre: ott megéri szétválasztani a feladatokat. Ebben a fejezetben két rétegre bontjuk az API-t:
 
@@ -4795,10 +4802,11 @@ Előbb gondold végig, mi történik, utána próbáld ki, és javítsd ki.
 | **Előfeltétel** | 07. fejezet; HTML, CSS és JavaScript: űrlap, DOM, `fetch`, `async`/`await`, JSON |
 | **Emlékeztető** | MDN: [Using the Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API/Using_Fetch), [FormData](https://developer.mozilla.org/docs/Web/API/FormData), [insertRow](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/insertRow); Bootstrap: [Grid](https://getbootstrap.com/docs/5.3/layout/grid/), [Tables](https://getbootstrap.com/docs/5.3/content/tables/), [Form controls](https://getbootstrap.com/docs/5.3/forms/form-control/), [Validation](https://getbootstrap.com/docs/5.3/forms/validation/), [Alerts](https://getbootstrap.com/docs/5.3/components/alerts/) |
 | **Becsült idő** | 1,5 hét (kb. 6 óra) |
+| **Mintakód** | [`samples/CH08`](samples/CH08): a `RoomBookingApi` a fejezet végén; a kiinduló állapota: [`samples/CH07`](samples/CH07) |
 
 Eddig az API-t a `.http` fájlból hívtad. Az API-t azonban kliensek használják: egy weboldal, egy asztali vagy egy mobilalkalmazás. Ebben a fejezetben átülsz a kliens oldalára: a teremfoglalóhoz kész webes felület tartozik, és kiderül, mi kell ahhoz, hogy a böngésző egyáltalán szóba álljon az API-val. A fejezet végén az API leírást is kap, amelyből a kliens fejlesztője megtudja, milyen végpontok vannak, és mit várnak.
 
-A kliens kódját nem neked kell megírnod: a jegyzet `data/ROOM-BOOKING-CLIENT` mappájában van (`index.html` és `app.js`). A HTML-t, a CSS-t és a JavaScriptet a webprogramozás órákról ismered; a fejléc linkjei segítenek, ha valamit elfelejtettél. A záró feladatban már te írsz klienst.
+A kliens kódját nem neked kell megírnod: a jegyzet [`data/ROOM-BOOKING-CLIENT`](data/ROOM-BOOKING-CLIENT) mappájában van ([`index.html`](data/ROOM-BOOKING-CLIENT/index.html) és [`app.js`](data/ROOM-BOOKING-CLIENT/app.js)). A HTML-t, a CSS-t és a JavaScriptet a webprogramozás órákról ismered; a fejléc linkjei segítenek, ha valamit elfelejtettél. A záró feladatban már te írsz klienst.
 
 **Olvasnivaló a fejezethez:** [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/docs/Web/HTTP/Guides/CORS) (MDN), [Enable Cross-Origin Requests (CORS) in ASP.NET Core](https://learn.microsoft.com/aspnet/core/security/cors?view=aspnetcore-10.0), [Static files in ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/static-files?view=aspnetcore-10.0) és [OpenAPI support in ASP.NET Core API apps](https://learn.microsoft.com/aspnet/core/fundamentals/openapi/overview?view=aspnetcore-10.0) (Microsoft Learn, angolul).
 
@@ -4891,7 +4899,7 @@ Vary: Origin
 
 **Működés:**
 
-1. Hozz létre egy új projekt-mappát a kliensnek (például `RoomBookingClient`), másold bele a jegyzet `data/ROOM-BOOKING-CLIENT` mappájának két fájlját, és nyisd meg a mappát VS Code-ban.
+1. Hozz létre egy új projekt-mappát a kliensnek (például `RoomBookingClient`), másold bele a jegyzet [`data/ROOM-BOOKING-CLIENT`](data/ROOM-BOOKING-CLIENT) mappájának két fájlját, és nyisd meg a mappát VS Code-ban.
 2. Indítsd el az API-t (a `http` profillal), majd a VS Code-ban a kliens `index.html`-jét a *Go Live* gombbal. Nyisd meg a böngésző konzolját (F12): a táblázat üres, a konzolban a CORS-hiba.
 3. Nézd meg az API konzolablakát is: a `Lekérdezés: dátum 2027-03-15, terem (null)` Debug-bejegyzés ott van (7.5), vagyis a kérés eljutott az API-hoz.
 4. Vedd fel a házirendet és a `UseCors` sort, indítsd újra az API-t, és frissítsd az oldalt.
@@ -5165,6 +5173,7 @@ Előbb gondold végig, mi történik, utána próbáld ki, és javítsd ki.
 | **Előfeltétel** | 07. fejezet (a service-ek interfésszel), 08. fejezet |
 | **Emlékeztető** | [Unit testing C# code in .NET using dotnet test and xUnit](https://learn.microsoft.com/dotnet/core/testing/unit-testing-csharp-with-xunit) (Microsoft Learn) |
 | **Becsült idő** | 1,5 hét (kb. 6 óra) |
+| **Mintakód** | [`samples/CH09`](samples/CH09): a `RoomBookingApi` és a tesztjei; a kiinduló állapota: [`samples/CH08`](samples/CH08) |
 
 Eddig minden végpontot kézzel próbáltál ki: elküldted a `.http` fájl kérését, és összevetetted a választ az Ellenőrizd táblázattal. Ez lassú, és egy módosítás után senki sem ismétli meg az összeset. Egy **automatikus teszt** ugyanezt csinálja, programból: elküldi a kérést, és ellenőrzi a választ. Egy gombnyomásra mind lefut, néhány másodperc alatt.
 
@@ -5612,6 +5621,7 @@ Assert.Null(room);
 | **Előfeltétel** | 05. fejezet (a `SchoolLibrary` 2. változata), 07. fejezet (service, saját kivételek) |
 | **Emlékeztető** | Bootstrap: [Tables](https://getbootstrap.com/docs/5.3/content/tables/), [Form controls](https://getbootstrap.com/docs/5.3/forms/form-control/), [Select](https://getbootstrap.com/docs/5.3/forms/select/), [Checks](https://getbootstrap.com/docs/5.3/forms/checks-radios/), [Alerts](https://getbootstrap.com/docs/5.3/components/alerts/), [Badges](https://getbootstrap.com/docs/5.3/components/badge/); MDN: [`<form>`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/form), [`<dl>`](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/dl) |
 | **Becsült idő** | 1,5 hét (kb. 6 óra) |
+| **Mintakód** | [`samples/CH10`](samples/CH10): a `LibraryWeb` a fejezet végén |
 
 Eddig a szerver adatot küldött (JSON), az oldalt pedig a böngészőben futó JavaScript rakta össze belőle (8. fejezet). **Szerveroldali renderelésnél** (server-side rendering) a szerver kész HTML-oldalt küld: a táblázat sorai, az űrlap mezői és a hibaüzenetek már a válaszban benne vannak, a böngészőnek csak meg kell jelenítenie. Az ASP.NET Core erre az **MVC** (Model–View–Controller) keretrendszert adja, a nézetek nyelve a **Razor**: HTML, közé írt C#-kóddal.
 
@@ -5824,7 +5834,7 @@ A fejezet új projektet készít az MVC-sablonból, az 5. fejezet `SchoolLibrary
 
 **Működés:**
 
-1. NuGet: `Microsoft.EntityFrameworkCore.SqlServer` és `Microsoft.EntityFrameworkCore.Tools`, a **10.0.x** verzió. Az `appsettings.json`-ba a 3.2 feladat kapcsolati szövege kerül, a `SchoolLibrary` adatbázissal (ha közben más adatbázison dolgoztál, futtasd újra a `school-library-v2.sql` szkriptet).
+1. NuGet: `Microsoft.EntityFrameworkCore.SqlServer` és `Microsoft.EntityFrameworkCore.Tools`, a **10.0.x** verzió. Az `appsettings.json`-ba a 3.2 feladat kapcsolati szövege kerül, a `SchoolLibrary` adatbázissal (ha közben más adatbázison dolgoztál, futtasd újra a [`school-library-v2.sql`](data/school-library-v2.sql) szkriptet).
 2. A *Package Manager Console*-ban a 3.2 feladat parancsa (most a `LibraryWeb` projekt az alapértelmezett):
 
    ```powershell
@@ -6521,7 +6531,7 @@ Location: http://localhost:5271/api/books/41     ← nálad más port lesz
 
 **Követelmények:**
 
-- Új projekt az MVC-sablonból: `VetClinicWeb`, a `VetClinic` adatbázis (`vet-clinic-v2.sql`) scaffoldolásával, a 10.2 lépései szerint. A kezdőlap a páciensek listája legyen: a `Program.cs` mintájában `{controller=Patients}`; a menüben egyetlen pont: *Páciensek*.
+- Új projekt az MVC-sablonból: `VetClinicWeb`, a `VetClinic` adatbázis ([`vet-clinic-v2.sql`](data/vet-clinic-v2.sql)) scaffoldolásával, a 10.2 lépései szerint. A kezdőlap a páciensek listája legyen: a `Program.cs` mintájában `{controller=Patients}`; a menüben egyetlen pont: *Páciensek*.
 - Magyar dátum- és számformátum a gép beállításától függetlenül: a `Program.cs`-ben a `UseRouting` elé `app.UseRequestLocalization("hu-HU");`. Ettől lesz a dátum `2019. 04. 12.`, a tömeg `24,50`, az ezres tagolás `26 500`.
 - `/patients`: táblázat név szerint rendezve; oszlopok: Név (link az adatlapra), Faj, Gazdi, Született, Tömeg (kg) két tizedesjeggyel (`ToString("0.00")`), jobbra igazítva. Az oltatlan páciens neve mellett piros jelvény: „nincs oltva”. A táblázat fölött a páciensek száma („10 páciens”).
 - Szűrés faj szerint: `<select name="species">` GET-űrlapban, a lehetőségek az adatbázisban előforduló fajok (`Distinct()`), az első lehetőség „minden faj” üres értékkel. A szűrés után a kiválasztott faj maradjon kiválasztva: `new SelectList(allSpecies, species)` (a második paraméter a kiválasztott érték).
@@ -6603,6 +6613,7 @@ LibraryWeb.Dtos.BookDto]'.
 | **Előfeltétel** | 01–08. fejezet |
 | **Emlékeztető** | [ASP.NET Core Web API](https://learn.microsoft.com/aspnet/core/web-api/?view=aspnetcore-10.0) (Microsoft Learn) |
 | **Becsült idő** | 2 hét (három próbavizsga, egyenként 60 perc, és a megbeszélésük) |
+| **Mintakód** | [`samples/CH11`](samples/CH11): a három feladatsor megoldása; csak akkor nyisd meg, ha letelt a 60 perc |
 
 Ez a fejezet nem hoz új anyagot: a vizsga helyszíni részének backend-feladatára készít fel. Megmutatja, mit kér a KKK, milyen sorrendben érdemes dolgozni, mire figyelj a végén, és ad három teljes, kitalált feladatsort, pontozótáblával. A feladatsorokat úgy oldd meg, mint a vizsgán: órával, a jegyzet és a saját korábbi projektjeid nélkül, csak a Microsoft Learn oldalaival.
 
@@ -6746,7 +6757,7 @@ További hibák tünet szerint csoportosítva: kiegészítők, A függelék.
 
 **Időkeret:** 60 perc. **Pontszám:** 15.
 
-Egy város közösségi kerékpárkölcsönzőjének adatai a `BikeRental` adatbázisban vannak; a szkript: `data/exam-a-bike-rental.sql`. Készítsen ASP.NET Core Web API projektet `BikeRentalApi` néven, amely az alábbi végpontokat szolgálja ki. A válaszok mezőnevei és szerkezete egyezzen meg a mintákkal. A frontend-feladat a `http://127.0.0.1:5500` címről hívja majd az API-t (a CORS beállítását itt nem pontozzuk).
+Egy város közösségi kerékpárkölcsönzőjének adatai a `BikeRental` adatbázisban vannak; a szkript: [`data/exam-a-bike-rental.sql`](data/exam-a-bike-rental.sql). Készítsen ASP.NET Core Web API projektet `BikeRentalApi` néven, amely az alábbi végpontokat szolgálja ki. A válaszok mezőnevei és szerkezete egyezzen meg a mintákkal. A frontend-feladat a `http://127.0.0.1:5500` címről hívja majd az API-t (a CORS beállítását itt nem pontozzuk).
 
 **Az adatbázis:**
 
@@ -6885,13 +6896,15 @@ Egy város közösségi kerékpárkölcsönzőjének adatai a `BikeRental` adatb
 | `"code": ""`, `"bikeType": "roller"`, `"hourlyPrice": 50` | `400`, három kulcs: `Code`, `BikeType`, `HourlyPrice` |
 | `"code": "B-011"`, `"stationId": 9` | `400`, `StationId`: „Nincs ilyen állomás.” |
 
+**Megoldás:** [`samples/CH11/BikeRentalApi`](samples/CH11/BikeRentalApi). A 60 perc letelte után nyisd meg: a megjegyzések a pontozás tételei szerint mutatják, mi mire való.
+
 ---
 
 ## 11.5 „B” feladatsor: Pizzéria
 
 **Időkeret:** 60 perc. **Pontszám:** 15.
 
-Egy pizzéria rendeléseinek adatai a `Pizzeria` adatbázisban vannak; a szkript: `data/exam-b-pizzeria.sql`. Készítsen ASP.NET Core Web API projektet `PizzeriaApi` néven, amely az alábbi végpontokat szolgálja ki. A válaszok mezőnevei és szerkezete egyezzen meg a mintákkal.
+Egy pizzéria rendeléseinek adatai a `Pizzeria` adatbázisban vannak; a szkript: [`data/exam-b-pizzeria.sql`](data/exam-b-pizzeria.sql). Készítsen ASP.NET Core Web API projektet `PizzeriaApi` néven, amely az alábbi végpontokat szolgálja ki. A válaszok mezőnevei és szerkezete egyezzen meg a mintákkal.
 
 **Az adatbázis:**
 
@@ -7021,12 +7034,14 @@ Egy pizzéria rendeléseinek adatai a `Pizzeria` adatbázisban vannak; a szkript
 | `DELETE /api/orders/4` kétszer | `204`, aztán `404` |
 | `GET /api/pizzas/top` a fentiek után | Margherita 4, Négysajtos 3, Sonkás 3 |
 
+**Megoldás:** [`samples/CH11/PizzeriaApi`](samples/CH11/PizzeriaApi). A 60 perc letelte után nyisd meg: a megjegyzések a pontozás tételei szerint mutatják, mi mire való.
+
 ---
 ## 11.6 „C” feladatsor: Iskolai sportnap
 
 **Időkeret:** 60 perc. **Pontszám:** 15.
 
-Egy iskolai sportnap eredményei a `SportsDay` adatbázisban vannak; a szkript: `data/exam-c-sports-day.sql`. Készítsen ASP.NET Core Web API projektet `SportsDayApi` néven, amely az alábbi végpontokat szolgálja ki. A válaszok mezőnevei és szerkezete egyezzen meg a mintákkal.
+Egy iskolai sportnap eredményei a `SportsDay` adatbázisban vannak; a szkript: [`data/exam-c-sports-day.sql`](data/exam-c-sports-day.sql). Készítsen ASP.NET Core Web API projektet `SportsDayApi` néven, amely az alábbi végpontokat szolgálja ki. A válaszok mezőnevei és szerkezete egyezzen meg a mintákkal.
 
 **Az adatbázis:**
 
@@ -7154,6 +7169,8 @@ Egy iskolai sportnap eredményei a `SportsDay` adatbázisban vannak; a szkript: 
 | Balogh Dávid újra a 60 m síkfutásra | `409` |
 | `"eventId": 9`, `"teamId": 7` | `400`, `EventId` és `TeamId` |
 | `"studentName": ""`, `"score": 0` | `400`, `StudentName` és `Score` |
+
+**Megoldás:** [`samples/CH11/SportsDayApi`](samples/CH11/SportsDayApi). A 60 perc letelte után nyisd meg: a megjegyzések a pontozás tételei szerint mutatják, mi mire való.
 
 ---
 

@@ -1,0 +1,52 @@
+@PizzeriaApi_HostAddress = http://localhost:5247
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 11.5 „B” feladatsor: Pizzéria
+POST {{PizzeriaApi_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Fehér Anna",
+  "address": "Szent István tér 1.",
+  "items": [
+    { "pizzaId": 6, "quantity": 1 },
+    { "pizzaId": 3, "quantity": 2 }
+  ]
+}
+
+### 11.5 GET /api/pizzas → 8 pizza; az első Margherita (2490), az utolsó Csípős kolbászos (3290); a 2890-es Szalámis a Zöldséges előtt
+GET {{PizzeriaApi_HostAddress}}/api/pizzas
+Accept: application/json
+
+### 11.5 ?vegetarian=true → 4: Margherita, Gombás, Zöldséges, Négysajtos
+GET {{PizzeriaApi_HostAddress}}/api/pizzas?vegetarian=true
+Accept: application/json
+
+### 11.5 GET /api/pizzas/top → Sonkás 5, Margherita 4, Csípős kolbászos 3
+GET {{PizzeriaApi_HostAddress}}/api/pizzas/top
+Accept: application/json
+
+### 11.5 GET /api/orders/4, majd /api/orders/99 → "total": 15450, illetve 404
+GET {{PizzeriaApi_HostAddress}}/api/orders/4
+Accept: application/json
+
+### 11.5 GET /api/orders/4, majd /api/orders/99 → "total": 15450, illetve 404
+GET {{PizzeriaApi_HostAddress}}/api/orders/99
+Accept: application/json
+
+### 11.5 Két tétel, a második "pizzaId": 99; utána GET /api/orders/8 → 400, Items[1].PizzaId; a GET 404: nem mentődött semmi
+GET {{PizzeriaApi_HostAddress}}/api/orders/8
+Accept: application/json
+
+### 11.5 DELETE /api/orders/1 → 409
+DELETE {{PizzeriaApi_HostAddress}}/api/orders/1
+Accept: application/json
+
+### 11.5 DELETE /api/orders/4 kétszer → 204, aztán 404
+DELETE {{PizzeriaApi_HostAddress}}/api/orders/4
+Accept: application/json
+
+###

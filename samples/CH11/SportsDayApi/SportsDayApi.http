@@ -1,0 +1,42 @@
+@SportsDayApi_HostAddress = http://localhost:5110
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 11.6 „C” feladatsor: Iskolai sportnap
+POST {{SportsDayApi_HostAddress}}/api/results
+Content-Type: application/json
+
+{
+  "eventId": 5,
+  "teamId": 3,
+  "studentName": "Kiss Bálint",
+  "score": 9.85
+}
+
+### 11.6 GET /api/events → 60 m síkfutás (5), 800 m futás (3), Kislabdahajítás (5), Súlylökés (0), Távolugrás (4), ebben a sorrendben
+GET {{SportsDayApi_HostAddress}}/api/events
+Accept: application/json
+
+### 11.6 GET /api/events/3/results → Simon Levente 55.10 az első, Fodor Panna 36.20 az ötödik
+GET {{SportsDayApi_HostAddress}}/api/events/3/results
+Accept: application/json
+
+### 11.6 GET /api/events/5/results, majd /api/events/9/results → [], illetve 404
+GET {{SportsDayApi_HostAddress}}/api/events/5/results
+Accept: application/json
+
+### 11.6 GET /api/events/5/results, majd /api/events/9/results → [], illetve 404
+GET {{SportsDayApi_HostAddress}}/api/events/9/results
+Accept: application/json
+
+### 11.6 GET /api/teams/1/results → négy sor: 60 m síkfutás (Balogh Dávid), Kislabdahajítás (Balogh Dávid, Fodor Panna), Távolugrás (Fodor Panna)
+GET {{SportsDayApi_HostAddress}}/api/teams/1/results
+Accept: application/json
+
+### 11.6 GET /api/teams/9/results → 404
+GET {{SportsDayApi_HostAddress}}/api/teams/9/results
+Accept: application/json
+
+###

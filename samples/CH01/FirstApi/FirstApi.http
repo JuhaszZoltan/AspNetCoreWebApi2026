@@ -1,0 +1,93 @@
+@FirstApi_HostAddress = http://localhost:5263
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 1.1 Az első projekt
+GET {{FirstApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+### 1.1 Elküldöd a GET /weatherforecast/ kérést → 200 OK, öt elemű JSON-tömb
+GET {{FirstApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+### Budapest időjárása most
+@lat = 47.50
+@lon = 19.04
+GET https://api.open-meteo.com/v1/forecast?latitude={{lat}}&longitude={{lon}}&current=temperature_2m,wind_speed_10m
+Accept: application/json
+
+### 1.3 A heti menü
+GET {{FirstApi_HostAddress}}/api/lunches
+Accept: application/json
+
+### 1.3 Elküldöd a GET /api/lunches kérést → 200 OK, öt elemű tömb, hétfőtől péntekig
+GET {{FirstApi_HostAddress}}/api/lunches
+Accept: application/json
+
+### 1.4 Egy nap menüje
+GET {{FirstApi_HostAddress}}/api/lunches/3
+Accept: application/json
+
+### 1.4 Egy nap menüje
+GET {{FirstApi_HostAddress}}/api/lunches/6
+Accept: application/json
+
+### 1.4 GET /api/lunches/3 → 200 OK, a szerdai menü
+GET {{FirstApi_HostAddress}}/api/lunches/3
+Accept: application/json
+
+### 1.4 GET /api/lunches/1 és /api/lunches/5 (határértékek) → 200 OK, a hétfői, illetve a pénteki menü
+GET {{FirstApi_HostAddress}}/api/lunches/1
+Accept: application/json
+
+### 1.4 GET /api/lunches/1 és /api/lunches/5 (határértékek) → 200 OK, a hétfői, illetve a pénteki menü
+GET {{FirstApi_HostAddress}}/api/lunches/5
+Accept: application/json
+
+### 1.4 GET /api/lunches/6 és /api/lunches/0 → 404 Not Found, ProblemDetails-törzzsel ("title": "Not Found")
+GET {{FirstApi_HostAddress}}/api/lunches/6
+Accept: application/json
+
+### 1.4 GET /api/lunches/6 és /api/lunches/0 → 404 Not Found, ProblemDetails-törzzsel ("title": "Not Found")
+GET {{FirstApi_HostAddress}}/api/lunches/0
+Accept: application/json
+
+### 1.4 GET /api/lunches/hetfo → 404 Not Found, üres törzzsel: ilyen útvonal nincs
+GET {{FirstApi_HostAddress}}/api/lunches/hetfo
+Accept: application/json
+
+### 1.5 Szűrés ár szerint
+GET {{FirstApi_HostAddress}}/api/lunches?maxPrice=1700
+Accept: application/json
+
+### 1.5 Szűrés ár szerint
+GET {{FirstApi_HostAddress}}/api/lunches?maxPrice=-5
+Accept: application/json
+
+### 1.5 GET /api/lunches?maxPrice=1700 → 200 OK, a keddi, a szerdai és a pénteki menü: a pontosan 1700 forintos is benne van
+GET {{FirstApi_HostAddress}}/api/lunches?maxPrice=1700
+Accept: application/json
+
+### 1.5 GET /api/lunches?maxPrice=1549 → 200 OK, üres tömb: []. Az üres eredmény nem hiba, nem 404
+GET {{FirstApi_HostAddress}}/api/lunches?maxPrice=1549
+Accept: application/json
+
+### 1.5 GET /api/lunches?maxPrice=5000 → 200 OK, mind az öt nap
+GET {{FirstApi_HostAddress}}/api/lunches?maxPrice=5000
+Accept: application/json
+
+### 1.5 GET /api/lunches?maxPrice=-5 → 400 Bad Request, "A legmagasabb ár nem lehet negatív."
+GET {{FirstApi_HostAddress}}/api/lunches?maxPrice=-5
+Accept: application/json
+
+### 1.5 GET /api/lunches?maxPrice=abc → 400 Bad Request, az errors objektumban a maxPrice mező hibája
+GET {{FirstApi_HostAddress}}/api/lunches?maxPrice=abc
+Accept: application/json
+
+### 1.6 Mozijegy-kalkulátor
+GET {{FirstApi_HostAddress}}/api/tickets/price?age=17&weekday=3&is3D=true
+Accept: application/json
+
+###

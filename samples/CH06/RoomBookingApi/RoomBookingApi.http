@@ -1,0 +1,77 @@
+@RoomBookingApi_HostAddress = http://localhost:5194
+
+# A jegyzet kérései és Ellenőrizd-sorai szakaszonként. A ### sor a kérés címe:
+# mit csinálsz, és mi az elvárt eredmény. A törzs nélküli POST és PUT sorok
+# itt nincsenek: azokat a jegyzet leírása szerint kell összeállítani.
+
+### 6.2 GET /api/rooms → a két terem név szerint: Díszterem, Informatika 1
+GET {{RoomBookingApi_HostAddress}}/api/rooms
+Accept: application/json
+
+### 6.2 A Floor felvétele után, migráció nélkül, GET /api/rooms/1 → 500, Invalid column name 'Floor'.
+GET {{RoomBookingApi_HostAddress}}/api/rooms/1
+Accept: application/json
+
+### 6.4 Kezdőadatok és lekérdezések
+GET {{RoomBookingApi_HostAddress}}/api/rooms/1
+Accept: application/json
+
+### 6.4 GET /api/rooms/6 → Nyelvi labor, "homeroomClass": "11.A", felszerelés: fejhallgatók, interaktív tábla, tanulói számítógépek
+GET {{RoomBookingApi_HostAddress}}/api/rooms/6
+Accept: application/json
+
+### 6.4 GET /api/equipment → 6 felszerelés; a projektor (azonosítója 1) 6 teremben van
+GET {{RoomBookingApi_HostAddress}}/api/equipment
+Accept: application/json
+
+### 6.4 ?equipment=projektor → 101, 201, Díszterem, Informatika 1, Informatika 2, Könyvtár
+GET {{RoomBookingApi_HostAddress}}/api/rooms?equipment=projektor
+Accept: application/json
+
+### 6.4 ?equipment=projektor&minCapacity=30 → 101, 201, Díszterem, Könyvtár
+GET {{RoomBookingApi_HostAddress}}/api/rooms?equipment=projektor&minCapacity=30
+Accept: application/json
+
+### 6.4 ?equipment=lézer → üres tömb
+GET {{RoomBookingApi_HostAddress}}/api/rooms?equipment=lézer
+Accept: application/json
+
+### 6.4 DELETE /api/rooms/10/equipment/1 kétszer → 204, majd 404
+DELETE {{RoomBookingApi_HostAddress}}/api/rooms/10/equipment/1
+Accept: application/json
+
+### 6.5 Foglalás
+POST {{RoomBookingApi_HostAddress}}/api/bookings
+Content-Type: application/json
+Accept: application/json
+
+{
+  "roomId": 1,
+  "date": "2027-03-15",
+  "startTime": "09:30",
+  "endTime": "10:30",
+  "title": "Fotózás",
+  "bookedBy": "Bakos Irén"
+}
+
+### 6.5 GET /api/bookings → 10 foglalás, az első a Szalagavató főpróba (2027-03-15, 08:00)
+GET {{RoomBookingApi_HostAddress}}/api/bookings
+Accept: application/json
+
+### 6.5 ?date=2027-03-16 → Próbavizsga (12.A) 08:00, utána 13:00-kor Iskolai kórus (Díszterem) és Angol szóbeli gyakorlás (Nyelvi labor)
+GET {{RoomBookingApi_HostAddress}}/api/bookings?date=2027-03-16
+Accept: application/json
+
+### 6.5 ?roomId=1 → a Díszterem 4 foglalása
+GET {{RoomBookingApi_HostAddress}}/api/bookings?roomId=1
+Accept: application/json
+
+### 6.5 ?date=2027-02-30 → 400, The value '2027-02-30' is not valid.
+GET {{RoomBookingApi_HostAddress}}/api/bookings?date=2027-02-30
+Accept: application/json
+
+### 6.5 DELETE /api/bookings/11 kétszer → 204, majd 404
+DELETE {{RoomBookingApi_HostAddress}}/api/bookings/11
+Accept: application/json
+
+###

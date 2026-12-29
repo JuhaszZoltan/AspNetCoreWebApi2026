@@ -1,0 +1,18 @@
+@* 10.4: új könyv; a mezők a közös _BookForm nézetben vannak. *@
+@model BookInputDto
+@{
+    ViewData["Title"] = "Új könyv";
+}
+
+<h1>Új könyv</h1>
+
+<form asp-action="Create" class="col-lg-8">
+    <partial name="_BookForm" />
+    <button type="submit" class="btn btn-success">Mentés</button>
+    <a asp-action="Index" class="btn btn-link">Mégse</a>
+</form>
+
+@* A böngészőben futó ellenőrzés szkriptjei csak az űrlapos oldalakra kellenek. *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

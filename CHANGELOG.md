@@ -2,6 +2,12 @@
 
 A formátum a [Keep a Changelog](https://keepachangelog.com/) ajánlását követi, a verziószámok a [Semantic Versioning](https://semver.org/lang/hu/) szerint változnak.
 
+## [Kiadatlan]
+
+### Javítva
+
+- `samples/README.md`: a D–F függelék `admin` felhasználója az `Update-Database` után van meg, nem az első indítás után.
+
 ## [0.11.4] – 2026-12-29
 
 A feladatok változatlanok; a vezetett feladatok kész programja mostantól letölthető.
